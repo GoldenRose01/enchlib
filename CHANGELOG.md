@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0
+
+- **Eldrich Surge 2.0.0 Compatibility**: Verified and aligned with Eldrich Surge 2.0.0's `EnchLibIntegration` and `EnchLibMobCategories` API calls.
+- **Performance Optimization**: Added in-memory caching in `GlobalConfigIO` for `AvailableEnch` and `EnchantmentsDetails`, eliminating repeated disk reads and JSON5 parsing during gameplay.
+- **Improved Config GUI**: Reorganized Cloth Config into divided tabs (`Available`, `Max Levels`, `Rarity`, `Tables`, `Villagers`, `Items`, `Incompatibilities`, `Mobs`, `Gameplay`) and grouped enchantments and mobs by mod namespace.
+- **Mod Ecosystem Compatibility**: Verified compatibility with Mod Menu, Cloth Config, YACL v3, Visual Workbench, and XPlus AutoFish.
+
 ## 1.8.0
 
 - Integrated Axes as Weapons feature natively (`AxesAreWeaponsConfig`):

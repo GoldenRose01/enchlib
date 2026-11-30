@@ -34,10 +34,70 @@ public final class MobCategoryScreen {
     private static final String[] RARITIES = {"common", "uncommon", "rare", "very_rare"};
     private static final String[] ITEM_RULES = {"all", "books", "tools", "pickaxes", "axes", "shovels", "hoes", "swords", "weapons", "armor", "head_armor", "chest_armor", "leg_armor", "foot_armor", "bows", "crossbows", "tridents", "maces", "fishing_rods", "wooded", "wooden", "stone", "iron", "gold", "diamond", "netherite", "turtle_shell"};
 
+    private static ConfigCategory buildGameplayCategory() {
+        var treeGroup = OptionGroup.createBuilder()
+                .name(Component.literal("Tree Cutting & Weapons"))
+                .option(Option.<String>createBuilder()
+                        .name(Component.literal("Treecut Mode"))
+                        .description(OptionDescription.of(Component.literal("off / fell / chop")))
+                        .binding("fell",
+                                () -> goldenrose01.enchlib.tree.TreeCutConfig.INSTANCE.getMode().getId(),
+                                v -> goldenrose01.enchlib.tree.TreeCutConfig.INSTANCE.setMode(goldenrose01.enchlib.tree.TreeCutMode.Companion.fromString(v)))
+                        .controller(opt -> DropdownStringControllerBuilder.create(opt).values(List.of("off", "fell", "chop")))
+                        .build())
+                .option(Option.<Boolean>createBuilder()
+                        .name(Component.literal("Axes as Weapons"))
+                        .binding(true,
+                                goldenrose01.enchlib.weapons.AxesAreWeaponsConfig::isEnabled,
+                                goldenrose01.enchlib.weapons.AxesAreWeaponsConfig::setEnabled)
+                        .controller(BooleanControllerBuilder::create)
+                        .build())
+                .build();
+
+        var anvilGroup = OptionGroup.createBuilder()
+                .name(Component.literal("Preset, Anvil & Utilities"))
+                .option(Option.<Integer>createBuilder()
+                        .name(Component.literal("Anvil Max Cost Cap"))
+                        .binding(39,
+                                () -> goldenrose01.enchlib.api.XpCostCalculator.INSTANCE.getAnvilMaxCostCap(),
+                                v -> goldenrose01.enchlib.api.XpCostCalculator.INSTANCE.setAnvilMaxCostCap(v))
+                        .controller(opt -> IntegerFieldControllerBuilder.create(opt).range(1, 1000))
+                        .build())
+                .option(Option.<Boolean>createBuilder()
+                        .name(Component.literal("Remove 'Too Expensive!' Cap"))
+                        .binding(false,
+                                () -> goldenrose01.enchlib.api.XpCostCalculator.INSTANCE.getRemoveTooExpensiveCap(),
+                                v -> goldenrose01.enchlib.api.XpCostCalculator.INSTANCE.setRemoveTooExpensiveCap(v))
+                        .controller(BooleanControllerBuilder::create)
+                        .build())
+                .option(Option.<Integer>createBuilder()
+                        .name(Component.literal("VeinMiner Max Blocks"))
+                        .binding(32,
+                                () -> goldenrose01.enchlib.mining.VeinMinerHandler.INSTANCE.getDefaultMaxBlocks(),
+                                v -> goldenrose01.enchlib.mining.VeinMinerHandler.INSTANCE.setDefaultMaxBlocks(v))
+                        .controller(opt -> IntegerFieldControllerBuilder.create(opt).range(1, 256))
+                        .build())
+                .option(Option.<Boolean>createBuilder()
+                        .name(Component.literal("Admin Audit Log"))
+                        .binding(true,
+                                () -> goldenrose01.enchlib.utils.AdminAuditLog.INSTANCE.getEnabled(),
+                                v -> goldenrose01.enchlib.utils.AdminAuditLog.INSTANCE.setEnabled(v))
+                        .controller(BooleanControllerBuilder::create)
+                        .build())
+                .build();
+
+        return ConfigCategory.createBuilder()
+                .name(Component.literal("Gameplay & Library"))
+                .group(treeGroup)
+                .group(anvilGroup)
+                .build();
+    }
+
     private MobCategoryScreen() { }
 
     public static Screen create(Screen parent) {
         var root = YetAnotherConfigLib.createBuilder().title(Component.literal("EnchLib"));
+        root.category(buildGameplayCategory());
         root.category(PlaceholderCategory.createBuilder().name(Component.literal("Available Enchantments"))
                 .screen((client, screen) -> availableScreen(screen)).build());
         root.category(PlaceholderCategory.createBuilder().name(Component.literal("Enchant Detail"))

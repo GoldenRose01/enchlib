@@ -54,6 +54,7 @@ dependencies {
 
     // Kotlinx Serialization
     implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:${project.kotlinx_serialization_version}"
+    testImplementation "org.jetbrains.kotlin:kotlin-test"
 
     // Optional UI APIs supplied in External_mod; compile-time only, never bundled in EnchLib.
     compileOnly fileTree(dir: "External_mod", include: [

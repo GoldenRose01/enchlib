@@ -57,6 +57,38 @@ public final class ClothConfigScreen {
                 .setSaveConsumer(goldenrose01.enchlib.weapons.AxesAreWeaponsConfig::setEnabled)
                 .build());
         gameplay.addEntry(weaponsGroup.build());
+
+        var anvilGroup = entries.startSubCategory(text("Preset & Anvil")).setExpanded(true);
+        String[] profiles = goldenrose01.enchlib.config.PresetManager.INSTANCE.availableProfiles().toArray(String[]::new);
+        String currentProfile = goldenrose01.enchlib.config.PresetManager.INSTANCE.getActiveProfile().getId();
+        anvilGroup.add(entries.startSelector(text("Active Preset Profile"), profiles, currentProfile)
+                .setDefaultValue("vanilla")
+                .setSaveConsumer(changed(currentProfile, v -> goldenrose01.enchlib.config.PresetManager.INSTANCE.applyProfile(v)))
+                .build());
+        anvilGroup.add(entries.startIntField(text("Anvil Max Cost Cap"), goldenrose01.enchlib.api.XpCostCalculator.INSTANCE.getAnvilMaxCostCap())
+                .setMin(1).setMax(1000).setDefaultValue(39)
+                .setSaveConsumer(v -> goldenrose01.enchlib.api.XpCostCalculator.INSTANCE.setAnvilMaxCostCap(v))
+                .build());
+        anvilGroup.add(entries.startBooleanToggle(text("Remove 'Too Expensive!' Cap"), goldenrose01.enchlib.api.XpCostCalculator.INSTANCE.getRemoveTooExpensiveCap())
+                .setDefaultValue(false)
+                .setSaveConsumer(v -> goldenrose01.enchlib.api.XpCostCalculator.INSTANCE.setRemoveTooExpensiveCap(v))
+                .build());
+        anvilGroup.add(entries.startBooleanToggle(text("Flat Anvil Repair Penalty"), goldenrose01.enchlib.api.AnvilRepairScaler.INSTANCE.getFlatRepairPenalty())
+                .setDefaultValue(false)
+                .setSaveConsumer(v -> goldenrose01.enchlib.api.AnvilRepairScaler.INSTANCE.setFlatRepairPenalty(v))
+                .build());
+        gameplay.addEntry(anvilGroup.build());
+
+        var utilGroup = entries.startSubCategory(text("Utilities & Diagnostics")).setExpanded(true);
+        utilGroup.add(entries.startIntField(text("VeinMiner Max Blocks"), goldenrose01.enchlib.mining.VeinMinerHandler.INSTANCE.getDefaultMaxBlocks())
+                .setMin(1).setMax(256).setDefaultValue(32)
+                .setSaveConsumer(v -> goldenrose01.enchlib.mining.VeinMinerHandler.INSTANCE.setDefaultMaxBlocks(v))
+                .build());
+        utilGroup.add(entries.startBooleanToggle(text("Admin Audit Log Enabled"), goldenrose01.enchlib.utils.AdminAuditLog.INSTANCE.getEnabled())
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> goldenrose01.enchlib.utils.AdminAuditLog.INSTANCE.setEnabled(v))
+                .build());
+        gameplay.addEntry(utilGroup.build());
         availability.addEntry(entries.startTextDescription(text(
                 "World settings. Expand an enchantment to edit it; use Reset to restore its preset. Changes apply with Save & Done. Multiplayer requires operator level 2.")).build());
         // Without a world there is no authoritative configuration to edit.

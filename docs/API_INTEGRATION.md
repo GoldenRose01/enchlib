@@ -16,7 +16,7 @@ Compile against EnchLib's API, but keep it optional at runtime. The exact artifa
 
 ```groovy
 dependencies {
-    modCompileOnly files("libs/enchlib-mc26.3-1.5.0.jar")
+    modCompileOnly files("libs/enchlib-mc26.3-2.0.0.jar")
 }
 ```
 

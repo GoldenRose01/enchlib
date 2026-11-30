@@ -10,14 +10,21 @@ import com.mojang.brigadier.CommandDispatcher
 import goldenrose01.enchlib.commands.DebugCommands
 import goldenrose01.enchlib.commands.EnchLibCommands
 import goldenrose01.enchlib.commands.GameSetCommand
+import goldenrose01.enchlib.commands.InspectCommand
 import goldenrose01.enchlib.config.MobCategoryManager
 import goldenrose01.enchlib.config.GlobalConfigIO
 import goldenrose01.enchlib.network.ConfigSyncNetworking
 import goldenrose01.enchlib.api.EnchantLibAPI
+import goldenrose01.enchlib.api.EnchantmentCooldownManager
+import goldenrose01.enchlib.config.ConfigValidator
+import goldenrose01.enchlib.network.PacketBatcher
 import goldenrose01.enchlib.tree.TreeCutConfig
 import goldenrose01.enchlib.tree.TreeCutHandler
+import goldenrose01.enchlib.utils.TickEffectScheduler
 import goldenrose01.enchlib.weapons.AxesAreWeaponsConfig
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents
 
 import org.slf4j.LoggerFactory
 
@@ -40,6 +47,15 @@ object Enchlib : ModInitializer {
             EnchantLibAPI.registerRarityDefaults(loadRarityDefaults(GlobalConfigIO.readPresetFile("EnchRarity.config")))
             MobCategoryManager.reload(server)
             ConfigSyncNetworking.serverStarted(server)
+            ConfigValidator.validate(server)
+        }
+        ServerTickEvents.END_SERVER_TICK.register { server ->
+            TickEffectScheduler.tick(server)
+        }
+        ServerPlayConnectionEvents.DISCONNECT.register { handler, _ ->
+            val playerId = handler.player.uuid
+            EnchantmentCooldownManager.clearPlayer(playerId)
+            PacketBatcher.clear(playerId)
         }
         ServerLifecycleEvents.SERVER_STOPPING.register { server ->
             ConfigSyncNetworking.serverStopping(server)
@@ -52,6 +68,7 @@ object Enchlib : ModInitializer {
             EnchLibCommands.register(dispatcher)
             DebugCommands.register(dispatcher)
             GameSetCommand.register(dispatcher)
+            InspectCommand.register(dispatcher)
         }
     }
 
