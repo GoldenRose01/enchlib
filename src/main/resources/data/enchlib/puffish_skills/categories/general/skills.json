@@ -1,0 +1,200 @@
+{
+    "root_general": {
+        "definition": "root_general",
+        "x": 0,
+        "y": 0,
+        "root": true
+    },
+    "unlock_tab_weapons": {
+        "definition": "unlock_tab_weapons",
+        "x": -150,
+        "y": -90,
+        "root": false
+    },
+    "unlock_tab_tools": {
+        "definition": "unlock_tab_tools",
+        "x": 150,
+        "y": -90,
+        "root": false
+    },
+    "unlock_tab_armor": {
+        "definition": "unlock_tab_armor",
+        "x": -150,
+        "y": 90,
+        "root": false
+    },
+    "unlock_tab_bows": {
+        "definition": "unlock_tab_bows",
+        "x": 150,
+        "y": 90,
+        "root": false
+    },
+    "milestone_weapons": {
+        "definition": "milestone_weapons",
+        "x": -290,
+        "y": -150,
+        "root": false
+    },
+    "milestone_tools": {
+        "definition": "milestone_tools",
+        "x": 290,
+        "y": -150,
+        "root": false
+    },
+    "milestone_armor": {
+        "definition": "milestone_armor",
+        "x": -290,
+        "y": 150,
+        "root": false
+    },
+    "milestone_bows": {
+        "definition": "milestone_bows",
+        "x": 290,
+        "y": 150,
+        "root": false
+    },
+    "eldrich_surge_ragnarok": {
+        "definition": "eldrich_surge_ragnarok",
+        "x": -410,
+        "y": -190,
+        "root": false
+    },
+    "eldrich_surge_red_moon": {
+        "definition": "eldrich_surge_red_moon",
+        "x": -410,
+        "y": -90,
+        "root": false
+    },
+    "eldrich_surge_welding": {
+        "definition": "eldrich_surge_welding",
+        "x": 410,
+        "y": -150,
+        "root": false
+    },
+    "eldrich_surge_enduring": {
+        "definition": "eldrich_surge_enduring",
+        "x": 520,
+        "y": -200,
+        "root": false
+    },
+    "eldrich_surge_trench_spell": {
+        "definition": "eldrich_surge_trench_spell",
+        "x": 520,
+        "y": -100,
+        "root": false
+    },
+    "eldrich_surge_soulbond": {
+        "definition": "eldrich_surge_soulbond",
+        "x": -410,
+        "y": 150,
+        "root": false
+    },
+    "eldrich_surge_vacuum": {
+        "definition": "eldrich_surge_vacuum",
+        "x": -520,
+        "y": 150,
+        "root": false
+    },
+    "eldrich_surge_siphon": {
+        "definition": "eldrich_surge_siphon",
+        "x": -630,
+        "y": 100,
+        "root": false
+    },
+    "eldrich_surge_refill": {
+        "definition": "eldrich_surge_refill",
+        "x": -630,
+        "y": 200,
+        "root": false
+    },
+    "eldrich_surge_cocktail_spell": {
+        "definition": "eldrich_surge_cocktail_spell",
+        "x": -410,
+        "y": 250,
+        "root": false
+    },
+    "eldrich_surge_happy_boost": {
+        "definition": "eldrich_surge_happy_boost",
+        "x": 410,
+        "y": 150,
+        "root": false
+    },
+    "eldrich_surge_engine": {
+        "definition": "eldrich_surge_engine",
+        "x": 520,
+        "y": 100,
+        "root": false
+    },
+    "eldrich_surge_storm_spell": {
+        "definition": "eldrich_surge_storm_spell",
+        "x": 520,
+        "y": 200,
+        "root": false
+    },
+    "minecraft_unbreaking": {
+        "definition": "minecraft_unbreaking",
+        "x": 0,
+        "y": -110,
+        "root": false
+    },
+    "eldrich_surge_magnetic": {
+        "definition": "eldrich_surge_magnetic",
+        "x": 0,
+        "y": -210,
+        "root": false
+    },
+    "minecraft_vanishing_curse": {
+        "definition": "minecraft_vanishing_curse",
+        "x": -80,
+        "y": -290,
+        "root": false
+    },
+    "eldrich_surge_curse_of_fragility": {
+        "definition": "eldrich_surge_curse_of_fragility",
+        "x": 0,
+        "y": -310,
+        "root": false
+    },
+    "eldrich_surge_curse_of_incompatibility": {
+        "definition": "eldrich_surge_curse_of_incompatibility",
+        "x": 80,
+        "y": -290,
+        "root": false
+    },
+    "eldrich_surge_curse_of_slippery": {
+        "definition": "eldrich_surge_curse_of_slippery",
+        "x": -80,
+        "y": -380,
+        "root": false
+    },
+    "eldrich_surge_curse_of_fatigue": {
+        "definition": "eldrich_surge_curse_of_fatigue",
+        "x": 0,
+        "y": -400,
+        "root": false
+    },
+    "eldrich_surge_curse_of_the_forest": {
+        "definition": "eldrich_surge_curse_of_the_forest",
+        "x": 80,
+        "y": -380,
+        "root": false
+    },
+    "minecraft_feather_falling": {
+        "definition": "minecraft_feather_falling",
+        "x": 0,
+        "y": 110,
+        "root": false
+    },
+    "eldrich_surge_armored": {
+        "definition": "eldrich_surge_armored",
+        "x": 0,
+        "y": 210,
+        "root": false
+    },
+    "eldrich_surge_kinetic_protection": {
+        "definition": "eldrich_surge_kinetic_protection",
+        "x": 0,
+        "y": 310,
+        "root": false
+    }
+}

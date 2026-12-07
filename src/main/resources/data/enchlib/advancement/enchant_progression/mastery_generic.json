@@ -1,0 +1,18 @@
+{
+    "parent": "enchlib:enchant_progression/root",
+    "display": {
+        "icon": {
+            "id": "minecraft:nether_star"
+        },
+        "title": "Maestria Universale",
+        "description": "Usa o danneggia oggetti 50 volte",
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true
+    },
+    "criteria": {
+        "req": {
+            "trigger": "minecraft:impossible"
+        }
+    }
+}

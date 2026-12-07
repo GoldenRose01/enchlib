@@ -94,6 +94,10 @@ processResources {
     }
 }
 
+tasks.withType(Test).configureEach {
+    systemProperty("enchlib.syncResources", System.getProperty("enchlib.syncResources", "false"))
+}
+
 // Configurazione per Java 25 (richiesta da Minecraft 26.3)
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 25

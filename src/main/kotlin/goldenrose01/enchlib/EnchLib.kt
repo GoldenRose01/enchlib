@@ -26,6 +26,7 @@ import goldenrose01.enchlib.progression.ItemEnchantmentSync
 import goldenrose01.enchlib.progression.PlayerEnchantmentProgression
 import goldenrose01.enchlib.progression.ProgressiveUsageEvents
 import goldenrose01.enchlib.skills.EnchantmentAdvancementGenerator
+import goldenrose01.enchlib.skills.EnchantmentObjectivesConfig
 import goldenrose01.enchlib.skills.SkillTreeLayoutConfig
 import goldenrose01.enchlib.tree.TreeCutConfig
 import goldenrose01.enchlib.tree.TreeCutHandler
@@ -55,6 +56,7 @@ object Enchlib : ModInitializer {
         ServerLifecycleEvents.SERVER_STARTED.register { server ->
             GlobalConfigIO.openWorld(server)
             EnchLibOverhaulConfig.load()
+            EnchantmentObjectivesConfig.load()
             SkillTreeLayoutConfig.load()
             if (EnchLibOverhaulConfig.get().skillTree.autoGenerateTreeFromConfig) {
                 SkillTreeLayoutConfig.exportPuffishDatapack(server)
@@ -77,6 +79,7 @@ object Enchlib : ModInitializer {
         }
         ServerPlayConnectionEvents.JOIN.register { handler, _, _ ->
             PlayerEnchantmentProgression.onPlayerJoin(handler.player)
+            PuffishSkillsCompat.onPlayerJoin(handler.player)
         }
         ServerPlayConnectionEvents.DISCONNECT.register { handler, _ ->
             val playerId = handler.player.uuid

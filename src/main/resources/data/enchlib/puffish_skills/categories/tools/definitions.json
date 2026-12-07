@@ -1,0 +1,339 @@
+{
+    "root_tools": {
+        "title": "Maestria Strumenti",
+        "description": "Incantesimi per Picconi, Pale, Asce da lavoro, Zappe e Canne da Pesca.",
+        "cost": 0,
+        "size": 1.5,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_pickaxe"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_efficiency": {
+        "title": "Efficiency",
+        "description": "Focus: Velocità Scavo | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Possiedi almeno un Piccone di Pietra E Rompi 512 blocchi con i tools\nSkip anticipato: 5 Punti Skill\nRichiede: root_tools",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:golden_pickaxe"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:efficiency",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "mastery_tools": {
+        "title": "Maestria Strumenti",
+        "description": "Sblocca gli incantesimi avanzati degli Strumenti.",
+        "extra_description": "Obiettivo (1 pt): Mina 128 blocchi con gli strumenti\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_efficiency",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:diamond_pickaxe"
+            }
+        },
+        "rewards": []
+    },
+    "eldrich_surge_pruning": {
+        "title": "Pruning",
+        "description": "Focus: Raccolta Foglie/Colture | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Rompi 32 foglie/colture\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_tools",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:shears"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:pruning",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_digger": {
+        "title": "Digger",
+        "description": "Focus: Scavo Area | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Mina 128 blocchi\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_tools",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_shovel"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:digger",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_lumberjack": {
+        "title": "Lumberjack",
+        "description": "Focus: Taglio Alberi | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Taglia 32 tronchi\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_tools",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_axe"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:lumberjack",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "gate_tools_2": {
+        "title": "Strumenti II",
+        "description": "Gate intermedio Strumenti: sblocca gli incantesimi avanzati.",
+        "extra_description": "Sblocco (1 pt): Piccone con Efficiency + Fortune E Mina 1024 blocchi\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_digger",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:netherite_pickaxe"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_fortune": {
+        "title": "Fortune",
+        "description": "Focus: Moltiplicazione Minerali (Ponte) | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Crafta un Piccone E Mina 64 minerali di 4 categorie diverse\nSkip anticipato: 5 Punti Skill\nRichiede: gate_tools_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:emerald"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:fortune",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "minecraft_silk_touch": {
+        "title": "Silk Touch",
+        "description": "Focus: Raccolta Integra | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Possiedi un Piccone di Ferro+ E Mina 256 blocchi solidi\nSkip anticipato: 5 Punti Skill\nRichiede: gate_tools_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:cobweb"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:silk_touch",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_excavator": {
+        "title": "Excavator",
+        "description": "Focus: Scavo 3x3 | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Mina 256 blocchi\nSkip anticipato: 5 Punti Skill\nRichiede: gate_tools_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:diamond_shovel"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:excavator",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_veinminer": {
+        "title": "Veinminer",
+        "description": "Focus: Scavo Vene Minerali | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Estrai 64 minerali\nSkip anticipato: 5 Punti Skill\nRichiede: root_tools",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:diamond_pickaxe"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:veinminer",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_smelting": {
+        "title": "Smelting",
+        "description": "Focus: Fusione Automatica | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Estrai 128 minerali\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_veinminer",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:blast_furnace"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:smelting",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_sickened_of_hell": {
+        "title": "Sickened of Hell",
+        "description": "Focus: Scavo Nether | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Mina 64 blocchi nel Nether\nSkip anticipato: 5 Punti Skill\nRichiede: root_tools",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:netherrack"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:sickened_of_hell",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "minecraft_lure": {
+        "title": "Lure",
+        "description": "Focus: Velocità Pesca | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Pesca 10 pesci\nSkip anticipato: 5 Punti Skill\nRichiede: root_tools",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:fishing_rod"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:lure",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "minecraft_luck_of_the_sea": {
+        "title": "Luck of the Sea",
+        "description": "Focus: Fortuna Pesca | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Pesca 15 pesci\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_lure",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:cod"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:luck_of_the_sea",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_fanatic": {
+        "title": "Fanatic",
+        "description": "Focus: Pesca Avanzata | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Pesca 20 pesci\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_luck_of_the_sea",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:salmon"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:fanatic",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_fisherman": {
+        "title": "Fisherman",
+        "description": "Focus: Pesca Istantanea | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Pesca 30 pesci\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_fanatic",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:tropical_fish"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:fisherman",
+                    "max_level": 1
+                }
+            }
+        ]
+    }
+}

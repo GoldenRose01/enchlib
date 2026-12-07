@@ -1,0 +1,37 @@
+{
+    "unlocked_by_default": false,
+    "title": "Armi",
+    "starting_points": 1,
+    "icon": {
+        "type": "item",
+        "data": {
+            "item": "minecraft:diamond_sword"
+        }
+    },
+    "background": {
+        "texture": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+        "width": 16,
+        "height": 16,
+        "position": "tile"
+    },
+    "colors": {
+        "connections": {
+            "locked": {
+                "fill": "#23211d",
+                "stroke": "#272521"
+            },
+            "available": {
+                "fill": "#595856",
+                "stroke": "#605e5c"
+            },
+            "unlocked": {
+                "fill": "#b37d12",
+                "stroke": "#bf8c26"
+            },
+            "excluded": {
+                "fill": "#b31212",
+                "stroke": "#bf2626"
+            }
+        }
+    }
+}

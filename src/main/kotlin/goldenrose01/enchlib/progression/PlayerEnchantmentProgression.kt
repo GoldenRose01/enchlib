@@ -3,6 +3,7 @@ package goldenrose01.enchlib.progression
 import goldenrose01.enchlib.config.EnchLibOverhaulConfig
 import goldenrose01.enchlib.config.GlobalConfigIO
 import goldenrose01.enchlib.network.PlayerProgressionSyncPayload
+import goldenrose01.enchlib.skills.EnchantmentCatalogMetadata
 import goldenrose01.enchlib.utils.EnchLogger
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -25,6 +26,10 @@ object PlayerEnchantmentProgression {
     data class PlayerData(
         val unlockedLevels: MutableMap<String, Int> = mutableMapOf(),
         val usageXp: MutableMap<String, Int> = mutableMapOf(),
+        val objectiveCounters: MutableMap<String, Int> = mutableMapOf(),
+        val oreCategoriesMined: MutableMap<String, Int> = mutableMapOf(),
+        val craftedItems: MutableSet<String> = mutableSetOf(),
+        val toolsSeenAtOne: MutableSet<String> = mutableSetOf(),
         var skillPoints: Int = 0
     )
 
@@ -104,6 +109,54 @@ object PlayerEnchantmentProgression {
     }
 
     @JvmStatic
+    fun incrementObjective(player: ServerPlayer, counterKey: String, amount: Int = 1): Int {
+        if (amount <= 0) return getObjectiveCount(player, counterKey)
+        val data = getPlayerData(player)
+        val next = (data.objectiveCounters[counterKey] ?: 0) + amount
+        data.objectiveCounters[counterKey] = next
+        saveToDisk(player.uuid, data)
+        return next
+    }
+
+    @JvmStatic
+    fun getObjectiveCount(player: ServerPlayer, counterKey: String): Int =
+        getPlayerData(player).objectiveCounters[counterKey] ?: 0
+
+    @JvmStatic
+    fun recordOreCategoryMined(player: ServerPlayer, category: String) {
+        val data = getPlayerData(player)
+        data.oreCategoriesMined[category] = (data.oreCategoriesMined[category] ?: 0) + 1
+        saveToDisk(player.uuid, data)
+    }
+
+    @JvmStatic
+    fun recordCraftedItem(player: ServerPlayer, category: String) {
+        val data = getPlayerData(player)
+        if (data.craftedItems.add(category)) {
+            saveToDisk(player.uuid, data)
+        }
+    }
+
+    @JvmStatic
+    fun recordToolAtOneDurability(player: ServerPlayer, toolSignature: String) {
+        val data = getPlayerData(player)
+        if (data.toolsSeenAtOne.add(toolSignature)) {
+            data.objectiveCounters["tools_at_one_durability"] = data.toolsSeenAtOne.size
+            saveToDisk(player.uuid, data)
+        }
+    }
+
+    @JvmStatic
+    fun updateMaxXpLevel(player: ServerPlayer) {
+        val data = getPlayerData(player)
+        val cur = data.objectiveCounters["max_xp_level_reached"] ?: 0
+        if (player.experienceLevel > cur) {
+            data.objectiveCounters["max_xp_level_reached"] = player.experienceLevel
+            saveToDisk(player.uuid, data)
+        }
+    }
+
+    @JvmStatic
     fun addSkillPoints(player: ServerPlayer, amount: Int) {
         if (amount == 0) return
         val data = getPlayerData(player)
@@ -130,7 +183,10 @@ object PlayerEnchantmentProgression {
         if (nextXp >= threshold) {
             data.usageXp[enchantmentId] = nextXp - threshold
             data.skillPoints += 1
-            onThresholdReached?.invoke(player, enchantmentId, unlockedLevel)
+            val maxAllowed = EnchantmentCatalogMetadata.ALL.firstOrNull { it.id == enchantmentId }?.maxLevel ?: 10
+            val newLevel = (unlockedLevel + 1).coerceAtMost(maxAllowed)
+            data.unlockedLevels[enchantmentId] = newLevel
+            onThresholdReached?.invoke(player, enchantmentId, newLevel)
         } else {
             data.usageXp[enchantmentId] = nextXp
         }

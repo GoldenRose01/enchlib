@@ -1,0 +1,385 @@
+{
+    "root_bows": {
+        "title": "Maestria Archi",
+        "description": "Incantesimi per Archi, Balestre e combattimento a distanza.",
+        "cost": 0,
+        "size": 1.5,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:bow"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_quick_charge": {
+        "title": "Quick Charge",
+        "description": "Focus: Ricarica Rapida | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Scocca 20 frecce/dardi\nSkip anticipato: 5 Punti Skill\nRichiede: root_bows",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:crossbow"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:quick_charge",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "mastery_bow": {
+        "title": "Maestria Arco & Balestra",
+        "description": "Sblocca gli incantesimi di Arco e Balestra.",
+        "extra_description": "Obiettivo (1 pt): Colpisci 15 bersagli a distanza\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_quick_charge",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:bow"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_power": {
+        "title": "Power",
+        "description": "Focus: Danno Frecce | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Crafta un Arco E Uccidi un mob con l'Arco al Livello XP 30+\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_bow",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:arrow"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:power",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "minecraft_multishot": {
+        "title": "Multishot",
+        "description": "Focus: Triplo Dardo | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Scocca 25 dardi\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_bow",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:crossbow"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:multishot",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "minecraft_piercing": {
+        "title": "Piercing",
+        "description": "Focus: Perforazione Dardi | Livelli: 1 -> 4 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 25 bersagli\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_bow",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:spectral_arrow"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:piercing",
+                    "max_level": 4
+                }
+            }
+        ]
+    },
+    "eldrich_surge_sniper": {
+        "title": "Sniper",
+        "description": "Focus: Danno Lunga Distanza | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpo oltre 25 blocchi\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_power",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:spyglass"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:sniper",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_replenish": {
+        "title": "Replenish",
+        "description": "Focus: Recupero Munizioni | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Scocca 50 frecce\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_multishot",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:arrow"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:replenish",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_curse_of_target": {
+        "title": "Curse of Target",
+        "description": "Focus: Maledizione Bersaglio | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: minecraft_piercing",
+        "cost": 0,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:target"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:curse_of_target",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "gate_bow_2": {
+        "title": "Arco II",
+        "description": "Gate intermedio Arco & Balestra.",
+        "extra_description": "Sblocco (1 pt): Arco con Power + Punch E Uccidi 100 mob con l'Arco\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_replenish",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:bow"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_punch": {
+        "title": "Punch",
+        "description": "Focus: Contraccolpo Frecce | Livelli: 1 -> 2 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 15 nemici a distanza\nSkip anticipato: 5 Punti Skill\nRichiede: gate_bow_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:slime_ball"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:punch",
+                    "max_level": 2
+                }
+            }
+        ]
+    },
+    "eldrich_surge_elasticity": {
+        "title": "Elasticity",
+        "description": "Focus: Tensione / Velocità | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Scocca 60 frecce\nSkip anticipato: 5 Punti Skill\nRichiede: gate_bow_2",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:string"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:elasticity",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_swiftness": {
+        "title": "Swiftness",
+        "description": "Focus: Velocità Proiettile | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 50 colpi a distanza\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_elasticity",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:sugar"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:swiftness",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_accuracy_shot": {
+        "title": "Accuracy Shot",
+        "description": "Focus: Mira Senza Gravità | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 25 colpi a distanza\nSkip anticipato: 5 Punti Skill\nRichiede: root_bows",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:ender_eye"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:accuracy_shot",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "minecraft_infinity": {
+        "title": "Infinity",
+        "description": "Focus: Frecce Infinite | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Scocca 100 frecce totali\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_accuracy_shot",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:spectral_arrow"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:infinity",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "minecraft_flame": {
+        "title": "Flame",
+        "description": "Focus: Frecce Infuocate (Ponte) | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 10 colpi infuocati\nSkip anticipato: 5 Punti Skill\nRichiede: root_bows",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:fire_charge"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:flame",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_pop": {
+        "title": "Pop",
+        "description": "Focus: Impatto Esplosivo | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 30 kill con Arco\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_flame",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:firework_rocket"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:pop",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_theft": {
+        "title": "Theft",
+        "description": "Focus: Furto a Distanza | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 40 kill a distanza\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_flame",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:emerald"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:theft",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_nineleven": {
+        "title": "Nineleven",
+        "description": "Focus: Impatto Devastante | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 100 kill a distanza\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_pop",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:tnt"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:nineleven",
+                    "max_level": 1
+                }
+            }
+        ]
+    }
+}

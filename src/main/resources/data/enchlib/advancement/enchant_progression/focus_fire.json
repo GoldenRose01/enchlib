@@ -1,0 +1,18 @@
+{
+    "parent": "enchlib:enchant_progression/mastery_sword",
+    "display": {
+        "icon": {
+            "id": "minecraft:blaze_powder"
+        },
+        "title": "Focus: Elementale Fuoco",
+        "description": "Uccidi 10 mob infuocati",
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true
+    },
+    "criteria": {
+        "req": {
+            "trigger": "minecraft:impossible"
+        }
+    }
+}

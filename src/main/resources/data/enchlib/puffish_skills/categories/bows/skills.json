@@ -1,0 +1,116 @@
+{
+    "root_bows": {
+        "definition": "root_bows",
+        "x": 0,
+        "y": 0,
+        "root": true
+    },
+    "minecraft_quick_charge": {
+        "definition": "minecraft_quick_charge",
+        "x": -120,
+        "y": 0,
+        "root": false
+    },
+    "mastery_bow": {
+        "definition": "mastery_bow",
+        "x": -220,
+        "y": 0,
+        "root": false
+    },
+    "minecraft_power": {
+        "definition": "minecraft_power",
+        "x": -320,
+        "y": -70,
+        "root": false
+    },
+    "minecraft_multishot": {
+        "definition": "minecraft_multishot",
+        "x": -320,
+        "y": 0,
+        "root": false
+    },
+    "minecraft_piercing": {
+        "definition": "minecraft_piercing",
+        "x": -320,
+        "y": 70,
+        "root": false
+    },
+    "eldrich_surge_sniper": {
+        "definition": "eldrich_surge_sniper",
+        "x": -420,
+        "y": -70,
+        "root": false
+    },
+    "eldrich_surge_replenish": {
+        "definition": "eldrich_surge_replenish",
+        "x": -420,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_curse_of_target": {
+        "definition": "eldrich_surge_curse_of_target",
+        "x": -420,
+        "y": 70,
+        "root": false
+    },
+    "gate_bow_2": {
+        "definition": "gate_bow_2",
+        "x": -520,
+        "y": 0,
+        "root": false
+    },
+    "minecraft_punch": {
+        "definition": "minecraft_punch",
+        "x": -620,
+        "y": -60,
+        "root": false
+    },
+    "eldrich_surge_elasticity": {
+        "definition": "eldrich_surge_elasticity",
+        "x": -620,
+        "y": 60,
+        "root": false
+    },
+    "eldrich_surge_swiftness": {
+        "definition": "eldrich_surge_swiftness",
+        "x": -720,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_accuracy_shot": {
+        "definition": "eldrich_surge_accuracy_shot",
+        "x": 0,
+        "y": -240,
+        "root": false
+    },
+    "minecraft_infinity": {
+        "definition": "minecraft_infinity",
+        "x": 0,
+        "y": -340,
+        "root": false
+    },
+    "minecraft_flame": {
+        "definition": "minecraft_flame",
+        "x": 260,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_pop": {
+        "definition": "eldrich_surge_pop",
+        "x": 360,
+        "y": -60,
+        "root": false
+    },
+    "eldrich_surge_theft": {
+        "definition": "eldrich_surge_theft",
+        "x": 360,
+        "y": 60,
+        "root": false
+    },
+    "eldrich_surge_nineleven": {
+        "definition": "eldrich_surge_nineleven",
+        "x": 470,
+        "y": 0,
+        "root": false
+    }
+}

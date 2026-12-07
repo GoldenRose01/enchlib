@@ -1,0 +1,380 @@
+{
+    "root_weapons": {
+        "definition": "root_weapons",
+        "x": 0,
+        "y": 0,
+        "root": true
+    },
+    "minecraft_sweeping_edge": {
+        "definition": "minecraft_sweeping_edge",
+        "x": -110,
+        "y": 0,
+        "root": false
+    },
+    "mastery_sword": {
+        "definition": "mastery_sword",
+        "x": -210,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_katana": {
+        "definition": "eldrich_surge_katana",
+        "x": -310,
+        "y": -70,
+        "root": false
+    },
+    "eldrich_surge_dash": {
+        "definition": "eldrich_surge_dash",
+        "x": -310,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_inking": {
+        "definition": "eldrich_surge_inking",
+        "x": -310,
+        "y": 70,
+        "root": false
+    },
+    "eldrich_surge_butcher": {
+        "definition": "eldrich_surge_butcher",
+        "x": -410,
+        "y": -140,
+        "root": false
+    },
+    "eldrich_surge_creeping_threat": {
+        "definition": "eldrich_surge_creeping_threat",
+        "x": -410,
+        "y": -70,
+        "root": false
+    },
+    "eldrich_surge_exorcist": {
+        "definition": "eldrich_surge_exorcist",
+        "x": -410,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_flogging": {
+        "definition": "eldrich_surge_flogging",
+        "x": -410,
+        "y": 70,
+        "root": false
+    },
+    "eldrich_surge_herbicide": {
+        "definition": "eldrich_surge_herbicide",
+        "x": -510,
+        "y": -140,
+        "root": false
+    },
+    "eldrich_surge_smoother": {
+        "definition": "eldrich_surge_smoother",
+        "x": -510,
+        "y": -70,
+        "root": false
+    },
+    "eldrich_surge_witch_hunter": {
+        "definition": "eldrich_surge_witch_hunter",
+        "x": -510,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_catapult": {
+        "definition": "eldrich_surge_catapult",
+        "x": -510,
+        "y": 70,
+        "root": false
+    },
+    "gate_sword_2": {
+        "definition": "gate_sword_2",
+        "x": -610,
+        "y": 0,
+        "root": false
+    },
+    "minecraft_knockback": {
+        "definition": "minecraft_knockback",
+        "x": -710,
+        "y": -110,
+        "root": false
+    },
+    "eldrich_surge_backslash": {
+        "definition": "eldrich_surge_backslash",
+        "x": -710,
+        "y": -35,
+        "root": false
+    },
+    "eldrich_surge_fear": {
+        "definition": "eldrich_surge_fear",
+        "x": -710,
+        "y": 35,
+        "root": false
+    },
+    "eldrich_surge_midas_touch": {
+        "definition": "eldrich_surge_midas_touch",
+        "x": -710,
+        "y": 110,
+        "root": false
+    },
+    "eldrich_surge_superweight": {
+        "definition": "eldrich_surge_superweight",
+        "x": -810,
+        "y": -110,
+        "root": false
+    },
+    "minecraft_looting": {
+        "definition": "minecraft_looting",
+        "x": -810,
+        "y": -35,
+        "root": false
+    },
+    "eldrich_surge_launch": {
+        "definition": "eldrich_surge_launch",
+        "x": -810,
+        "y": 35,
+        "root": false
+    },
+    "eldrich_surge_quick_hit": {
+        "definition": "eldrich_surge_quick_hit",
+        "x": -810,
+        "y": 110,
+        "root": false
+    },
+    "eldrich_surge_dual_sweeping": {
+        "definition": "eldrich_surge_dual_sweeping",
+        "x": -910,
+        "y": -70,
+        "root": false
+    },
+    "eldrich_surge_triumph": {
+        "definition": "eldrich_surge_triumph",
+        "x": -910,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_experienced": {
+        "definition": "eldrich_surge_experienced",
+        "x": -910,
+        "y": 70,
+        "root": false
+    },
+    "eldrich_surge_curse_of_perish": {
+        "definition": "eldrich_surge_curse_of_perish",
+        "x": -1010,
+        "y": -35,
+        "root": false
+    },
+    "eldrich_surge_curse_of_spider": {
+        "definition": "eldrich_surge_curse_of_spider",
+        "x": -1010,
+        "y": 35,
+        "root": false
+    },
+    "eldrich_surge_bane_of_end": {
+        "definition": "eldrich_surge_bane_of_end",
+        "x": -70,
+        "y": -250,
+        "root": false
+    },
+    "eldrich_surge_void_sweep": {
+        "definition": "eldrich_surge_void_sweep",
+        "x": 0,
+        "y": -340,
+        "root": false
+    },
+    "minecraft_fire_aspect": {
+        "definition": "minecraft_fire_aspect",
+        "x": 270,
+        "y": -60,
+        "root": false
+    },
+    "eldrich_surge_bloody_mary": {
+        "definition": "eldrich_surge_bloody_mary",
+        "x": 370,
+        "y": -110,
+        "root": false
+    },
+    "eldrich_surge_payback": {
+        "definition": "eldrich_surge_payback",
+        "x": 370,
+        "y": -20,
+        "root": false
+    },
+    "eldrich_surge_lunge": {
+        "definition": "eldrich_surge_lunge",
+        "x": 370,
+        "y": 70,
+        "root": false
+    },
+    "eldrich_surge_comet_slam": {
+        "definition": "eldrich_surge_comet_slam",
+        "x": 480,
+        "y": -60,
+        "root": false
+    },
+    "eldrich_surge_heavy_impact": {
+        "definition": "eldrich_surge_heavy_impact",
+        "x": 0,
+        "y": 120,
+        "root": false
+    },
+    "mastery_axe": {
+        "definition": "mastery_axe",
+        "x": 0,
+        "y": 230,
+        "root": false
+    },
+    "eldrich_surge_undead_slayer": {
+        "definition": "eldrich_surge_undead_slayer",
+        "x": -90,
+        "y": 320,
+        "root": false
+    },
+    "minecraft_breach": {
+        "definition": "minecraft_breach",
+        "x": 0,
+        "y": 320,
+        "root": false
+    },
+    "minecraft_density": {
+        "definition": "minecraft_density",
+        "x": 90,
+        "y": 320,
+        "root": false
+    },
+    "gate_axe_2": {
+        "definition": "gate_axe_2",
+        "x": 0,
+        "y": 420,
+        "root": false
+    },
+    "eldrich_surge_critical_chance": {
+        "definition": "eldrich_surge_critical_chance",
+        "x": -110,
+        "y": 510,
+        "root": false
+    },
+    "minecraft_wind_burst": {
+        "definition": "minecraft_wind_burst",
+        "x": 0,
+        "y": 510,
+        "root": false
+    },
+    "eldrich_surge_spirit_cast": {
+        "definition": "eldrich_surge_spirit_cast",
+        "x": 110,
+        "y": 510,
+        "root": false
+    },
+    "eldrich_surge_critical_damage": {
+        "definition": "eldrich_surge_critical_damage",
+        "x": -110,
+        "y": 600,
+        "root": false
+    },
+    "eldrich_surge_gravity_well": {
+        "definition": "eldrich_surge_gravity_well",
+        "x": 0,
+        "y": 600,
+        "root": false
+    },
+    "eldrich_surge_leeching_aspect": {
+        "definition": "eldrich_surge_leeching_aspect",
+        "x": 110,
+        "y": 600,
+        "root": false
+    },
+    "eldrich_surge_seismic_wave": {
+        "definition": "eldrich_surge_seismic_wave",
+        "x": -55,
+        "y": 690,
+        "root": false
+    },
+    "eldrich_surge_wrath_of_the_abyss": {
+        "definition": "eldrich_surge_wrath_of_the_abyss",
+        "x": 55,
+        "y": 690,
+        "root": false
+    },
+    "minecraft_impaling": {
+        "definition": "minecraft_impaling",
+        "x": -230,
+        "y": 210,
+        "root": false
+    },
+    "mastery_spear": {
+        "definition": "mastery_spear",
+        "x": -320,
+        "y": 270,
+        "root": false
+    },
+    "minecraft_loyalty": {
+        "definition": "minecraft_loyalty",
+        "x": -430,
+        "y": 230,
+        "root": false
+    },
+    "minecraft_riptide": {
+        "definition": "minecraft_riptide",
+        "x": -430,
+        "y": 310,
+        "root": false
+    },
+    "minecraft_channeling": {
+        "definition": "minecraft_channeling",
+        "x": -320,
+        "y": 380,
+        "root": false
+    },
+    "eldrich_surge_sea_breeze": {
+        "definition": "eldrich_surge_sea_breeze",
+        "x": -530,
+        "y": 230,
+        "root": false
+    },
+    "eldrich_surge_freeze_aspect": {
+        "definition": "eldrich_surge_freeze_aspect",
+        "x": -530,
+        "y": 310,
+        "root": false
+    },
+    "gate_spear_2": {
+        "definition": "gate_spear_2",
+        "x": -430,
+        "y": 440,
+        "root": false
+    },
+    "eldrich_surge_phalanx_stance": {
+        "definition": "eldrich_surge_phalanx_stance",
+        "x": -540,
+        "y": 440,
+        "root": false
+    },
+    "eldrich_surge_impaler_reach": {
+        "definition": "eldrich_surge_impaler_reach",
+        "x": -540,
+        "y": 520,
+        "root": false
+    },
+    "eldrich_surge_hole_in_one": {
+        "definition": "eldrich_surge_hole_in_one",
+        "x": -430,
+        "y": 520,
+        "root": false
+    },
+    "eldrich_surge_heartseeker": {
+        "definition": "eldrich_surge_heartseeker",
+        "x": -320,
+        "y": 520,
+        "root": false
+    },
+    "eldrich_surge_vanguard_charge": {
+        "definition": "eldrich_surge_vanguard_charge",
+        "x": -430,
+        "y": 600,
+        "root": false
+    },
+    "eldrich_surge_neptunes_will": {
+        "definition": "eldrich_surge_neptunes_will",
+        "x": -540,
+        "y": 600,
+        "root": false
+    }
+}

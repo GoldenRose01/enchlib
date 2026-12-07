@@ -1,0 +1,26 @@
+{
+    "normal": {
+        "bidirectional": [
+            [
+                "root_fusion_altar",
+                "eldrich_surge_blade_of_apocalypse"
+            ],
+            [
+                "root_fusion_altar",
+                "eldrich_surge_star_fate"
+            ],
+            [
+                "eldrich_surge_blade_of_apocalypse",
+                "eldrich_surge_gream_reaper"
+            ],
+            [
+                "eldrich_surge_gream_reaper",
+                "eldrich_surge_star_fate"
+            ],
+            [
+                "root_fusion_altar",
+                "eldrich_surge_deathbreak"
+            ]
+        ]
+    }
+}

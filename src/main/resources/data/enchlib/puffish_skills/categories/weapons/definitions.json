@@ -1,0 +1,1293 @@
+{
+    "root_weapons": {
+        "title": "Maestria Armi",
+        "description": "Incantesimi per Spade, Asce, Mazze, Lance e Tridenti.",
+        "cost": 0,
+        "size": 1.5,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_sword"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_sweeping_edge": {
+        "title": "Sweeping Edge",
+        "description": "Focus: AoE Spazzata | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 25 nemici in mischia\nSkip anticipato: 5 Punti Skill\nRichiede: root_weapons",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_sword"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:sweeping_edge",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "mastery_sword": {
+        "title": "Maestria Spada",
+        "description": "Sblocca gli incantesimi della Spada.",
+        "extra_description": "Obiettivo (1 pt): Uccidi 10 mob con la Spada\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_sweeping_edge",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:diamond_sword"
+            }
+        },
+        "rewards": []
+    },
+    "eldrich_surge_katana": {
+        "title": "Katana",
+        "description": "Focus: Danno Puro (sost. Sharpness) | Livelli: 1 -> 10 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 10000 mob\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_sword",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_sword"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:katana",
+                    "max_level": 10
+                }
+            }
+        ]
+    },
+    "eldrich_surge_dash": {
+        "title": "Dash",
+        "description": "Focus: Mobilità Scatto | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 25 nemici in sprint\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_sword",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:feather"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:dash",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_inking": {
+        "title": "Inking",
+        "description": "Focus: Cecità / Inchiostro | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 20 mob in mischia\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_sword",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:ink_sac"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:inking",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_butcher": {
+        "title": "Butcher",
+        "description": "Focus: Anti-Animali / Cibo | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 20 animali\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_katana",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:cooked_beef"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:butcher",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "eldrich_surge_creeping_threat": {
+        "title": "Creeping Threat",
+        "description": "Focus: Anti-Creeper | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 10 Creeper\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_katana",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:gunpowder"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:creeping_threat",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "eldrich_surge_exorcist": {
+        "title": "Exorcist",
+        "description": "Focus: Anti-Illager / Spiriti | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 15 Illager\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_dash",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:emerald"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:exorcist",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "eldrich_surge_flogging": {
+        "title": "Flogging",
+        "description": "Focus: Danno Continuo | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Infliggi 200 danni melee\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_inking",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:lead"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:flogging",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "eldrich_surge_herbicide": {
+        "title": "Herbicide",
+        "description": "Focus: Anti-Slime / Vegetali | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 15 Slime\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_butcher",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:slime_ball"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:herbicide",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "eldrich_surge_smoother": {
+        "title": "Smoother",
+        "description": "Focus: Anti-Corazza | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 30 mob corazzati\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_creeping_threat",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_chestplate"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:smoother",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "eldrich_surge_witch_hunter": {
+        "title": "Witch Hunter",
+        "description": "Focus: Anti-Streghe | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 5 Streghe\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_exorcist",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:glass_bottle"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:witch_hunter",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "eldrich_surge_catapult": {
+        "title": "Catapult",
+        "description": "Focus: Lancio Nemici | Livelli: 1 -> 2 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 20 nemici\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_flogging",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:piston"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:catapult",
+                    "max_level": 2
+                }
+            }
+        ]
+    },
+    "gate_sword_2": {
+        "title": "Spada II",
+        "description": "Gate intermedio Spada: sblocca gli incantesimi avanzati.",
+        "extra_description": "Sblocco (1 pt): Spada con Katana + Knockback E Uccidi 250 mob con la Spada\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_witch_hunter",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:netherite_sword"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_knockback": {
+        "title": "Knockback",
+        "description": "Focus: Controllo / Spinta | Livelli: 1 -> 2 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 20 nemici in mischia\nSkip anticipato: 5 Punti Skill\nRichiede: gate_sword_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:piston"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:knockback",
+                    "max_level": 2
+                }
+            }
+        ]
+    },
+    "eldrich_surge_backslash": {
+        "title": "Backslash",
+        "description": "Focus: Contrattacco | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci nemici alle spalle\nSkip anticipato: 5 Punti Skill\nRichiede: gate_sword_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_sword"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:backslash",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_fear": {
+        "title": "Fear",
+        "description": "Focus: Ritardo Creeper | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 10 Creeper\nSkip anticipato: 5 Punti Skill\nRichiede: gate_sword_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:creeper_head"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:fear",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_midas_touch": {
+        "title": "Mida's Touch",
+        "description": "Focus: Oro / Loot | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 35 mob con la Spada\nSkip anticipato: 5 Punti Skill\nRichiede: gate_sword_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:gold_ingot"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:midas_touch",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_superweight": {
+        "title": "Superweight",
+        "description": "Focus: Impatto Pesante | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Infliggi 300 danni\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_knockback",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:anvil"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:superweight",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "minecraft_looting": {
+        "title": "Looting",
+        "description": "Focus: Bottino (Ponte) | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Impugna Spada o Ascia E Uccidi 100 mob\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_backslash",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:gold_ingot"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:looting",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_launch": {
+        "title": "Launch",
+        "description": "Focus: Sbalzo in Aria | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 40 mob\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_fear",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:wind_charge"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:launch",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_quick_hit": {
+        "title": "Quick Hit",
+        "description": "Focus: Velocità Attacco | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 50 colpi melee\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_midas_touch",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:sugar"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:quick_hit",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_dual_sweeping": {
+        "title": "Dual Sweeping",
+        "description": "Focus: Doppio Colpo | Livelli: 1 -> 2 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 50 kill melee\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_superweight",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:diamond_sword"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:dual_sweeping",
+                    "max_level": 2
+                }
+            }
+        ]
+    },
+    "eldrich_surge_triumph": {
+        "title": "Triumph",
+        "description": "Focus: Cura su Kill | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 50 kill con Spada\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_looting",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:golden_apple"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:triumph",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_experienced": {
+        "title": "Experienced",
+        "description": "Focus: Bonus XP Kill | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 60 kill con Spada\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_quick_hit",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:experience_bottle"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:experienced",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_curse_of_perish": {
+        "title": "Curse of Perish",
+        "description": "Focus: Maledizione | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: eldrich_surge_dual_sweeping",
+        "cost": 0,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:wither_skeleton_skull"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:curse_of_perish",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_curse_of_spider": {
+        "title": "Curse of Spider",
+        "description": "Focus: Maledizione | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: eldrich_surge_experienced",
+        "cost": 0,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:spider_eye"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:curse_of_spider",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_bane_of_end": {
+        "title": "Bane of End",
+        "description": "Focus: Anti-End | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 10 mob dell'End\nSkip anticipato: 5 Punti Skill\nRichiede: root_weapons",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:ender_pearl"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:bane_of_end",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "eldrich_surge_void_sweep": {
+        "title": "Void Sweep",
+        "description": "Focus: AoE Vuoto | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 30 mob\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_bane_of_end",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:obsidian"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:void_sweep",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "minecraft_fire_aspect": {
+        "title": "Fire Aspect",
+        "description": "Focus: Elementale Fuoco (Ponte) | Livelli: 1 -> 2 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 10 mob infuocati\nSkip anticipato: 5 Punti Skill\nRichiede: root_weapons",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:blaze_powder"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:fire_aspect",
+                    "max_level": 2
+                }
+            }
+        ]
+    },
+    "eldrich_surge_bloody_mary": {
+        "title": "Bloody Mary",
+        "description": "Focus: Loot / Boss | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 30 mob con la Spada\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_fire_aspect",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:redstone"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:bloody_mary",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_payback": {
+        "title": "Payback",
+        "description": "Focus: Vendetta | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Subisci danni e rispondi\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_fire_aspect",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_sword"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:payback",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_lunge": {
+        "title": "Lunge",
+        "description": "Focus: Affondo Rapido | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 50 colpi in sprint\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_fire_aspect",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:rabbit_foot"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:lunge",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_comet_slam": {
+        "title": "Comet Slam",
+        "description": "Focus: Schianto Meteorico | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 10 kill da caduta\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_bloody_mary",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:fire_charge"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:comet_slam",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_heavy_impact": {
+        "title": "Heavy Impact",
+        "description": "Focus: Impatto Mazza | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 15 mob con Mazza/Ascia\nSkip anticipato: 5 Punti Skill\nRichiede: root_weapons",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:mace"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:heavy_impact",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "mastery_axe": {
+        "title": "Maestria Ascia & Mazza",
+        "description": "Sblocca gli incantesimi di Asce e Mazze.",
+        "extra_description": "Obiettivo (1 pt): Uccidi 10 mob con Ascia o Mazza\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_heavy_impact",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:diamond_axe"
+            }
+        },
+        "rewards": []
+    },
+    "eldrich_surge_undead_slayer": {
+        "title": "Undead Slayer",
+        "description": "Focus: Anti-NonMorti (sost. Smite) | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 7500 non-morti\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_axe",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:bone"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:undead_slayer",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "minecraft_breach": {
+        "title": "Breach",
+        "description": "Focus: Penetrazione Armatura | Livelli: 1 -> 4 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 25 mob corazzati\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_axe",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_axe"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:breach",
+                    "max_level": 4
+                }
+            }
+        ]
+    },
+    "minecraft_density": {
+        "title": "Density",
+        "description": "Focus: Danno Caduta Mazza | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 10 attacchi smash\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_axe",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:mace"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:density",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "gate_axe_2": {
+        "title": "Ascia & Mazza II",
+        "description": "Gate intermedio Ascia & Mazza: sblocca gli incantesimi avanzati.",
+        "extra_description": "Sblocco (1 pt): Ascia/Mazza con Breach E Uccidi 100 mob con Ascia/Mazza\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_breach",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:netherite_axe"
+            }
+        },
+        "rewards": []
+    },
+    "eldrich_surge_critical_chance": {
+        "title": "Critical Hit",
+        "description": "Focus: Probabilità Critico (Ponte) | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Metti a segno 50 colpi critici\nSkip anticipato: 5 Punti Skill\nRichiede: gate_axe_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:flint"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:critical_chance",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "minecraft_wind_burst": {
+        "title": "Wind Burst",
+        "description": "Focus: Rimbalzo Vento | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 10 attacchi smash\nSkip anticipato: 5 Punti Skill\nRichiede: gate_axe_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:wind_charge"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:wind_burst",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_spirit_cast": {
+        "title": "Spirit Cast",
+        "description": "Focus: Danno Spirituale | Livelli: 1 -> 10 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Infliggi 250 danni melee\nSkip anticipato: 5 Punti Skill\nRichiede: gate_axe_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:soul_lantern"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:spirit_cast",
+                    "max_level": 10
+                }
+            }
+        ]
+    },
+    "eldrich_surge_critical_damage": {
+        "title": "Critical Impact",
+        "description": "Focus: Danno Critico (Ponte) | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Infliggi 1500 danni critici totali\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_critical_chance",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:netherite_axe"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:critical_damage",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_gravity_well": {
+        "title": "Gravity Well",
+        "description": "Focus: Attrazione Gravità | Livelli: 1 -> 2 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 25 colpi con Mazza\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_wind_burst",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:heavy_core"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:gravity_well",
+                    "max_level": 2
+                }
+            }
+        ]
+    },
+    "eldrich_surge_leeching_aspect": {
+        "title": "Leeching Aspect",
+        "description": "Focus: Furto Vita | Livelli: 1 -> 2 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Infliggi 300 danni melee\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_spirit_cast",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:glistering_melon_slice"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:leeching_aspect",
+                    "max_level": 2
+                }
+            }
+        ]
+    },
+    "eldrich_surge_seismic_wave": {
+        "title": "Seismic Wave",
+        "description": "Focus: Onda Sismica AoE | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 50 kill con Ascia/Mazza\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_gravity_well",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:cobbled_deepslate"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:seismic_wave",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_wrath_of_the_abyss": {
+        "title": "Wrath of the Abyss",
+        "description": "Focus: Danno Abissale | Livelli: 1 -> 7 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Infliggi 400 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_leeching_aspect",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:echo_shard"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:wrath_of_the_abyss",
+                    "max_level": 7
+                }
+            }
+        ]
+    },
+    "minecraft_impaling": {
+        "title": "Impaling",
+        "description": "Focus: Danno Acquatico | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Uccidi 15 mob in acqua\nSkip anticipato: 5 Punti Skill\nRichiede: root_weapons",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:trident"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:impaling",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "mastery_spear": {
+        "title": "Maestria Lancia & Tridente",
+        "description": "Sblocca gli incantesimi di Lance e Tridenti.",
+        "extra_description": "Obiettivo (1 pt): Colpisci 15 nemici con Lancia/Tridente\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_impaling",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:trident"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_loyalty": {
+        "title": "Loyalty",
+        "description": "Focus: Ritorno Tridente | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Lancia 10 volte il Tridente\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_spear",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:trident"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:loyalty",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "minecraft_riptide": {
+        "title": "Riptide",
+        "description": "Focus: Propulsione Acqua | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 10 scatti in acqua/pioggia\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_spear",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:heart_of_the_sea"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:riptide",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "minecraft_channeling": {
+        "title": "Channeling",
+        "description": "Focus: Fulmine Temporale | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci sotto la pioggia\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_spear",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:lightning_rod"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:channeling",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_sea_breeze": {
+        "title": "Sea Breeze",
+        "description": "Focus: Mobilità Acqua | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Combatti in acqua\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_loyalty",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:prismarine_shard"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:sea_breeze",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_freeze_aspect": {
+        "title": "Freeze Aspect",
+        "description": "Focus: Elementale Ghiaccio | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Colpisci 25 mob in mischia\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_riptide",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:blue_ice"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:freeze_aspect",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "gate_spear_2": {
+        "title": "Lancia & Tridente II",
+        "description": "Gate intermedio Lancia & Tridente.",
+        "extra_description": "Sblocco (1 pt): Colpisci 50 nemici con Lancia/Tridente\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_channeling",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:trident"
+            }
+        },
+        "rewards": []
+    },
+    "eldrich_surge_phalanx_stance": {
+        "title": "Phalanx Stance",
+        "description": "Focus: Difesa / Postura Lancia | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 15 colpi con Lancia\nSkip anticipato: 5 Punti Skill\nRichiede: gate_spear_2",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:shield"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:phalanx_stance",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_impaler_reach": {
+        "title": "Impaler Reach",
+        "description": "Focus: Portata Estesa | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 25 colpi con Lancia\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_phalanx_stance",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:bamboo"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:impaler_reach",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_hole_in_one": {
+        "title": "Hole in One",
+        "description": "Focus: Esecuzione Istantanea | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 20 kill con Lancia\nSkip anticipato: 5 Punti Skill\nRichiede: gate_spear_2",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_sword"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:hole_in_one",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_heartseeker": {
+        "title": "Heartseeker",
+        "description": "Focus: Perforazione Precisa | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 30 colpi con Lancia\nSkip anticipato: 5 Punti Skill\nRichiede: gate_spear_2",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:redstone"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:heartseeker",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_vanguard_charge": {
+        "title": "Vanguard Charge",
+        "description": "Focus: Carica in Corsa | Livelli: 1 -> 2 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 40 colpi in sprint\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_hole_in_one",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:saddle"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:vanguard_charge",
+                    "max_level": 2
+                }
+            }
+        ]
+    },
+    "eldrich_surge_neptunes_will": {
+        "title": "Neptune's Will",
+        "description": "Focus: Furia Oceanica | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 30 kill con Tridente\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_impaler_reach",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:prismarine_crystals"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:neptunes_will",
+                    "max_level": 5
+                }
+            }
+        ]
+    }
+}

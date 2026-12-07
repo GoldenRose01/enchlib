@@ -1,0 +1,18 @@
+{
+    "parent": "enchlib:enchant_progression/mastery_armor",
+    "display": {
+        "icon": {
+            "id": "minecraft:cactus"
+        },
+        "title": "Focus: Difesa & Riflessione",
+        "description": "Subisci 25 colpi in mischia con l'armatura",
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true
+    },
+    "criteria": {
+        "req": {
+            "trigger": "minecraft:impossible"
+        }
+    }
+}

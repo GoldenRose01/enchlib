@@ -2,6 +2,9 @@ package goldenrose01.enchlib.crit
 
 import goldenrose01.enchlib.Enchlib
 import goldenrose01.enchlib.config.EnchLibOverhaulConfig
+import goldenrose01.enchlib.progression.PlayerEnchantmentProgression
+import goldenrose01.enchlib.skills.EnchantmentAdvancementGenerator
+import net.minecraft.server.level.ServerPlayer
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes
 import net.minecraft.core.Holder
 import net.minecraft.core.Registry
@@ -148,10 +151,16 @@ object CriticalStrikeModule {
         if (attacker.random.nextDouble() >= chance) return baseDamage
 
         val level = attacker.level()
+        val finalDamage = (baseDamage * damageMult).toFloat()
         if (level is ServerLevel) {
             playCritFx(level, target, isRanged)
+            if (attacker is ServerPlayer) {
+                PlayerEnchantmentProgression.incrementObjective(attacker, "crit_hits", 1)
+                PlayerEnchantmentProgression.incrementObjective(attacker, "crit_damage", finalDamage.toInt().coerceAtLeast(1))
+                EnchantmentAdvancementGenerator.checkObjectiveThresholds(attacker)
+            }
         }
-        return (baseDamage * damageMult).toFloat()
+        return finalDamage
     }
 
     @JvmStatic

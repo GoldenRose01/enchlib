@@ -1,0 +1,32 @@
+{
+    "root_fusion_altar": {
+        "definition": "root_fusion_altar",
+        "x": 0,
+        "y": 0,
+        "root": true
+    },
+    "eldrich_surge_blade_of_apocalypse": {
+        "definition": "eldrich_surge_blade_of_apocalypse",
+        "x": -130,
+        "y": -140,
+        "root": false
+    },
+    "eldrich_surge_star_fate": {
+        "definition": "eldrich_surge_star_fate",
+        "x": 130,
+        "y": -140,
+        "root": false
+    },
+    "eldrich_surge_gream_reaper": {
+        "definition": "eldrich_surge_gream_reaper",
+        "x": 0,
+        "y": -290,
+        "root": false
+    },
+    "eldrich_surge_deathbreak": {
+        "definition": "eldrich_surge_deathbreak",
+        "x": 0,
+        "y": 170,
+        "root": false
+    }
+}

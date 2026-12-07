@@ -1,0 +1,103 @@
+{
+    "root_fusion_altar": {
+        "title": "Altare di Fusione",
+        "description": "Incantesimi Leggendari e Fusioni speciali (DeathBreak, Blade of Apocalypse, Star Fate, Gream Reaper).",
+        "cost": 0,
+        "size": 1.5,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:respawn_anchor"
+            }
+        },
+        "rewards": []
+    },
+    "eldrich_surge_blade_of_apocalypse": {
+        "title": "Blade of Apocalypse",
+        "description": "Focus: Danno Supremo | Livelli: 1 -> 9 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 75 kill con Spada\nSkip anticipato: 5 Punti Skill\nRichiede: root_fusion_altar",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:netherite_sword"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:blade_of_apocalypse",
+                    "max_level": 9
+                }
+            }
+        ]
+    },
+    "eldrich_surge_star_fate": {
+        "title": "Star Fate",
+        "description": "Focus: Danno Stellare | Livelli: 1 -> 9 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): 100 kill con Spada\nSkip anticipato: 5 Punti Skill\nRichiede: root_fusion_altar",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:nether_star"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:star_fate",
+                    "max_level": 9
+                }
+            }
+        ]
+    },
+    "eldrich_surge_gream_reaper": {
+        "title": "Gream Reaper",
+        "description": "Focus: Mietitura Zappa | Livelli: 1 -> 10 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Raccogli 64 colture/mob\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_blade_of_apocalypse",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:netherite_hoe"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:gream_reaper",
+                    "max_level": 10
+                }
+            }
+        ]
+    },
+    "eldrich_surge_deathbreak": {
+        "title": "DeathBreak",
+        "description": "Focus: Rischio / Critico | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Sopravvivi sotto 2 cuori\nSkip anticipato: 5 Punti Skill\nRichiede: root_fusion_altar",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:redstone"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:deathbreak",
+                    "max_level": 1
+                }
+            }
+        ]
+    }
+}

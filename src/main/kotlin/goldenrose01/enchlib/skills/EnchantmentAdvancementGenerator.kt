@@ -7,6 +7,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import net.minecraft.resources.Identifier
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.storage.LevelResource
@@ -20,12 +21,35 @@ object EnchantmentAdvancementGenerator {
     private val json = Json { prettyPrint = true }
     private val grantedAdvancements = ConcurrentHashMap<UUID, MutableSet<String>>()
 
-    private val objectiveIds = listOf(
-        "enchlib:enchant_progression/root",
-        "enchlib:enchant_progression/first_enchant",
-        "enchlib:enchant_progression/generic_mastery",
-        "enchlib:enchant_progression/weapon_branch",
-        "enchlib:enchant_progression/critical_mastery"
+    data class ObjectiveRule(
+        val id: String,
+        val parent: String,
+        val icon: String,
+        val title: String,
+        val description: String,
+        val frame: String,
+        val counterKey: String,
+        val targetCount: Int
+    )
+
+    val OBJECTIVES: List<ObjectiveRule> = EnchantmentCatalogMetadata.Sector.entries.map { sector ->
+        ObjectiveRule(
+            id = sector.masteryId,
+            parent = "root",
+            icon = sector.masteryIcon,
+            title = sector.masteryTitle,
+            description = sector.masteryObj,
+            frame = "goal",
+            counterKey = sector.masteryCounter,
+            targetCount = sector.masteryTarget
+        )
+    } + listOf(
+        ObjectiveRule("focus_crit", "mastery_sword", "minecraft:flint", "Focus: Maestria Critica", "Metti a segno 15 colpi critici", "challenge", "crit_hits", 15),
+        ObjectiveRule("focus_crit_damage", "focus_crit", "minecraft:netherite_axe", "Focus: Impatto Devastante", "Infliggi 250 danni critici totali", "challenge", "crit_damage", 250),
+        ObjectiveRule("focus_fire", "mastery_sword", "minecraft:blaze_powder", "Focus: Elementale Fuoco", "Uccidi 10 mob infuocati", "goal", "fire_kills", 10),
+        ObjectiveRule("focus_looting", "mastery_sword", "minecraft:gold_ingot", "Focus: Bottino & Fortuna", "Uccidi 30 mob con la Spada", "goal", "sword_kills", 30),
+        ObjectiveRule("focus_mining", "mastery_tools", "minecraft:emerald", "Focus: Estrazione Avanzata", "Estrai 32 minerali grezzi", "goal", "ore_mined", 32),
+        ObjectiveRule("focus_defense", "mastery_armor", "minecraft:cactus", "Focus: Difesa & Riflessione", "Subisci 25 colpi in mischia con l'armatura", "goal", "armor_hits_taken", 25)
     )
 
     fun exportAdvancements(server: MinecraftServer) {
@@ -34,58 +58,43 @@ object EnchantmentAdvancementGenerator {
             .resolve("datapacks")
             .resolve("enchlib_skill_tree")
             .resolve("data/enchlib/advancement/enchant_progression")
-        Files.createDirectories(advDir)
+        exportToDir(advDir)
+    }
 
+    fun exportToDir(advDir: Path) {
+        Files.createDirectories(advDir)
         writeAdvancement(
             advDir.resolve("root.json"),
             parent = null,
             icon = "minecraft:stick",
             title = "Enchantment Skill Tree",
-            description = "Begin your progression from the Tool Stick to unlock weapon enchantments",
+            description = "Parti dal Tool Stick e completa gli obiettivi per sbloccare armi e incantesimi",
             frame = "task",
             background = "minecraft:textures/gui/advancements/backgrounds/stone.png",
             trigger = "minecraft:tick"
         )
+        for (rule in OBJECTIVES) {
+            writeAdvancement(
+                advDir.resolve("${rule.id}.json"),
+                parent = "enchlib:enchant_progression/${rule.parent}",
+                icon = rule.icon,
+                title = rule.title,
+                description = rule.description,
+                frame = rule.frame,
+                trigger = "minecraft:impossible"
+            )
+        }
+    }
 
-        writeAdvancement(
-            advDir.resolve("first_enchant.json"),
-            parent = "enchlib:enchant_progression/root",
-            icon = "minecraft:enchanted_book",
-            title = "First Awakening",
-            description = "Enchant an item using the reworked Enchanting Table",
-            frame = "task",
-            trigger = "minecraft:enchanted_item"
-        )
-
-        writeAdvancement(
-            advDir.resolve("generic_mastery.json"),
-            parent = "enchlib:enchant_progression/first_enchant",
-            icon = "minecraft:experience_bottle",
-            title = "Generic Mastery",
-            description = "Gain enchantment usage XP through combat or mining",
-            frame = "goal",
-            trigger = "minecraft:impossible"
-        )
-
-        writeAdvancement(
-            advDir.resolve("weapon_branch.json"),
-            parent = "enchlib:enchant_progression/generic_mastery",
-            icon = "minecraft:diamond_sword",
-            title = "Weapon Specialization",
-            description = "Unlock a weapon branch in the circular Skill Tree",
-            frame = "goal",
-            trigger = "minecraft:impossible"
-        )
-
-        writeAdvancement(
-            advDir.resolve("critical_mastery.json"),
-            parent = "enchlib:enchant_progression/weapon_branch",
-            icon = "minecraft:flint",
-            title = "Critical Convergence",
-            description = "Bridge weapon branches through Critical Strike mastery",
-            frame = "challenge",
-            trigger = "minecraft:impossible"
-        )
+    fun checkObjectiveThresholds(player: ServerPlayer) {
+        val cfg = EnchLibOverhaulConfig.get().skillTree
+        if (!cfg.enabled || !cfg.advancementTabEnabled) return
+        for (rule in OBJECTIVES) {
+            val count = PlayerEnchantmentProgression.getObjectiveCount(player, rule.counterKey)
+            if (count >= rule.targetCount) {
+                grantObjective(player, "enchlib:enchant_progression/${rule.id}")
+            }
+        }
     }
 
     fun checkAndGrantRewards(server: MinecraftServer) {
@@ -94,9 +103,10 @@ object EnchantmentAdvancementGenerator {
 
         for (player in server.playerList.players) {
             val granted = grantedAdvancements.computeIfAbsent(player.uuid) { mutableSetOf() }
-            for (advId in objectiveIds) {
+            for (rule in OBJECTIVES) {
+                val advId = "enchlib:enchant_progression/${rule.id}"
                 if (granted.contains(advId)) continue
-                val holder = server.advancements.get(net.minecraft.resources.Identifier.parse(advId)) ?: continue
+                val holder = server.advancements.get(Identifier.parse(advId)) ?: continue
                 val progress = player.advancements.getOrStartProgress(holder)
                 if (progress.isDone) {
                     granted.add(advId)
@@ -110,7 +120,7 @@ object EnchantmentAdvancementGenerator {
 
     fun grantObjective(player: ServerPlayer, objectiveId: String) {
         val server = player.level().server
-        val holder = server.advancements.get(net.minecraft.resources.Identifier.parse(objectiveId)) ?: return
+        val holder = server.advancements.get(Identifier.parse(objectiveId)) ?: return
         val progress = player.advancements.getOrStartProgress(holder)
         if (!progress.isDone) {
             for (criterion in progress.remainingCriteria) {

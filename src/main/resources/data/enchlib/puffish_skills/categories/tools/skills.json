@@ -1,0 +1,104 @@
+{
+    "root_tools": {
+        "definition": "root_tools",
+        "x": 0,
+        "y": 0,
+        "root": true
+    },
+    "minecraft_efficiency": {
+        "definition": "minecraft_efficiency",
+        "x": -120,
+        "y": 0,
+        "root": false
+    },
+    "mastery_tools": {
+        "definition": "mastery_tools",
+        "x": -220,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_pruning": {
+        "definition": "eldrich_surge_pruning",
+        "x": -320,
+        "y": -70,
+        "root": false
+    },
+    "eldrich_surge_digger": {
+        "definition": "eldrich_surge_digger",
+        "x": -320,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_lumberjack": {
+        "definition": "eldrich_surge_lumberjack",
+        "x": -320,
+        "y": 70,
+        "root": false
+    },
+    "gate_tools_2": {
+        "definition": "gate_tools_2",
+        "x": -430,
+        "y": 0,
+        "root": false
+    },
+    "minecraft_fortune": {
+        "definition": "minecraft_fortune",
+        "x": -530,
+        "y": -80,
+        "root": false
+    },
+    "minecraft_silk_touch": {
+        "definition": "minecraft_silk_touch",
+        "x": -530,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_excavator": {
+        "definition": "eldrich_surge_excavator",
+        "x": -530,
+        "y": 80,
+        "root": false
+    },
+    "eldrich_surge_veinminer": {
+        "definition": "eldrich_surge_veinminer",
+        "x": 0,
+        "y": 250,
+        "root": false
+    },
+    "eldrich_surge_smelting": {
+        "definition": "eldrich_surge_smelting",
+        "x": 0,
+        "y": 350,
+        "root": false
+    },
+    "eldrich_surge_sickened_of_hell": {
+        "definition": "eldrich_surge_sickened_of_hell",
+        "x": 280,
+        "y": 0,
+        "root": false
+    },
+    "minecraft_lure": {
+        "definition": "minecraft_lure",
+        "x": -240,
+        "y": 210,
+        "root": false
+    },
+    "minecraft_luck_of_the_sea": {
+        "definition": "minecraft_luck_of_the_sea",
+        "x": -340,
+        "y": 270,
+        "root": false
+    },
+    "eldrich_surge_fanatic": {
+        "definition": "eldrich_surge_fanatic",
+        "x": -440,
+        "y": 270,
+        "root": false
+    },
+    "eldrich_surge_fisherman": {
+        "definition": "eldrich_surge_fisherman",
+        "x": -540,
+        "y": 270,
+        "root": false
+    }
+}

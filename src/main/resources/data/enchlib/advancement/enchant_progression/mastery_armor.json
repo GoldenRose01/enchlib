@@ -1,0 +1,18 @@
+{
+    "parent": "enchlib:enchant_progression/root",
+    "display": {
+        "icon": {
+            "id": "minecraft:diamond_chestplate"
+        },
+        "title": "Maestria Armatura & Scudi",
+        "description": "Subisci 40 danni con l'armatura",
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true
+    },
+    "criteria": {
+        "req": {
+            "trigger": "minecraft:impossible"
+        }
+    }
+}

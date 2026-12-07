@@ -1,0 +1,314 @@
+{
+    "root_armor": {
+        "definition": "root_armor",
+        "x": 0,
+        "y": 0,
+        "root": true
+    },
+    "minecraft_mending": {
+        "definition": "minecraft_mending",
+        "x": -110,
+        "y": 0,
+        "root": false
+    },
+    "mastery_armor": {
+        "definition": "mastery_armor",
+        "x": -210,
+        "y": 0,
+        "root": false
+    },
+    "minecraft_protection": {
+        "definition": "minecraft_protection",
+        "x": -310,
+        "y": -70,
+        "root": false
+    },
+    "minecraft_projectile_protection": {
+        "definition": "minecraft_projectile_protection",
+        "x": -310,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_smithcrafts": {
+        "definition": "eldrich_surge_smithcrafts",
+        "x": -310,
+        "y": 70,
+        "root": false
+    },
+    "minecraft_thorns": {
+        "definition": "minecraft_thorns",
+        "x": -410,
+        "y": -140,
+        "root": false
+    },
+    "eldrich_surge_fuse_cutter": {
+        "definition": "eldrich_surge_fuse_cutter",
+        "x": -410,
+        "y": -70,
+        "root": false
+    },
+    "eldrich_surge_weapon_protection": {
+        "definition": "eldrich_surge_weapon_protection",
+        "x": -410,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_dodge": {
+        "definition": "eldrich_surge_dodge",
+        "x": -410,
+        "y": 70,
+        "root": false
+    },
+    "gate_armor_2": {
+        "definition": "gate_armor_2",
+        "x": -520,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_health_upgrade": {
+        "definition": "eldrich_surge_health_upgrade",
+        "x": -620,
+        "y": -110,
+        "root": false
+    },
+    "eldrich_surge_healing_aura": {
+        "definition": "eldrich_surge_healing_aura",
+        "x": -620,
+        "y": -35,
+        "root": false
+    },
+    "eldrich_surge_immortality": {
+        "definition": "eldrich_surge_immortality",
+        "x": -620,
+        "y": 35,
+        "root": false
+    },
+    "eldrich_surge_god_protection": {
+        "definition": "eldrich_surge_god_protection",
+        "x": -620,
+        "y": 110,
+        "root": false
+    },
+    "eldrich_surge_rabbit_foot": {
+        "definition": "eldrich_surge_rabbit_foot",
+        "x": -720,
+        "y": -110,
+        "root": false
+    },
+    "eldrich_surge_soil_falling": {
+        "definition": "eldrich_surge_soil_falling",
+        "x": -720,
+        "y": -35,
+        "root": false
+    },
+    "eldrich_surge_soft_falling": {
+        "definition": "eldrich_surge_soft_falling",
+        "x": -720,
+        "y": 35,
+        "root": false
+    },
+    "eldrich_surge_hicker": {
+        "definition": "eldrich_surge_hicker",
+        "x": -720,
+        "y": 110,
+        "root": false
+    },
+    "eldrich_surge_villager_forged": {
+        "definition": "eldrich_surge_villager_forged",
+        "x": -820,
+        "y": -70,
+        "root": false
+    },
+    "eldrich_surge_sun_blessing": {
+        "definition": "eldrich_surge_sun_blessing",
+        "x": -820,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_blessing_of_the_night": {
+        "definition": "eldrich_surge_blessing_of_the_night",
+        "x": -820,
+        "y": 70,
+        "root": false
+    },
+    "minecraft_binding_curse": {
+        "definition": "minecraft_binding_curse",
+        "x": -920,
+        "y": -35,
+        "root": false
+    },
+    "eldrich_surge_curse_of_corrosion": {
+        "definition": "eldrich_surge_curse_of_corrosion",
+        "x": -920,
+        "y": 35,
+        "root": false
+    },
+    "eldrich_surge_heart_of_the_sky": {
+        "definition": "eldrich_surge_heart_of_the_sky",
+        "x": 0,
+        "y": -130,
+        "root": false
+    },
+    "eldrich_surge_end_adaptability": {
+        "definition": "eldrich_surge_end_adaptability",
+        "x": 0,
+        "y": -250,
+        "root": false
+    },
+    "eldrich_surge_end_blessing": {
+        "definition": "eldrich_surge_end_blessing",
+        "x": 0,
+        "y": -340,
+        "root": false
+    },
+    "eldrich_surge_end_forged": {
+        "definition": "eldrich_surge_end_forged",
+        "x": -70,
+        "y": -440,
+        "root": false
+    },
+    "eldrich_surge_end_flakes": {
+        "definition": "eldrich_surge_end_flakes",
+        "x": 70,
+        "y": -440,
+        "root": false
+    },
+    "minecraft_fire_protection": {
+        "definition": "minecraft_fire_protection",
+        "x": 140,
+        "y": 0,
+        "root": false
+    },
+    "minecraft_blast_protection": {
+        "definition": "minecraft_blast_protection",
+        "x": 260,
+        "y": -60,
+        "root": false
+    },
+    "minecraft_soul_speed": {
+        "definition": "minecraft_soul_speed",
+        "x": 260,
+        "y": 60,
+        "root": false
+    },
+    "eldrich_surge_combustion_protection": {
+        "definition": "eldrich_surge_combustion_protection",
+        "x": 360,
+        "y": 0,
+        "root": false
+    },
+    "eldrich_surge_hell_blessing": {
+        "definition": "eldrich_surge_hell_blessing",
+        "x": 460,
+        "y": -60,
+        "root": false
+    },
+    "eldrich_surge_heart_of_nether": {
+        "definition": "eldrich_surge_heart_of_nether",
+        "x": 460,
+        "y": 60,
+        "root": false
+    },
+    "eldrich_surge_nether_forged": {
+        "definition": "eldrich_surge_nether_forged",
+        "x": 570,
+        "y": -60,
+        "root": false
+    },
+    "eldrich_surge_hell_flakes": {
+        "definition": "eldrich_surge_hell_flakes",
+        "x": 570,
+        "y": 60,
+        "root": false
+    },
+    "minecraft_frost_walker": {
+        "definition": "minecraft_frost_walker",
+        "x": 0,
+        "y": 120,
+        "root": false
+    },
+    "eldrich_surge_ice_speed": {
+        "definition": "eldrich_surge_ice_speed",
+        "x": -90,
+        "y": 240,
+        "root": false
+    },
+    "eldrich_surge_snowshoeing": {
+        "definition": "eldrich_surge_snowshoeing",
+        "x": 90,
+        "y": 240,
+        "root": false
+    },
+    "minecraft_swift_sneak": {
+        "definition": "minecraft_swift_sneak",
+        "x": 0,
+        "y": 250,
+        "root": false
+    },
+    "eldrich_surge_seeker_blessing": {
+        "definition": "eldrich_surge_seeker_blessing",
+        "x": -90,
+        "y": 340,
+        "root": false
+    },
+    "eldrich_surge_vision_blessing": {
+        "definition": "eldrich_surge_vision_blessing",
+        "x": 90,
+        "y": 340,
+        "root": false
+    },
+    "eldrich_surge_heart_of_depth": {
+        "definition": "eldrich_surge_heart_of_depth",
+        "x": 0,
+        "y": 420,
+        "root": false
+    },
+    "eldrich_surge_dwarf_forged": {
+        "definition": "eldrich_surge_dwarf_forged",
+        "x": -70,
+        "y": 510,
+        "root": false
+    },
+    "eldrich_surge_dwarf_flakes": {
+        "definition": "eldrich_surge_dwarf_flakes",
+        "x": 70,
+        "y": 510,
+        "root": false
+    },
+    "minecraft_respiration": {
+        "definition": "minecraft_respiration",
+        "x": -230,
+        "y": 210,
+        "root": false
+    },
+    "minecraft_aqua_affinity": {
+        "definition": "minecraft_aqua_affinity",
+        "x": -330,
+        "y": 270,
+        "root": false
+    },
+    "minecraft_depth_strider": {
+        "definition": "minecraft_depth_strider",
+        "x": -430,
+        "y": 230,
+        "root": false
+    },
+    "eldrich_surge_blessing_of_the_sea": {
+        "definition": "eldrich_surge_blessing_of_the_sea",
+        "x": -430,
+        "y": 320,
+        "root": false
+    },
+    "eldrich_surge_heart_of_the_sea": {
+        "definition": "eldrich_surge_heart_of_the_sea",
+        "x": -540,
+        "y": 280,
+        "root": false
+    },
+    "eldrich_surge_sea_flakes": {
+        "definition": "eldrich_surge_sea_flakes",
+        "x": -540,
+        "y": 370,
+        "root": false
+    }
+}

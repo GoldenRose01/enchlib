@@ -1,0 +1,18 @@
+{
+    "parent": "enchlib:enchant_progression/root",
+    "display": {
+        "icon": {
+            "id": "minecraft:trident"
+        },
+        "title": "Maestria Lancia & Tridente",
+        "description": "Colpisci 15 nemici con Lancia/Tridente",
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true
+    },
+    "criteria": {
+        "req": {
+            "trigger": "minecraft:impossible"
+        }
+    }
+}

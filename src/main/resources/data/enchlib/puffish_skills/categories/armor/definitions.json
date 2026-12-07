@@ -1,0 +1,1101 @@
+{
+    "root_armor": {
+        "title": "Maestria Armature",
+        "description": "Incantesimi per Armature e Scudi, divisi per affinità elementale e bioma.",
+        "cost": 0,
+        "size": 1.5,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_chestplate"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_mending": {
+        "title": "Mending",
+        "description": "Focus: Riparazione XP | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Raggiungi il livello XP 50\nSkip anticipato: 5 Punti Skill\nRichiede: root_armor",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:experience_bottle"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:mending",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "mastery_armor": {
+        "title": "Maestria Armatura & Scudi",
+        "description": "Sblocca la difesa avanzata di Armature e Scudi.",
+        "extra_description": "Obiettivo (1 pt): Subisci 40 danni con l'armatura\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_mending",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:diamond_chestplate"
+            }
+        },
+        "rewards": []
+    },
+    "minecraft_protection": {
+        "title": "Protection",
+        "description": "Focus: Difesa Generale | Livelli: 1 -> 4 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 50 danni\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_armor",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_chestplate"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:protection",
+                    "max_level": 4
+                }
+            }
+        ]
+    },
+    "minecraft_projectile_protection": {
+        "title": "Projectile Protection",
+        "description": "Focus: Difesa Proiettili | Livelli: 1 -> 4 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 30 danni\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_armor",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:shield"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:projectile_protection",
+                    "max_level": 4
+                }
+            }
+        ]
+    },
+    "eldrich_surge_smithcrafts": {
+        "title": "Smithcrafts",
+        "description": "Focus: Scudo Rinforzato | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Para colpi con lo Scudo\nSkip anticipato: 5 Punti Skill\nRichiede: mastery_armor",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:shield"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:smithcrafts",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "minecraft_thorns": {
+        "title": "Thorns",
+        "description": "Focus: Riflessione (Ponte) | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Set armatura completo in Ferro o superiore E Uccidi 10 mob a mani nude\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_protection",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:cactus"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:thorns",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_fuse_cutter": {
+        "title": "Fuse Cutter",
+        "description": "Focus: Parata Esplosioni | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Para attacchi\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_protection",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:shield"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:fuse_cutter",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_weapon_protection": {
+        "title": "Weapon Protection",
+        "description": "Focus: Difesa Armi | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 80 danni\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_projectile_protection",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_chestplate"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:weapon_protection",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_dodge": {
+        "title": "Dodge",
+        "description": "Focus: Schivata | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Subisci 40 colpi\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_smithcrafts",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:rabbit_foot"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:dodge",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "gate_armor_2": {
+        "title": "Armatura II",
+        "description": "Gate intermedio Armatura: sblocca gli incantesimi avanzati.",
+        "extra_description": "Sblocco (1 pt): Armatura con Protection + Thorns E Assorbi 500 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_weapon_protection",
+        "cost": 1,
+        "size": 1.25,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:netherite_chestplate"
+            }
+        },
+        "rewards": []
+    },
+    "eldrich_surge_health_upgrade": {
+        "title": "Health Upgrade",
+        "description": "Focus: Cuori Extra | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 120 danni\nSkip anticipato: 5 Punti Skill\nRichiede: gate_armor_2",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:golden_apple"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:health_upgrade",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_healing_aura": {
+        "title": "Healing Aura",
+        "description": "Focus: Rigenerazione | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 120 danni\nSkip anticipato: 5 Punti Skill\nRichiede: gate_armor_2",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:glistering_melon_slice"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:healing_aura",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_immortality": {
+        "title": "Immortality",
+        "description": "Focus: Sopravvivenza Scudo | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Para 50 colpi\nSkip anticipato: 5 Punti Skill\nRichiede: gate_armor_2",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:totem_of_undying"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:immortality",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_god_protection": {
+        "title": "God's Protection",
+        "description": "Focus: Protezione Divina | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 300 danni\nSkip anticipato: 5 Punti Skill\nRichiede: gate_armor_2",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:nether_star"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:god_protection",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_rabbit_foot": {
+        "title": "Rabbit Foot",
+        "description": "Focus: Salto & Agilità | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Salta e schiva\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_health_upgrade",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:rabbit_foot"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:rabbit_foot",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_soil_falling": {
+        "title": "Soil Falling",
+        "description": "Focus: Atterraggio Terra | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Sopravvivi a 5 cadute\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_healing_aura",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:dirt"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:soil_falling",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_soft_falling": {
+        "title": "Soft Falling",
+        "description": "Focus: Caduta Morbida | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Sopravvivi a 10 cadute\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_immortality",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:white_wool"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:soft_falling",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_hicker": {
+        "title": "Hicker",
+        "description": "Focus: Mobilità Scalata | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora montagne\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_god_protection",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:leather_boots"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:hicker",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_villager_forged": {
+        "title": "Villager Forged",
+        "description": "Focus: Forgiatura Villager | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 200 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_rabbit_foot",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:emerald_block"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:villager_forged",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_sun_blessing": {
+        "title": "Sun Blessing",
+        "description": "Focus: Benedizione Sole | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Combatti di giorno\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_soil_falling",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:sunflower"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:sun_blessing",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_blessing_of_the_night": {
+        "title": "Blessing of the Night",
+        "description": "Focus: Benedizione Notte | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Combatti di notte\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_soft_falling",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:phantom_membrane"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:blessing_of_the_night",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "minecraft_binding_curse": {
+        "title": "Curse of Binding",
+        "description": "Focus: Maledizione Armatura | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: eldrich_surge_villager_forged",
+        "cost": 0,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:iron_chain"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:binding_curse",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_curse_of_corrosion": {
+        "title": "Curse of Corrosion",
+        "description": "Focus: Maledizione Corrosione | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: eldrich_surge_blessing_of_the_night",
+        "cost": 0,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:rotten_flesh"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:curse_of_corrosion",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_heart_of_the_sky": {
+        "title": "Heart of the Sky",
+        "description": "Focus: Cuore Cielo | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Sali oltre Y=150\nSkip anticipato: 5 Punti Skill\nRichiede: root_armor",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:elytra"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:heart_of_the_sky",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_end_adaptability": {
+        "title": "End Adaptability",
+        "description": "Focus: Adattamento End | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora l'End\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_heart_of_the_sky",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:chorus_fruit"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:end_adaptability",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_end_blessing": {
+        "title": "End Blessing",
+        "description": "Focus: Benedizione End | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora l'End\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_end_adaptability",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:end_stone"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:end_blessing",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_end_forged": {
+        "title": "End Forged",
+        "description": "Focus: Forgiatura End | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 200 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_end_blessing",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:purpur_block"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:end_forged",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_end_flakes": {
+        "title": "End Flakes",
+        "description": "Focus: Scaglie End | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 250 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_end_blessing",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:ender_pearl"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:end_flakes",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "minecraft_fire_protection": {
+        "title": "Fire Protection",
+        "description": "Focus: Difesa Fuoco | Livelli: 1 -> 4 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 30 danni\nSkip anticipato: 5 Punti Skill\nRichiede: root_armor",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:magma_cream"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:fire_protection",
+                    "max_level": 4
+                }
+            }
+        ]
+    },
+    "minecraft_blast_protection": {
+        "title": "Blast Protection",
+        "description": "Focus: Difesa Esplosioni | Livelli: 1 -> 4 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 30 danni\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_fire_protection",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:tnt"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:blast_protection",
+                    "max_level": 4
+                }
+            }
+        ]
+    },
+    "minecraft_soul_speed": {
+        "title": "Soul Speed",
+        "description": "Focus: Velocità Anime | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora il Nether\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_fire_protection",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:soul_soil"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:soul_speed",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_combustion_protection": {
+        "title": "Combustion Protection",
+        "description": "Focus: Protezione Cinetica Fuoco | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 100 danni\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_blast_protection",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:blaze_rod"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:combustion_protection",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_hell_blessing": {
+        "title": "Hell Blessing",
+        "description": "Focus: Benedizione Nether | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora il Nether\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_combustion_protection",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:nether_brick"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:hell_blessing",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_heart_of_nether": {
+        "title": "Heart of Nether",
+        "description": "Focus: Cuore Nether | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora il Nether\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_combustion_protection",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:magma_block"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:heart_of_nether",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_nether_forged": {
+        "title": "Nether Forged",
+        "description": "Focus: Forgiatura Nether | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 200 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_hell_blessing",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:netherite_scrap"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:nether_forged",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_hell_flakes": {
+        "title": "Hell Flakes",
+        "description": "Focus: Scaglie Infernali | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 250 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_heart_of_nether",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:blaze_powder"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:hell_flakes",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "minecraft_frost_walker": {
+        "title": "Frost Walker",
+        "description": "Focus: Cammino Ghiaccio | Livelli: 1 -> 2 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora biomi freddi\nSkip anticipato: 5 Punti Skill\nRichiede: root_armor",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:packed_ice"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:frost_walker",
+                    "max_level": 2
+                }
+            }
+        ]
+    },
+    "eldrich_surge_ice_speed": {
+        "title": "Ice Speed",
+        "description": "Focus: Velocità Ghiaccio | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Corri su ghiaccio\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_frost_walker",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:blue_ice"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:ice_speed",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_snowshoeing": {
+        "title": "Snowshoeing",
+        "description": "Focus: Cammino Neve | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Cammina su neve farinosa\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_frost_walker",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:snow_block"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:snowshoeing",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "minecraft_swift_sneak": {
+        "title": "Swift Sneak",
+        "description": "Focus: Furtività Rapida | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora le Deep Dark\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_frost_walker",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:sculk"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:swift_sneak",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_seeker_blessing": {
+        "title": "Seeker Blessing",
+        "description": "Focus: Visione Tesori | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora caverne\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_swift_sneak",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:spyglass"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:seeker_blessing",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_vision_blessing": {
+        "title": "Vision Blessing",
+        "description": "Focus: Visione Notturna | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora grotte\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_swift_sneak",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:golden_carrot"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:vision_blessing",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_heart_of_depth": {
+        "title": "Heart of Depth",
+        "description": "Focus: Cuore Abissi | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Scendi sotto Y=0\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_seeker_blessing",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:deepslate"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:heart_of_depth",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_dwarf_forged": {
+        "title": "Dwarf Forged",
+        "description": "Focus: Forgiatura Nanica | Livelli: 1 -> 5 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 200 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_heart_of_depth",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:anvil"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:dwarf_forged",
+                    "max_level": 5
+                }
+            }
+        ]
+    },
+    "eldrich_surge_dwarf_flakes": {
+        "title": "Dwarf Flakes",
+        "description": "Focus: Scaglie Naniche | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 250 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_heart_of_depth",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:raw_iron"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:dwarf_flakes",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "minecraft_respiration": {
+        "title": "Respiration",
+        "description": "Focus: Respiro Acqua | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Nuota sott'acqua\nSkip anticipato: 5 Punti Skill\nRichiede: root_armor",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:turtle_helmet"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:respiration",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "minecraft_aqua_affinity": {
+        "title": "Aqua Affinity",
+        "description": "Focus: Scavo Acqua | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Mina sott'acqua\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_respiration",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:prismarine"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:aqua_affinity",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "minecraft_depth_strider": {
+        "title": "Depth Strider",
+        "description": "Focus: Nuoto Veloce | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Nuota a lungo\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_aqua_affinity",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:kelp"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "minecraft:depth_strider",
+                    "max_level": 3
+                }
+            }
+        ]
+    },
+    "eldrich_surge_blessing_of_the_sea": {
+        "title": "Blessing of the Sea",
+        "description": "Focus: Benedizione Mare | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora oceani\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_aqua_affinity",
+        "cost": 1,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:nautilus_shell"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:blessing_of_the_sea",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_heart_of_the_sea": {
+        "title": "Heart of the Sea",
+        "description": "Focus: Cuore Mare | Livelli: 1 -> 1 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Esplora oceani\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_blessing_of_the_sea",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:heart_of_the_sea"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:heart_of_the_sea",
+                    "max_level": 1
+                }
+            }
+        ]
+    },
+    "eldrich_surge_sea_flakes": {
+        "title": "Sea Flakes",
+        "description": "Focus: Scaglie Marine | Livelli: 1 -> 3 (sale con l'uso).",
+        "extra_description": "Sblocco (1 pt): Assorbi 250 danni\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_blessing_of_the_sea",
+        "cost": 1,
+        "size": 1.15,
+        "icon": {
+            "type": "item",
+            "data": {
+                "item": "minecraft:prismarine_shard"
+            }
+        },
+        "rewards": [
+            {
+                "type": "enchlib:unlock_enchantment",
+                "data": {
+                    "enchantment": "eldrich-surge:sea_flakes",
+                    "max_level": 3
+                }
+            }
+        ]
+    }
+}

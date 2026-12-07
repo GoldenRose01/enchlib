@@ -55,7 +55,11 @@ object EnchLibOverhaulConfig {
         val autoGenerateTreeFromConfig: Boolean = true,
         val syncEquippedItemLevelsToPlayerSkill: Boolean = true,
         val xpPerAdvancement: Int = 30,
-        val skillPointsPerAdvancement: Int = 1
+        val skillPointsPerAdvancement: Int = 1,
+        val bypassObjectiveCost: Int = 5,
+        val autoUnlockOnObjective: Boolean = false,
+        var skillDifficultyOverride: Double? = null,
+        val layoutVersion: Int = 2
     )
 
     @Serializable

@@ -4,6 +4,8 @@ import com.mojang.brigadier.CommandDispatcher
 import com.mojang.brigadier.arguments.BoolArgumentType
 import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.suggestion.SuggestionProvider
+import goldenrose01.enchlib.config.EnchLibOverhaulConfig
+import goldenrose01.enchlib.skills.EnchantmentObjectivesConfig
 import goldenrose01.enchlib.tree.TreeCutConfig
 import goldenrose01.enchlib.tree.TreeCutMode
 import goldenrose01.enchlib.weapons.AxesAreWeaponsConfig
@@ -78,6 +80,50 @@ object GameSetCommand {
                     )
             )
         }
+
+        root.then(
+            literal("skilldifficult")
+                .executes { ctx ->
+                    val cfg = EnchLibOverhaulConfig.get().skillTree
+                    val mult = EnchantmentObjectivesConfig.resolveDifficultyMultiplier(ctx.source.level)
+                    val mode = cfg.skillDifficultyOverride?.let { "custom ($it)" } ?: "auto (${ctx.source.level.difficulty.name.lowercase()} -> ${mult}x)"
+                    ctx.source.sendSuccess({ Component.literal("ℹ Skill difficulty multiplier: $mode") }, false)
+                    1
+                }
+                .then(
+                    argument("value", StringArgumentType.word())
+                        .requires { src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER) }
+                        .suggests { _, builder ->
+                            builder.suggest("auto")
+                            builder.suggest("0.5")
+                            builder.suggest("1.0")
+                            builder.suggest("1.5")
+                            builder.suggest("2.0")
+                            builder.buildFuture()
+                        }
+                        .executes { ctx ->
+                            val raw = StringArgumentType.getString(ctx, "value")
+                            if (raw.equals("auto", ignoreCase = true)) {
+                                EnchLibOverhaulConfig.get().skillTree.skillDifficultyOverride = null
+                                EnchLibOverhaulConfig.save()
+                                val mult = EnchantmentObjectivesConfig.resolveDifficultyMultiplier(ctx.source.level)
+                                ctx.source.sendSuccess({ Component.literal("✔ Skill difficulty impostata su auto (${mult}x)") }, true)
+                                1
+                            } else {
+                                val parsed = raw.toDoubleOrNull()?.takeIf { it > 0.0 }
+                                if (parsed == null) {
+                                    ctx.source.sendFailure(Component.literal("✖ Valore non valido: usa un numero > 0 oppure 'auto'"))
+                                    0
+                                } else {
+                                    EnchLibOverhaulConfig.get().skillTree.skillDifficultyOverride = parsed
+                                    EnchLibOverhaulConfig.save()
+                                    ctx.source.sendSuccess({ Component.literal("✔ Skill difficulty impostata su ${parsed}x") }, true)
+                                    1
+                                }
+                            }
+                        }
+                )
+        )
 
         dispatcher.register(root)
     }
