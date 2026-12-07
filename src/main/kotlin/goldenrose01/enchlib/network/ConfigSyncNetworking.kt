@@ -1,7 +1,9 @@
 package goldenrose01.enchlib.network
 
+import goldenrose01.enchlib.config.EnchLibOverhaulConfig
 import goldenrose01.enchlib.config.GlobalConfigIO
 import goldenrose01.enchlib.config.MobCategoryManager
+import goldenrose01.enchlib.menu.ProgressiveEnchantmentMenu
 import goldenrose01.enchlib.utils.EnchLogger
 import goldenrose01.enchlib.network.WorldConfigSyncPayload
 import goldenrose01.enchlib.network.WorldConfigUpdatePayload
@@ -18,6 +20,19 @@ object ConfigSyncNetworking {
     fun register() {
         PayloadTypeRegistry.clientboundPlay().registerLarge(WorldConfigSyncPayload.TYPE, WorldConfigSyncPayload.CODEC, 5_000_000)
         PayloadTypeRegistry.serverboundPlay().registerLarge(WorldConfigUpdatePayload.TYPE, WorldConfigUpdatePayload.CODEC, 3_000_000)
+        PayloadTypeRegistry.clientboundPlay().register(OverhaulConfigSyncPayload.TYPE, OverhaulConfigSyncPayload.CODEC)
+        PayloadTypeRegistry.clientboundPlay().register(PlayerProgressionSyncPayload.TYPE, PlayerProgressionSyncPayload.CODEC)
+        PayloadTypeRegistry.serverboundPlay().register(TableApplyEnchantmentPayload.TYPE, TableApplyEnchantmentPayload.CODEC)
+
+        ServerPlayNetworking.registerGlobalReceiver(TableApplyEnchantmentPayload.TYPE) { payload, context ->
+            context.server().execute {
+                val player = context.player()
+                val menu = player.containerMenu
+                if (menu is ProgressiveEnchantmentMenu && menu.containerId == payload.containerId) {
+                    menu.handleApplyOrRemove(payload.enchantmentId, payload.remove)
+                }
+            }
+        }
 
         ServerPlayConnectionEvents.JOIN.register { handler, _, runningServer ->
             sendSnapshot(runningServer, handler.player)
@@ -71,5 +86,8 @@ object ConfigSyncNetworking {
         if (!ServerPlayNetworking.canSend(player, WorldConfigSyncPayload.TYPE)) return
         val (available, details) = GlobalConfigIO.encodeSnapshot()
         ServerPlayNetworking.send(player, WorldConfigSyncPayload(available, details, MobCategoryManager.encodeSnapshot(), GlobalConfigIO.encodePresetSnapshot()))
+        if (ServerPlayNetworking.canSend(player, OverhaulConfigSyncPayload.TYPE)) {
+            ServerPlayNetworking.send(player, OverhaulConfigSyncPayload(EnchLibOverhaulConfig.encodeSnapshot()))
+        }
     }
 }

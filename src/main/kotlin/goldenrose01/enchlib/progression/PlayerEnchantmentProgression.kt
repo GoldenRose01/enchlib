@@ -1,0 +1,228 @@
+package goldenrose01.enchlib.progression
+
+import goldenrose01.enchlib.config.EnchLibOverhaulConfig
+import goldenrose01.enchlib.config.GlobalConfigIO
+import goldenrose01.enchlib.network.PlayerProgressionSyncPayload
+import goldenrose01.enchlib.utils.EnchLogger
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
+import net.minecraft.server.MinecraftServer
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.player.Player
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.StandardOpenOption
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.pow
+
+object PlayerEnchantmentProgression {
+    @Serializable
+    data class PlayerData(
+        val unlockedLevels: MutableMap<String, Int> = mutableMapOf(),
+        val usageXp: MutableMap<String, Int> = mutableMapOf(),
+        var skillPoints: Int = 0
+    )
+
+    private val json = Json {
+        prettyPrint = true
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
+
+    private val serverStates = ConcurrentHashMap<UUID, PlayerData>()
+
+    @Volatile
+    private var clientState: PlayerData = PlayerData()
+
+    @JvmStatic
+    fun getPlayerData(player: ServerPlayer): PlayerData =
+        serverStates.computeIfAbsent(player.uuid) { loadFromDisk(player.uuid) }
+
+    @JvmStatic
+    fun getClientData(): PlayerData = clientState
+
+    @JvmStatic
+    fun applyClientSync(payload: PlayerProgressionSyncPayload) {
+        clientState = PlayerData(
+            unlockedLevels = payload.unlockedLevels.toMutableMap(),
+            usageXp = payload.usageXp.toMutableMap(),
+            skillPoints = payload.skillPoints
+        )
+    }
+
+    @JvmStatic
+    fun clearClientSync() {
+        clientState = PlayerData()
+    }
+
+    @JvmStatic
+    fun getUnlockedLevel(player: Player?, enchantmentId: String): Int {
+        if (player == null) return 0
+        return if (player is ServerPlayer) {
+            getPlayerData(player).unlockedLevels[enchantmentId] ?: 0
+        } else {
+            clientState.unlockedLevels[enchantmentId] ?: 0
+        }
+    }
+
+    @JvmStatic
+    fun isUnlocked(player: Player?, enchantmentId: String): Boolean =
+        getUnlockedLevel(player, enchantmentId) > 0
+
+    @JvmStatic
+    fun getUsageXp(player: Player?, enchantmentId: String): Int {
+        if (player == null) return 0
+        return if (player is ServerPlayer) {
+            getPlayerData(player).usageXp[enchantmentId] ?: 0
+        } else {
+            clientState.usageXp[enchantmentId] ?: 0
+        }
+    }
+
+    @JvmStatic
+    fun xpRequiredForNextLevel(currentLevel: Int): Int {
+        val cfg = EnchLibOverhaulConfig.get().progressiveEnchanting
+        val lvl = max(1, currentLevel)
+        return (cfg.xpPerLevelBase * cfg.xpPerLevelMultiplier.pow((lvl - 1).toDouble())).toInt().coerceAtLeast(10)
+    }
+
+    @JvmStatic
+    fun setUnlockedLevel(player: ServerPlayer, enchantmentId: String, level: Int) {
+        val data = getPlayerData(player)
+        if (level <= 0) {
+            data.unlockedLevels.remove(enchantmentId)
+        } else {
+            data.unlockedLevels[enchantmentId] = level
+        }
+        saveToDisk(player.uuid, data)
+        syncToClient(player)
+    }
+
+    @JvmStatic
+    fun addSkillPoints(player: ServerPlayer, amount: Int) {
+        if (amount == 0) return
+        val data = getPlayerData(player)
+        data.skillPoints = max(0, data.skillPoints + amount)
+        saveToDisk(player.uuid, data)
+        syncToClient(player)
+    }
+
+    /**
+     * Adds Penchant-style usage XP to an active enchantment and converts completed thresholds
+     * into skill tree XP / progression notifications.
+     */
+    @JvmStatic
+    fun addUsageXp(player: ServerPlayer, enchantmentId: String, amount: Int, onThresholdReached: ((ServerPlayer, String, Int) -> Unit)? = null) {
+        if (amount <= 0) return
+        val cfg = EnchLibOverhaulConfig.get().progressiveEnchanting
+        if (!cfg.enabled) return
+        val data = getPlayerData(player)
+        val unlockedLevel = data.unlockedLevels[enchantmentId] ?: 0
+        if (unlockedLevel <= 0) return
+
+        val nextXp = (data.usageXp[enchantmentId] ?: 0) + amount
+        val threshold = xpRequiredForNextLevel(unlockedLevel)
+        if (nextXp >= threshold) {
+            data.usageXp[enchantmentId] = nextXp - threshold
+            data.skillPoints += 1
+            onThresholdReached?.invoke(player, enchantmentId, unlockedLevel)
+        } else {
+            data.usageXp[enchantmentId] = nextXp
+        }
+        saveToDisk(player.uuid, data)
+        syncToClient(player)
+    }
+
+    /**
+     * Computes the effective enchantment level on an item held/equipped by [player].
+     * - Locked enchantments (skillLevel == 0) are disabled (returns 0).
+     * - If syncEquippedItemLevelsToPlayerSkill is enabled, active enchantments scale to the player's skill level,
+     *   while looted items with higher levels are capped unless the player has reached that skill level.
+     */
+    @JvmStatic
+    fun resolveEffectiveLevel(player: Player?, enchantmentId: String, itemStoredLevel: Int): Int {
+        if (itemStoredLevel <= 0) return 0
+        val cfg = EnchLibOverhaulConfig.get()
+        if (!cfg.progressiveEnchanting.enabled || player == null) return itemStoredLevel
+
+        val skillLevel = getUnlockedLevel(player, enchantmentId)
+        if (skillLevel <= 0) {
+            return if (cfg.progressiveEnchanting.disableLockedEnchantments) 0 else itemStoredLevel
+        }
+
+        if (cfg.skillTree.syncEquippedItemLevelsToPlayerSkill) {
+            return if (cfg.progressiveEnchanting.capLootedEnchantmentsToSkillLevel && itemStoredLevel > skillLevel) {
+                skillLevel
+            } else {
+                skillLevel
+            }
+        }
+        return if (cfg.progressiveEnchanting.capLootedEnchantmentsToSkillLevel) {
+            min(itemStoredLevel, skillLevel)
+        } else {
+            itemStoredLevel
+        }
+    }
+
+    @JvmStatic
+    fun syncToClient(player: ServerPlayer) {
+        if (!ServerPlayNetworking.canSend(player, PlayerProgressionSyncPayload.TYPE)) return
+        val data = getPlayerData(player)
+        ServerPlayNetworking.send(
+            player,
+            PlayerProgressionSyncPayload(
+                unlockedLevels = HashMap(data.unlockedLevels),
+                usageXp = HashMap(data.usageXp),
+                skillPoints = data.skillPoints
+            )
+        )
+    }
+
+    fun onPlayerJoin(player: ServerPlayer) {
+        serverStates[player.uuid] = loadFromDisk(player.uuid)
+        syncToClient(player)
+    }
+
+    fun onPlayerDisconnect(player: ServerPlayer) {
+        serverStates.remove(player.uuid)?.let { saveToDisk(player.uuid, it) }
+    }
+
+    fun onServerStopping(server: MinecraftServer) {
+        serverStates.forEach { (uuid, data) -> saveToDisk(uuid, data) }
+        serverStates.clear()
+    }
+
+    private fun playerFile(uuid: UUID): Path =
+        GlobalConfigIO.baseDir().resolve("player_progression").resolve("$uuid.json")
+
+    private fun loadFromDisk(uuid: UUID): PlayerData {
+        val file = playerFile(uuid)
+        if (!Files.exists(file)) return PlayerData()
+        return runCatching {
+            json.decodeFromString<PlayerData>(Files.readString(file))
+        }.getOrElse {
+            EnchLogger.warn("Impossibile caricare progressione player $uuid: ${it.message}")
+            PlayerData()
+        }
+    }
+
+    private fun saveToDisk(uuid: UUID, data: PlayerData) {
+        runCatching {
+            val file = playerFile(uuid)
+            Files.createDirectories(file.parent)
+            Files.writeString(
+                file,
+                json.encodeToString(data) + "\n",
+                StandardOpenOption.CREATE,
+                StandardOpenOption.TRUNCATE_EXISTING
+            )
+        }.onFailure {
+            EnchLogger.warn("Impossibile salvare progressione player $uuid: ${it.message}")
+        }
+    }
+}

@@ -16,8 +16,17 @@ import goldenrose01.enchlib.config.GlobalConfigIO
 import goldenrose01.enchlib.network.ConfigSyncNetworking
 import goldenrose01.enchlib.api.EnchantLibAPI
 import goldenrose01.enchlib.api.EnchantmentCooldownManager
+import goldenrose01.enchlib.compat.PuffishSkillsCompat
 import goldenrose01.enchlib.config.ConfigValidator
+import goldenrose01.enchlib.config.EnchLibOverhaulConfig
+import goldenrose01.enchlib.crit.CriticalStrikeModule
+import goldenrose01.enchlib.menu.ProgressiveEnchantmentMenu
 import goldenrose01.enchlib.network.PacketBatcher
+import goldenrose01.enchlib.progression.ItemEnchantmentSync
+import goldenrose01.enchlib.progression.PlayerEnchantmentProgression
+import goldenrose01.enchlib.progression.ProgressiveUsageEvents
+import goldenrose01.enchlib.skills.EnchantmentAdvancementGenerator
+import goldenrose01.enchlib.skills.SkillTreeLayoutConfig
 import goldenrose01.enchlib.tree.TreeCutConfig
 import goldenrose01.enchlib.tree.TreeCutHandler
 import goldenrose01.enchlib.utils.TickEffectScheduler
@@ -36,11 +45,21 @@ object Enchlib : ModInitializer {
         LOGGER.info("[$MOD_ID] Initializing...")
 
         ConfigSyncNetworking.register()
+        CriticalStrikeModule.register()
+        PuffishSkillsCompat.register()
+        ProgressiveUsageEvents.register()
+        ProgressiveEnchantmentMenu.MENU_TYPE
         TreeCutConfig.load()
         TreeCutHandler.register()
         AxesAreWeaponsConfig.load()
         ServerLifecycleEvents.SERVER_STARTED.register { server ->
             GlobalConfigIO.openWorld(server)
+            EnchLibOverhaulConfig.load()
+            SkillTreeLayoutConfig.load()
+            if (EnchLibOverhaulConfig.get().skillTree.autoGenerateTreeFromConfig) {
+                SkillTreeLayoutConfig.exportPuffishDatapack(server)
+                EnchantmentAdvancementGenerator.exportAdvancements(server)
+            }
             TreeCutConfig.load()
             AxesAreWeaponsConfig.load()
             EnchantLibAPI.registerMaxLevelDefaults(loadIntegerDefaults(GlobalConfigIO.readPresetFile("EnchLVLmax.config")))
@@ -51,14 +70,24 @@ object Enchlib : ModInitializer {
         }
         ServerTickEvents.END_SERVER_TICK.register { server ->
             TickEffectScheduler.tick(server)
+            ItemEnchantmentSync.tickServer(server)
+            if (server.tickCount % 20 == 0) {
+                EnchantmentAdvancementGenerator.checkAndGrantRewards(server)
+            }
+        }
+        ServerPlayConnectionEvents.JOIN.register { handler, _, _ ->
+            PlayerEnchantmentProgression.onPlayerJoin(handler.player)
         }
         ServerPlayConnectionEvents.DISCONNECT.register { handler, _ ->
             val playerId = handler.player.uuid
             EnchantmentCooldownManager.clearPlayer(playerId)
+            CriticalStrikeModule.clearPlayer(playerId)
+            PlayerEnchantmentProgression.onPlayerDisconnect(handler.player)
             PacketBatcher.clear(playerId)
         }
         ServerLifecycleEvents.SERVER_STOPPING.register { server ->
             ConfigSyncNetworking.serverStopping(server)
+            PlayerEnchantmentProgression.onServerStopping(server)
             GlobalConfigIO.closeWorld(server)
             MobCategoryManager.clearLoadedWorld()
         }

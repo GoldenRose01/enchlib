@@ -8,5 +8,12 @@
   "enchlib.axesareweapons.enabled": "Axes as weapons abilitato: %s",
   "enchlib.axesareweapons.set": "Axes as weapons impostato su: %s",
   "enchlib.axesareweapons.config.title": "Asce come armi",
-  "enchlib.axesareweapons.config.desc": "Quando abilitato, le asce perdono solo 1 punto di durabilità quando attaccano (come le spade) e possono ricevere gli incantesimi delle spade sia nel tavolo degli incantesimi che tramite libri nell'incudine."
+  "enchlib.axesareweapons.config.desc": "Quando abilitato, le asce perdono solo 1 punto di durabilità quando attaccano (come le spade) e possono ricevere gli incantesimi delle spade sia nel tavolo degli incantesimi che tramite libri nell'incudine.",
+  "container.enchlib.progressive_enchanting": "Tavolo degli Incantesimi Progressivo",
+  "gui.enchlib.table.insert_item": "Inserisci un oggetto da incantare",
+  "attribute.name.enchlib.critical_chance": "Probabilità Colpo Critico",
+  "attribute.name.enchlib.critical_damage": "Danno Colpo Critico",
+  "effect.enchlib.critical_chance": "Colpo Critico",
+  "effect.enchlib.critical_damage": "Impatto Critico",
+  "subtitles.enchlib.critical_hit": "Colpo Critico"
 }

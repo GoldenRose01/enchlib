@@ -6,7 +6,10 @@
   "mixins": [
     "VillagerTradeMixin",
     "AxesAreWeaponsItemStackMixin",
-    "AxesAreWeaponsEnchantmentMixin"
+    "AxesAreWeaponsEnchantmentMixin",
+    "CriticalStrikeAttributesMixin",
+    "CriticalStrikeCombatMixin",
+    "EnchantingTableBlockMixin"
   ],
   "client": [],
   "server": [],

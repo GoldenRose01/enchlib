@@ -1,0 +1,15 @@
+{
+  "critical_hit": {
+    "subtitle": "subtitles.enchlib.critical_hit",
+    "sounds": [
+      {
+        "name": "enchlib:critical_hit_1",
+        "volume": 0.9
+      },
+      {
+        "name": "enchlib:critical_hit_2",
+        "volume": 0.9
+      }
+    ]
+  }
+}

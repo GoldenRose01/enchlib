@@ -8,5 +8,12 @@
   "enchlib.axesareweapons.enabled": "Axes as weapons enabled: %s",
   "enchlib.axesareweapons.set": "Axes as weapons set to: %s",
   "enchlib.axesareweapons.config.title": "Axes as Weapons",
-  "enchlib.axesareweapons.config.desc": "When enabled, axes lose only 1 durability point when attacking mobs (like swords), and can receive sword enchantments in both the enchanting table and anvil."
+  "enchlib.axesareweapons.config.desc": "When enabled, axes lose only 1 durability point when attacking mobs (like swords), and can receive sword enchantments in both the enchanting table and anvil.",
+  "container.enchlib.progressive_enchanting": "Progressive Enchanting Table",
+  "gui.enchlib.table.insert_item": "Insert equipment to enchant",
+  "attribute.name.enchlib.critical_chance": "Critical Hit Chance",
+  "attribute.name.enchlib.critical_damage": "Critical Hit Damage",
+  "effect.enchlib.critical_chance": "Critical Hit",
+  "effect.enchlib.critical_damage": "Critical Impact",
+  "subtitles.enchlib.critical_hit": "Critical Strike"
 }

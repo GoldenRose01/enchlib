@@ -52,6 +52,7 @@
 	"suggests": {
 		"eldrich-surge": "*",
 		"eldritch-surge": "*",
+		"puffish_skills": "*",
 		"modmenu": "*",
 		"cloth-config": "*",
 		"yet_another_config_lib_v3": "*"
