@@ -10,12 +10,19 @@ import goldenrose01.enchlib.progression.ProgressiveTooltipHandler
 import goldenrose01.enchlib.screen.ProgressiveEnchantmentScreen
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
+import net.minecraft.client.core.registries.BuiltInClientRegistries
 import net.minecraft.client.gui.screens.MenuScreens
+import net.minecraft.core.WritableRegistry
 
 object EnchlibClientHooks {
     @JvmStatic
     fun register() {
-        MenuScreens.register(ProgressiveEnchantmentMenu.MENU_TYPE, ::ProgressiveEnchantmentScreen)
+        @Suppress("UNCHECKED_CAST")
+        MenuScreens.register(
+            BuiltInClientRegistries.MENU_SCREEN as WritableRegistry<MenuScreens.ScreenConstructor<*, *>>,
+            ProgressiveEnchantmentMenu.MENU_TYPE,
+            ::ProgressiveEnchantmentScreen
+        )
         CriticalStrikeClientParticles.register()
         ProgressiveTooltipHandler.register()
 
