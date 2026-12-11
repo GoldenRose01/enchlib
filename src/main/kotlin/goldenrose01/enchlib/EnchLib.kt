@@ -75,6 +75,9 @@ object Enchlib : ModInitializer {
             ItemEnchantmentSync.tickServer(server)
             if (server.tickCount % 20 == 0) {
                 EnchantmentAdvancementGenerator.checkAndGrantRewards(server)
+                for (player in server.playerList.players) {
+                    PuffishSkillsCompat.tickPlayer(player)
+                }
             }
         }
         ServerPlayConnectionEvents.JOIN.register { handler, _, _ ->
