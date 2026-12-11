@@ -1,7 +1,7 @@
 package goldenrose01.enchlib.client
 
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.resources.Identifier
 import net.puffish.skillsmod.client.data.ClientCategoryData
 import net.puffish.skillsmod.util.Bounds2i
@@ -61,7 +61,7 @@ object SkillTreeBackgroundRenderer {
             while (x < endX) {
                 val tex = pickTexture(categoryPath, x, y)
                 gui.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     tex,
                     x,
                     y,

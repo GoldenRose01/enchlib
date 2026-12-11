@@ -58,11 +58,11 @@ class ProgressiveEnchantmentMenu @JvmOverloads constructor(
 
     init {
         // Slot 0: Equipment to enchant / disenchant
-        addSlot(object : Slot(container, 0, 15, 35) {
+        addSlot(object : Slot(container, 0, 15, 35, Slot.Section.INPUT) {
             override fun getMaxStackSize(): Int = 1
         })
         // Slot 1: Lapis Lazuli or Book
-        addSlot(object : Slot(container, 1, 35, 35) {
+        addSlot(object : Slot(container, 1, 35, 35, Slot.Section.SECOND_INPUT) {
             override fun mayPlace(stack: ItemStack): Boolean =
                 stack.`is`(Items.LAPIS_LAZULI) || stack.`is`(Items.BOOK)
         })
@@ -70,12 +70,12 @@ class ProgressiveEnchantmentMenu @JvmOverloads constructor(
         // Player inventory
         for (row in 0 until 3) {
             for (col in 0 until 9) {
-                addSlot(Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18))
+                addSlot(Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY))
             }
         }
         // Hotbar
         for (col in 0 until 9) {
-            addSlot(Slot(playerInventory, col, 8 + col * 18, 142))
+            addSlot(Slot(playerInventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR))
         }
 
         refreshBookshelves()

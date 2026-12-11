@@ -27,7 +27,9 @@ class ProgressiveEnchantmentScreen(
         scrollOffset = scrollOffset.coerceIn(0, maxScroll)
     }
 
-    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
         val x = leftPos
         val y = topPos
 
@@ -53,7 +55,7 @@ class ProgressiveEnchantmentScreen(
             graphics.fill(sx, sy, sx + 18, sy + 18, 0xFF1A1922.toInt())
         }
 
-        super.extractContents(graphics, mouseX, mouseY, partialTick)
+        super.extractContents(graphics)
 
         // Enchantment list area
         val listX = x + 62
