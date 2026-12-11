@@ -4,6 +4,7 @@ import goldenrose01.enchlib.Enchlib
 import goldenrose01.enchlib.config.EnchLibOverhaulConfig
 import goldenrose01.enchlib.progression.PlayerEnchantmentProgression
 import goldenrose01.enchlib.skills.EnchantmentObjectivesConfig
+import goldenrose01.enchlib.compat.SkillUnlockRules.TabLink
 import goldenrose01.enchlib.skills.SkillTreeLayoutConfig
 import goldenrose01.enchlib.utils.EnchLogger
 import net.fabricmc.fabric.api.event.player.UseBlockCallback
@@ -31,31 +32,19 @@ import java.util.concurrent.ConcurrentHashMap
 
 object PuffishSkillsCompat {
     private val GENERAL_CATEGORY_ID: Identifier = Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, "general")
-    private val WEAPONS_CATEGORY_ID: Identifier = Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, "weapons")
-    private val ARMOR_CATEGORY_ID: Identifier = Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, "armor")
-    private val BOWS_CATEGORY_ID: Identifier = Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, "bows")
-    private val TOOLS_CATEGORY_ID: Identifier = Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, "tools")
     private val FUSION_ALTAR_CATEGORY_ID: Identifier = Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, "fusion_altar")
 
     private val CATEGORY_PATHS = listOf("general", "weapons", "armor", "bows", "tools", "fusion_altar")
     private val CATEGORY_IDS = CATEGORY_PATHS.map { Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, it) }
 
-    private data class TabLink(
-        val categoryId: Identifier,
-        val displayName: String,
-        val unlockGateId: String,
-        val milestoneGateId: String,
-        val milestoneTitle: String
-    )
+    private fun categoryIdFor(path: String): Identifier =
+        Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, path)
 
-    private val TAB_LINKS = listOf(
-        TabLink(WEAPONS_CATEGORY_ID, "Armi", "unlock_tab_weapons", "milestone_weapons", "Sintonia Bellica"),
-        TabLink(TOOLS_CATEGORY_ID, "Strumenti & Pesca", "unlock_tab_tools", "milestone_tools", "Sintonia Mineraria"),
-        TabLink(ARMOR_CATEGORY_ID, "Armature", "unlock_tab_armor", "milestone_armor", "Sintonia Difensiva"),
-        TabLink(BOWS_CATEGORY_ID, "Archi & Balestre", "unlock_tab_bows", "milestone_bows", "Sintonia Balistica")
-    )
+    private val TabLink.categoryId: Identifier
+        get() = categoryIdFor(categoryPath)
 
-    private val LINK_BY_UNLOCK_GATE = TAB_LINKS.associateBy { it.unlockGateId }
+    private val TAB_LINKS: List<TabLink> = SkillUnlockRules.TAB_LINKS
+
     private val LINK_BY_MILESTONE_GATE = TAB_LINKS.associateBy { it.milestoneGateId }
     private val LINK_BY_CATEGORY = TAB_LINKS.associateBy { it.categoryId }
 
@@ -160,43 +149,40 @@ object PuffishSkillsCompat {
 
             SkillsAPI.registerSkillUnlockEvent { player, categoryId, skillId ->
                 if (categoryId.namespace != Enchlib.MOD_ID || categoryId.path !in CATEGORY_PATHS) return@registerSkillUnlockEvent
-                if (skillId.startsWith("root_")) return@registerSkillUnlockEvent
 
-                // 1. Handle Milestone Gates in General
-                if (categoryId == GENERAL_CATEGORY_ID) {
-                    val milestoneLink = LINK_BY_MILESTONE_GATE[skillId]
-                    if (milestoneLink != null) {
-                        val unlockedCount = countNonRootUnlocked(player, milestoneLink.categoryId)
-                        val threshold = SkillTreeLayoutConfig.MILESTONE_SKILL_THRESHOLD
-                        if (unlockedCount < threshold) {
-                            revertSkill(player, GENERAL_CATEGORY_ID, skillId)
-                            player.sendSystemMessage(
-                                Component.literal(
-                                    "✖ ${milestoneLink.milestoneTitle} bloccata:\n• Prova: Sblocca skill in '${milestoneLink.displayName}' ($unlockedCount/$threshold)"
-                                )
+                // Gating decision (milestones, then trial completion) lives in SkillUnlockRules.
+                when (val decision = SkillUnlockRules.decide(
+                    categoryPath = categoryId.path,
+                    skillId = skillId,
+                    countUnlockedIn = { path -> countNonRootUnlocked(player, categoryIdFor(path)) },
+                    threshold = SkillTreeLayoutConfig.MILESTONE_SKILL_THRESHOLD,
+                    isObjectiveCompleted = { EnchantmentObjectivesConfig.isCompleted(player, skillId) }
+                )) {
+                    is SkillUnlockRules.Decision.RevertMilestone -> {
+                        val link = decision.link
+                        revertSkill(player, GENERAL_CATEGORY_ID, skillId)
+                        player.sendSystemMessage(
+                            Component.literal(
+                                "✖ ${link.milestoneTitle} bloccata:\n• Prova: Sblocca skill in '${link.displayName}' (${decision.unlockedCount}/${decision.threshold})"
                             )
-                        }
+                        )
                         return@registerSkillUnlockEvent
                     }
-                }
-
-                // 2. Check trial/objective completion (no skill points bypass)
-                if (!EnchantmentObjectivesConfig.isCompleted(player, skillId)) {
-                    revertSkill(player, categoryId, skillId)
-                    val progress = EnchantmentObjectivesConfig.describeProgress(player, skillId)
-                    player.sendSystemMessage(
-                        Component.literal("✖ Prova incompleta per '${displayTitle(skillId)}':\n$progress")
-                    )
-                    return@registerSkillUnlockEvent
-                }
-
-                // 3. If a Tab Unlock Gate in General succeeded, unlock that tab
-                if (categoryId == GENERAL_CATEGORY_ID) {
-                    val unlockLink = LINK_BY_UNLOCK_GATE[skillId]
-                    if (unlockLink != null) {
-                        unlockCategory(player, unlockLink.categoryId, unlockLink.displayName)
-                        checkAndUnlockMilestone(player, unlockLink)
+                    SkillUnlockRules.Decision.RevertObjective -> {
+                        revertSkill(player, categoryId, skillId)
+                        val progress = EnchantmentObjectivesConfig.describeProgress(player, skillId)
+                        player.sendSystemMessage(
+                            Component.literal("✖ Prova incompleta per '${displayTitle(skillId)}':\n$progress")
+                        )
+                        return@registerSkillUnlockEvent
                     }
+                    SkillUnlockRules.Decision.Allow -> Unit
+                }
+
+                // If a Tab Unlock Gate in General succeeded, unlock that tab
+                SkillUnlockRules.tabToUnlock(categoryId.path, skillId)?.let { unlockLink ->
+                    unlockCategory(player, unlockLink.categoryId, unlockLink.displayName)
+                    checkAndUnlockMilestone(player, unlockLink)
                 }
 
                 // 4. If a skill in Weapons / Tools / Armor / Bows was unlocked, check General milestone progression
