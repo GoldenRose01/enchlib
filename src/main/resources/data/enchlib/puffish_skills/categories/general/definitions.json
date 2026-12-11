@@ -15,8 +15,8 @@
     "unlock_tab_weapons": {
         "title": "Sblocca: Armi",
         "description": "Apre il tab dedicato a Spade, Asce, Mazze, Lance e Tridenti.",
-        "extra_description": "Costo: 1 Punto Skill\nRichiede: root_general",
-        "cost": 1,
+        "extra_description": "• Prova 1: Possiedi o crafta una Spada o Ascia (Legno o superiore) (0/1)\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: root_general",
+        "cost": 0,
         "size": 1.25,
         "icon": {
             "type": "item",
@@ -29,8 +29,8 @@
     "unlock_tab_tools": {
         "title": "Sblocca: Strumenti & Pesca",
         "description": "Apre il tab dedicato a Scavo, Raccolta e Pesca.",
-        "extra_description": "Costo: 1 Punto Skill\nRichiede: root_general",
-        "cost": 1,
+        "extra_description": "• Prova 1: Possiedi o crafta un Piccone (Legno o superiore) (0/1)\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: root_general",
+        "cost": 0,
         "size": 1.25,
         "icon": {
             "type": "item",
@@ -43,8 +43,8 @@
     "unlock_tab_armor": {
         "title": "Sblocca: Armature",
         "description": "Apre il tab dedicato a Armature, Scudi e Affinità Elementali.",
-        "extra_description": "Costo: 1 Punto Skill\nRichiede: root_general",
-        "cost": 1,
+        "extra_description": "• Prova 1: Possiedi o crafta un pezzo d'Armatura o Scudo (0/1)\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: root_general",
+        "cost": 0,
         "size": 1.25,
         "icon": {
             "type": "item",
@@ -57,8 +57,8 @@
     "unlock_tab_bows": {
         "title": "Sblocca: Archi & Balestre",
         "description": "Apre il tab dedicato a Archi e Balestre.",
-        "extra_description": "Costo: 1 Punto Skill\nRichiede: root_general",
-        "cost": 1,
+        "extra_description": "• Prova 1: Possiedi o crafta un Arco o una Balestra (0/1)\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: root_general",
+        "cost": 0,
         "size": 1.25,
         "icon": {
             "type": "item",
@@ -71,7 +71,7 @@
     "milestone_weapons": {
         "title": "Sintonia Bellica",
         "description": "Si sblocca automaticamente raggiungendo 5 skill nel tab Armi.",
-        "extra_description": "Richiede 5 skill sbloccate in Armi\nRichiede: unlock_tab_weapons",
+        "extra_description": "• Prova: Sblocca 5 skill in Armi (0/5)\n• Sblocco: Automatico (0 Punti Skill)\nRichiede: unlock_tab_weapons",
         "cost": 0,
         "size": 1.25,
         "icon": {
@@ -85,7 +85,7 @@
     "milestone_tools": {
         "title": "Sintonia Mineraria",
         "description": "Si sblocca automaticamente raggiungendo 5 skill nel tab Strumenti.",
-        "extra_description": "Richiede 5 skill sbloccate in Strumenti\nRichiede: unlock_tab_tools",
+        "extra_description": "• Prova: Sblocca 5 skill in Strumenti (0/5)\n• Sblocco: Automatico (0 Punti Skill)\nRichiede: unlock_tab_tools",
         "cost": 0,
         "size": 1.25,
         "icon": {
@@ -99,7 +99,7 @@
     "milestone_armor": {
         "title": "Sintonia Difensiva",
         "description": "Si sblocca automaticamente raggiungendo 5 skill nel tab Armature.",
-        "extra_description": "Richiede 5 skill sbloccate in Armature\nRichiede: unlock_tab_armor",
+        "extra_description": "• Prova: Sblocca 5 skill in Armature (0/5)\n• Sblocco: Automatico (0 Punti Skill)\nRichiede: unlock_tab_armor",
         "cost": 0,
         "size": 1.25,
         "icon": {
@@ -113,7 +113,7 @@
     "milestone_bows": {
         "title": "Sintonia Balistica",
         "description": "Si sblocca automaticamente raggiungendo 5 skill nel tab Archi.",
-        "extra_description": "Richiede 5 skill sbloccate in Archi\nRichiede: unlock_tab_bows",
+        "extra_description": "• Prova: Sblocca 5 skill in Archi (0/5)\n• Sblocco: Automatico (0 Punti Skill)\nRichiede: unlock_tab_bows",
         "cost": 0,
         "size": 1.25,
         "icon": {
@@ -126,9 +126,9 @@
     },
     "eldrich_surge_ragnarok": {
         "title": "Ragnarok",
-        "description": "Focus: Rituale Ragnarok | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Sblocca i nodi Elitra/Utility\nSkip anticipato: 5 Punti Skill\nRichiede: milestone_weapons",
-        "cost": 1,
+        "description": "• Focus: Rituale Ragnarok\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Sblocca i nodi Elitra/Utility\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: milestone_weapons",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -148,9 +148,9 @@
     },
     "eldrich_surge_red_moon": {
         "title": "Red Moon",
-        "description": "Focus: Rituale Luna Rossa | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Sblocca i nodi Elitra/Utility\nSkip anticipato: 5 Punti Skill\nRichiede: milestone_weapons",
-        "cost": 1,
+        "description": "• Focus: Rituale Luna Rossa\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Sblocca i nodi Elitra/Utility\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: milestone_weapons",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -170,9 +170,9 @@
     },
     "eldrich_surge_welding": {
         "title": "Welding",
-        "description": "Focus: Riparazione Passiva | Livelli: 1 -> 5 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Consuma 200 durabilità\nSkip anticipato: 5 Punti Skill\nRichiede: milestone_tools",
-        "cost": 1,
+        "description": "• Focus: Riparazione Passiva\n• Livelli: 1 -> 5 (sale con l'uso)",
+        "extra_description": "• Prova: Consuma 200 durabilità\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: milestone_tools",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -192,9 +192,9 @@
     },
     "eldrich_surge_enduring": {
         "title": "Enduring",
-        "description": "Focus: Indistruttibilità | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Usa un oggetto oltre 500 volte\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_welding",
-        "cost": 1,
+        "description": "• Focus: Indistruttibilità\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Usa un oggetto oltre 500 volte\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_welding",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -214,9 +214,9 @@
     },
     "eldrich_surge_trench_spell": {
         "title": "Trench Spell",
-        "description": "Focus: Rituale Trincea | Livelli: 1 -> 10 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Sblocca i nodi Elitra/Utility\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_welding",
-        "cost": 1,
+        "description": "• Focus: Rituale Trincea\n• Livelli: 1 -> 10 (sale con l'uso)",
+        "extra_description": "• Prova: Sblocca i nodi Elitra/Utility\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_welding",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -236,9 +236,9 @@
     },
     "eldrich_surge_soulbond": {
         "title": "Soulbond",
-        "description": "Focus: Conservazione Inventario | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Raggiungi Lv.30 XP\nSkip anticipato: 5 Punti Skill\nRichiede: milestone_armor",
-        "cost": 1,
+        "description": "• Focus: Conservazione Inventario\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Raggiungi Lv.30 XP\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: milestone_armor",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -258,9 +258,9 @@
     },
     "eldrich_surge_vacuum": {
         "title": "Vacuum",
-        "description": "Focus: Shulker Raccolta | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Usa Shulker Box\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_soulbond",
-        "cost": 1,
+        "description": "• Focus: Shulker Raccolta\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Usa Shulker Box\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_soulbond",
+        "cost": 0,
         "icon": {
             "type": "item",
             "data": {
@@ -279,9 +279,9 @@
     },
     "eldrich_surge_siphon": {
         "title": "Siphon",
-        "description": "Focus: Shulker Sifone | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Gestisci inventario Shulker\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_vacuum",
-        "cost": 1,
+        "description": "• Focus: Shulker Sifone\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Gestisci inventario Shulker\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_vacuum",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -301,9 +301,9 @@
     },
     "eldrich_surge_refill": {
         "title": "Refill",
-        "description": "Focus: Shulker Rifornimento | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Gestisci inventario Shulker\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_vacuum",
-        "cost": 1,
+        "description": "• Focus: Shulker Rifornimento\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Gestisci inventario Shulker\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_vacuum",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -323,9 +323,9 @@
     },
     "eldrich_surge_cocktail_spell": {
         "title": "Cocktail Spell",
-        "description": "Focus: Rituale Pozioni | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Sblocca i nodi Elitra/Utility\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_soulbond",
-        "cost": 1,
+        "description": "• Focus: Rituale Pozioni\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Sblocca i nodi Elitra/Utility\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_soulbond",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -345,9 +345,9 @@
     },
     "eldrich_surge_happy_boost": {
         "title": "Happy Boost",
-        "description": "Focus: Velocità Elitra | Livelli: 1 -> 3 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Vola con Elitra\nSkip anticipato: 5 Punti Skill\nRichiede: milestone_bows",
-        "cost": 1,
+        "description": "• Focus: Velocità Elitra\n• Livelli: 1 -> 3 (sale con l'uso)",
+        "extra_description": "• Prova: Vola con Elitra\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: milestone_bows",
+        "cost": 0,
         "icon": {
             "type": "item",
             "data": {
@@ -366,9 +366,9 @@
     },
     "eldrich_surge_engine": {
         "title": "Engine",
-        "description": "Focus: Propulsione Elitra | Livelli: 1 -> 10 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Vola a lungo con Elitra\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_happy_boost",
-        "cost": 1,
+        "description": "• Focus: Propulsione Elitra\n• Livelli: 1 -> 10 (sale con l'uso)",
+        "extra_description": "• Prova: Vola a lungo con Elitra\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_happy_boost",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -388,9 +388,9 @@
     },
     "eldrich_surge_storm_spell": {
         "title": "Storm Spell",
-        "description": "Focus: Rituale Tempesta | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Sblocca i nodi Elitra/Utility\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_happy_boost",
-        "cost": 1,
+        "description": "• Focus: Rituale Tempesta\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Sblocca i nodi Elitra/Utility\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_happy_boost",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -410,9 +410,9 @@
     },
     "minecraft_unbreaking": {
         "title": "Unbreaking",
-        "description": "Focus: Durabilità | Livelli: 1 -> 3 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Porta 5 strumenti/armi a 1 di durabilità\nSkip anticipato: 5 Punti Skill\nRichiede: root_general",
-        "cost": 1,
+        "description": "• Focus: Durabilità\n• Livelli: 1 -> 3 (sale con l'uso)",
+        "extra_description": "• Prova 1: Porta 5 strumenti o armi a 1 di durabilità (0/5)\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: root_general",
+        "cost": 0,
         "icon": {
             "type": "item",
             "data": {
@@ -431,9 +431,9 @@
     },
     "eldrich_surge_magnetic": {
         "title": "Magnetic",
-        "description": "Focus: Attrazione Drop | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Usa Armor Stand\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_unbreaking",
-        "cost": 1,
+        "description": "• Focus: Attrazione Drop\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Usa Armor Stand\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: minecraft_unbreaking",
+        "cost": 0,
         "icon": {
             "type": "item",
             "data": {
@@ -452,8 +452,8 @@
     },
     "minecraft_vanishing_curse": {
         "title": "Curse of Vanishing",
-        "description": "Focus: Maledizione | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: eldrich_surge_magnetic",
+        "description": "• Focus: Maledizione\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Maledizione opzionale\n• Sblocco: Immediato (0 Punti Skill)\nRichiede: eldrich_surge_magnetic",
         "cost": 0,
         "icon": {
             "type": "item",
@@ -473,8 +473,8 @@
     },
     "eldrich_surge_curse_of_fragility": {
         "title": "Curse of Fragility",
-        "description": "Focus: Maledizione Durabilità | Livelli: 1 -> 3 (sale con l'uso).",
-        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: eldrich_surge_magnetic",
+        "description": "• Focus: Maledizione Durabilità\n• Livelli: 1 -> 3 (sale con l'uso)",
+        "extra_description": "• Maledizione opzionale\n• Sblocco: Immediato (0 Punti Skill)\nRichiede: eldrich_surge_magnetic",
         "cost": 0,
         "icon": {
             "type": "item",
@@ -494,8 +494,8 @@
     },
     "eldrich_surge_curse_of_incompatibility": {
         "title": "Curse of Incompatibility",
-        "description": "Focus: Maledizione Slot | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: eldrich_surge_magnetic",
+        "description": "• Focus: Maledizione Slot\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Maledizione opzionale\n• Sblocco: Immediato (0 Punti Skill)\nRichiede: eldrich_surge_magnetic",
         "cost": 0,
         "icon": {
             "type": "item",
@@ -515,8 +515,8 @@
     },
     "eldrich_surge_curse_of_slippery": {
         "title": "Curse of Slippery",
-        "description": "Focus: Maledizione Presa | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: minecraft_vanishing_curse",
+        "description": "• Focus: Maledizione Presa\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Maledizione opzionale\n• Sblocco: Immediato (0 Punti Skill)\nRichiede: minecraft_vanishing_curse",
         "cost": 0,
         "icon": {
             "type": "item",
@@ -536,8 +536,8 @@
     },
     "eldrich_surge_curse_of_fatigue": {
         "title": "Curse of Fatigue",
-        "description": "Focus: Maledizione Velocità | Livelli: 1 -> 3 (sale con l'uso).",
-        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: eldrich_surge_curse_of_fragility",
+        "description": "• Focus: Maledizione Velocità\n• Livelli: 1 -> 3 (sale con l'uso)",
+        "extra_description": "• Maledizione opzionale\n• Sblocco: Immediato (0 Punti Skill)\nRichiede: eldrich_surge_curse_of_fragility",
         "cost": 0,
         "icon": {
             "type": "item",
@@ -557,8 +557,8 @@
     },
     "eldrich_surge_curse_of_the_forest": {
         "title": "Curse of the Forest",
-        "description": "Focus: Maledizione Ambientale | Livelli: 1 -> 2 (sale con l'uso).",
-        "extra_description": "Maledizione opzionale (0 punti)\nRichiede: eldrich_surge_curse_of_incompatibility",
+        "description": "• Focus: Maledizione Ambientale\n• Livelli: 1 -> 2 (sale con l'uso)",
+        "extra_description": "• Maledizione opzionale\n• Sblocco: Immediato (0 Punti Skill)\nRichiede: eldrich_surge_curse_of_incompatibility",
         "cost": 0,
         "size": 1.15,
         "icon": {
@@ -579,9 +579,9 @@
     },
     "minecraft_feather_falling": {
         "title": "Feather Falling",
-        "description": "Focus: Riduzione Caduta | Livelli: 1 -> 4 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Sopravvivi a 3 cadute\nSkip anticipato: 5 Punti Skill\nRichiede: root_general",
-        "cost": 1,
+        "description": "• Focus: Riduzione Caduta\n• Livelli: 1 -> 4 (sale con l'uso)",
+        "extra_description": "• Prova 1: Sopravvivi a 3 cadute (0/3)\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: root_general",
+        "cost": 0,
         "icon": {
             "type": "item",
             "data": {
@@ -600,9 +600,9 @@
     },
     "eldrich_surge_armored": {
         "title": "Armored",
-        "description": "Focus: Difesa Elitra | Livelli: 1 -> 5 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Vola con Elitra\nSkip anticipato: 5 Punti Skill\nRichiede: minecraft_feather_falling",
-        "cost": 1,
+        "description": "• Focus: Difesa Elitra\n• Livelli: 1 -> 5 (sale con l'uso)",
+        "extra_description": "• Prova: Vola con Elitra\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: minecraft_feather_falling",
+        "cost": 0,
         "icon": {
             "type": "item",
             "data": {
@@ -621,9 +621,9 @@
     },
     "eldrich_surge_kinetic_protection": {
         "title": "Kinetic Protection",
-        "description": "Focus: Protezione Impatto | Livelli: 1 -> 5 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Sopravvivi a impatti\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_armored",
-        "cost": 1,
+        "description": "• Focus: Protezione Impatto\n• Livelli: 1 -> 5 (sale con l'uso)",
+        "extra_description": "• Prova: Sopravvivi a impatti\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_armored",
+        "cost": 0,
         "icon": {
             "type": "item",
             "data": {

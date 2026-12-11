@@ -14,9 +14,9 @@
     },
     "eldrich_surge_blade_of_apocalypse": {
         "title": "Blade of Apocalypse",
-        "description": "Focus: Danno Supremo | Livelli: 1 -> 9 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): 75 kill con Spada\nSkip anticipato: 5 Punti Skill\nRichiede: root_fusion_altar",
-        "cost": 1,
+        "description": "• Focus: Danno Supremo\n• Livelli: 1 -> 9 (sale con l'uso)",
+        "extra_description": "• Prova: 75 kill con Spada\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: root_fusion_altar",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -36,9 +36,9 @@
     },
     "eldrich_surge_star_fate": {
         "title": "Star Fate",
-        "description": "Focus: Danno Stellare | Livelli: 1 -> 9 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): 100 kill con Spada\nSkip anticipato: 5 Punti Skill\nRichiede: root_fusion_altar",
-        "cost": 1,
+        "description": "• Focus: Danno Stellare\n• Livelli: 1 -> 9 (sale con l'uso)",
+        "extra_description": "• Prova: 100 kill con Spada\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: root_fusion_altar",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -58,9 +58,9 @@
     },
     "eldrich_surge_gream_reaper": {
         "title": "Gream Reaper",
-        "description": "Focus: Mietitura Zappa | Livelli: 1 -> 10 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Raccogli 64 colture/mob\nSkip anticipato: 5 Punti Skill\nRichiede: eldrich_surge_blade_of_apocalypse",
-        "cost": 1,
+        "description": "• Focus: Mietitura Zappa\n• Livelli: 1 -> 10 (sale con l'uso)",
+        "extra_description": "• Prova: Raccogli 64 colture/mob\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: eldrich_surge_blade_of_apocalypse",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",
@@ -80,9 +80,9 @@
     },
     "eldrich_surge_deathbreak": {
         "title": "DeathBreak",
-        "description": "Focus: Rischio / Critico | Livelli: 1 -> 1 (sale con l'uso).",
-        "extra_description": "Sblocco (1 pt): Sopravvivi sotto 2 cuori\nSkip anticipato: 5 Punti Skill\nRichiede: root_fusion_altar",
-        "cost": 1,
+        "description": "• Focus: Rischio / Critico\n• Livelli: 1 -> 1 (sale con l'uso)",
+        "extra_description": "• Prova: Sopravvivi sotto 2 cuori\n• Sblocco: Automatico al completamento (0 Punti Skill)\nRichiede: root_fusion_altar",
+        "cost": 0,
         "size": 1.15,
         "icon": {
             "type": "item",

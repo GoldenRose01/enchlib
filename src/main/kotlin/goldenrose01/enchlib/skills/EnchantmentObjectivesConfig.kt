@@ -10,7 +10,6 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.Difficulty
@@ -81,7 +80,18 @@ object EnchantmentObjectivesConfig {
             return current
         }
         runCatching {
-            current = json.decodeFromString<Root>(Files.readString(file))
+            val loaded = json.decodeFromString<Root>(Files.readString(file))
+            // Merge any newly added default objectives (e.g. tab unlock gates / mastery gates)
+            val defaults = defaultObjectives()
+            var changed = false
+            for ((k, v) in defaults) {
+                if (!loaded.objectives.containsKey(k)) {
+                    loaded.objectives[k] = v
+                    changed = true
+                }
+            }
+            current = loaded
+            if (changed) save()
         }.onFailure {
             EnchLogger.warn("Errore lettura $FILE_NAME, uso obiettivi predefiniti: ${it.message}")
             current = Root()
@@ -120,11 +130,10 @@ object EnchantmentObjectivesConfig {
 
     fun getConditionsForNode(nodeId: String): List<ConditionSpec> {
         current.objectives[nodeId]?.let { return it.conditions }
-        // Fallback by prefix/tier
         return when {
             nodeId.startsWith("minecraft_curse_") || nodeId.startsWith("eldrich_surge_curse_") -> emptyList()
             nodeId.startsWith("eldrich_surge_") -> listOf(
-                ConditionSpec(ConditionType.COUNTER, key = "total_mob_kills", target = 50, label = "Uccidi 50 mob (base Easy)")
+                ConditionSpec(ConditionType.COUNTER, key = "total_mob_kills", target = 50, label = "Uccidi {target} mob")
             )
             else -> emptyList()
         }
@@ -132,105 +141,153 @@ object EnchantmentObjectivesConfig {
 
     fun formatObjectiveSummary(nodeId: String, mult: Double = 1.0): String {
         val conds = getConditionsForNode(nodeId)
-        if (conds.isEmpty()) return "Nessun requisito aggiuntivo (0/1 pt)."
-        return conds.joinToString(" E ") { c ->
+        if (conds.isEmpty()) return "• Nessuna prova richiesta\n• Sblocco: Immediato (0 Punti Skill)"
+        val lines = conds.mapIndexed { idx, c ->
             val scaled = scaleTarget(c.target, mult, c.scaleWithDifficulty)
-            if (c.label.isNotBlank()) c.label.replace("{target}", scaled.toString()) else "${c.key} >= $scaled"
+            val text = if (c.label.isNotBlank()) c.label.replace("{target}", scaled.toString()) else "${c.key} ($scaled)"
+            val counterHint = when (c.type) {
+                ConditionType.COUNTER -> "0/$scaled"
+                ConditionType.ORE_CATEGORIES -> "0/${c.secondaryCount}"
+                ConditionType.MIN_XP_LEVEL -> "0/$scaled"
+                ConditionType.FULL_ARMOR_TIER -> "0/4"
+                ConditionType.CRAFT_ITEM, ConditionType.HAS_TOOL_TIER, ConditionType.EQUIPPED_WITH_ENCHANTS -> "0/1"
+            }
+            "• Prova ${idx + 1}: $text ($counterHint)"
+        }
+        return (lines + "• Sblocco: Automatico al completamento (0 Punti Skill)").joinToString("\n")
+    }
+
+    /** Single-pass snapshot of a player's inventory, equipment, and difficulty multiplier. */
+    class PlayerSnapshot private constructor(
+        val player: ServerPlayer,
+        val mult: Double,
+        private val maxTiers: Map<String, Int>,
+        private val armorSlotCountsByMinTier: IntArray,
+        private val itemEnchantsByCategory: Map<String, List<Set<String>>>
+    ) {
+        fun maxTierFor(category: String): Int = maxTiers[category] ?: -1
+
+        fun armorSlotsAtLeast(minTier: Int): Int =
+            armorSlotCountsByMinTier[minTier.coerceIn(0, armorSlotCountsByMinTier.lastIndex)]
+
+        fun hasItemWithEnchants(category: String, required: List<String>): Boolean {
+            val list = itemEnchantsByCategory[category].orEmpty()
+            return list.any { active -> required.all { it in active } }
+        }
+
+        companion object {
+            fun capture(player: ServerPlayer): PlayerSnapshot {
+                val mult = resolveDifficultyMultiplier(player.level())
+                var pickaxe = -1
+                var tool = -1
+                var swordOrAxe = -1
+                var bow = -1
+                var armor = -1
+                val armorCounts = IntArray(5)
+                val enchs = HashMap<String, MutableList<Set<String>>>(5)
+
+                fun inspectStack(stack: ItemStack, isEquippedArmor: Boolean) {
+                    if (stack.isEmpty) return
+                    val tier = itemTier(stack)
+                    val path = BuiltInRegistries.ITEM.getKey(stack.item).path
+                    val isPick = stack.`is`(ItemTags.PICKAXES)
+                    val isAxe = stack.`is`(ItemTags.AXES)
+                    val isSword = stack.`is`(ItemTags.SWORDS)
+                    val isTool = isPick || isAxe || stack.`is`(ItemTags.SHOVELS) || stack.`is`(ItemTags.HOES)
+                    val isBow = stack.`is`(Items.BOW) || stack.`is`(Items.CROSSBOW)
+                    val isArmorItem = stack.`is`(Items.SHIELD) ||
+                        path.endsWith("_helmet") || path.endsWith("_chestplate") ||
+                        path.endsWith("_leggings") || path.endsWith("_boots")
+
+                    if (isPick && tier > pickaxe) pickaxe = tier
+                    if (isTool && tier > tool) tool = tier
+                    if ((isSword || isAxe) && tier > swordOrAxe) swordOrAxe = tier
+                    if (isBow && tier > bow) bow = tier
+                    if (isArmorItem && tier > armor) armor = tier
+
+                    val activeEnchants = EnchantmentHelper.getEnchantmentsForCrafting(stack).keySet()
+                    if (activeEnchants.isNotEmpty()) {
+                        val idSet = activeEnchants.mapNotNull { it.unwrapKey().orElse(null)?.identifier()?.toString() }.toSet()
+                        if (isBow) enchs.getOrPut("bow") { mutableListOf() }.add(idSet)
+                        if (isSword) enchs.getOrPut("sword") { mutableListOf() }.add(idSet)
+                        if (isPick) enchs.getOrPut("pickaxe") { mutableListOf() }.add(idSet)
+                        if (isAxe) enchs.getOrPut("axe") { mutableListOf() }.add(idSet)
+                        if (isEquippedArmor) enchs.getOrPut("armor") { mutableListOf() }.add(idSet)
+                    }
+                }
+
+                for (i in 0 until player.inventory.containerSize) {
+                    inspectStack(player.inventory.getItem(i), isEquippedArmor = false)
+                }
+                for (slot in EquipmentSlot.entries) {
+                    val s = player.getItemBySlot(slot)
+                    val isArmorSlot = slot.type == EquipmentSlot.Type.HUMANOID_ARMOR
+                    inspectStack(s, isEquippedArmor = isArmorSlot)
+                    if (isArmorSlot && !s.isEmpty) {
+                        val t = itemTier(s).coerceIn(0, 4)
+                        for (req in 0..t) armorCounts[req]++
+                    }
+                }
+
+                val tiers = mapOf(
+                    "pickaxe" to pickaxe,
+                    "tool" to tool,
+                    "sword_or_axe" to swordOrAxe,
+                    "bow" to bow,
+                    "armor" to armor
+                )
+                return PlayerSnapshot(player, mult, tiers, armorCounts, enchs)
+            }
         }
     }
 
-    fun isCompleted(player: ServerPlayer, nodeId: String): Boolean {
+    fun isCompleted(player: ServerPlayer, nodeId: String, snapshot: PlayerSnapshot = PlayerSnapshot.capture(player)): Boolean {
         val conds = getConditionsForNode(nodeId)
         if (conds.isEmpty()) return true
-        val mult = resolveDifficultyMultiplier(player.level())
-        return conds.all { evalCondition(player, it, mult).first }
+        return conds.all { evalCondition(player, it, snapshot).first }
     }
 
     fun describeProgress(player: ServerPlayer, nodeId: String): String {
         val conds = getConditionsForNode(nodeId)
-        if (conds.isEmpty()) return "Completato"
-        val mult = resolveDifficultyMultiplier(player.level())
-        return conds.joinToString(" | ") { evalCondition(player, it, mult).second }
+        if (conds.isEmpty()) return "• Completato"
+        val snapshot = PlayerSnapshot.capture(player)
+        return conds.joinToString("\n") { "• ${evalCondition(player, it, snapshot).second}" }
     }
 
-    fun evalCondition(player: ServerPlayer, cond: ConditionSpec, mult: Double): Pair<Boolean, String> {
+    fun evalCondition(player: ServerPlayer, cond: ConditionSpec, snapshot: PlayerSnapshot): Pair<Boolean, String> {
         val data = PlayerEnchantmentProgression.getPlayerData(player)
-        val scaled = scaleTarget(cond.target, mult, cond.scaleWithDifficulty)
+        val scaled = scaleTarget(cond.target, snapshot.mult, cond.scaleWithDifficulty)
+        val baseLabel = if (cond.label.isNotBlank()) cond.label.replace("{target}", scaled.toString()) else cond.key
         return when (cond.type) {
             ConditionType.COUNTER -> {
                 val cur = data.objectiveCounters[cond.key] ?: 0
-                (cur >= scaled) to "${cond.key}: $cur/$scaled"
+                (cur >= scaled) to "$baseLabel ($cur/$scaled)"
             }
             ConditionType.ORE_CATEGORIES -> {
                 val catsOk = data.oreCategoriesMined.values.count { it >= scaled }
-                (catsOk >= cond.secondaryCount) to "Categorie minerali (>= $scaled): $catsOk/${cond.secondaryCount}"
+                (catsOk >= cond.secondaryCount) to "$baseLabel ($catsOk/${cond.secondaryCount})"
             }
             ConditionType.MIN_XP_LEVEL -> {
                 val maxLvl = maxOf(player.experienceLevel, data.objectiveCounters["max_xp_level_reached"] ?: 0)
-                (maxLvl >= scaled) to "Livello XP: $maxLvl/$scaled"
+                (maxLvl >= scaled) to "$baseLabel ($maxLvl/$scaled)"
             }
             ConditionType.CRAFT_ITEM -> {
                 val crafted = data.craftedItems.contains(cond.key)
-                crafted to "Crafta ${cond.key}: ${if (crafted) "SI" else "NO"}"
+                crafted to "$baseLabel (${if (crafted) 1 else 0}/1)"
             }
             ConditionType.HAS_TOOL_TIER -> {
-                val ok = hasToolOfTier(player, cond.key, cond.target)
-                ok to "Possiedi ${cond.key} tier >= ${cond.target}: ${if (ok) "SI" else "NO"}"
+                val ok = snapshot.maxTierFor(cond.key) >= cond.target
+                ok to "$baseLabel (${if (ok) 1 else 0}/1)"
             }
             ConditionType.FULL_ARMOR_TIER -> {
-                val ok = hasFullArmorOfTier(player, cond.target)
-                ok to "Set armatura completo tier >= ${cond.target}: ${if (ok) "SI" else "NO"}"
+                val matchingSlots = snapshot.armorSlotsAtLeast(cond.target)
+                (matchingSlots >= 4) to "$baseLabel ($matchingSlots/4)"
             }
             ConditionType.EQUIPPED_WITH_ENCHANTS -> {
-                val ok = hasItemWithEnchants(player, cond.key, cond.enchants)
-                ok to "Oggetto (${cond.key}) con ${cond.enchants.joinToString("+")}: ${if (ok) "SI" else "NO"}"
+                val ok = snapshot.hasItemWithEnchants(cond.key, cond.enchants)
+                ok to "$baseLabel (${if (ok) 1 else 0}/1)"
             }
         }
-    }
-
-    private fun hasToolOfTier(player: ServerPlayer, category: String, minTier: Int): Boolean {
-        for (i in 0 until player.inventory.containerSize) {
-            val stack = player.inventory.getItem(i)
-            if (stack.isEmpty) continue
-            val matchesCat = when (category) {
-                "pickaxe" -> stack.`is`(ItemTags.PICKAXES)
-                "sword_or_axe" -> stack.`is`(ItemTags.SWORDS) || stack.`is`(ItemTags.AXES)
-                "bow" -> stack.`is`(Items.BOW) || stack.`is`(Items.CROSSBOW)
-                else -> false
-            }
-            if (matchesCat && itemTier(stack) >= minTier) return true
-        }
-        return false
-    }
-
-    private fun hasFullArmorOfTier(player: ServerPlayer, minTier: Int): Boolean {
-        val armorSlots = EquipmentSlot.entries.filter { it.type == EquipmentSlot.Type.HUMANOID_ARMOR }
-        return armorSlots.all { slot ->
-            val s = player.getItemBySlot(slot)
-            !s.isEmpty && itemTier(s) >= minTier
-        }
-    }
-
-    private fun hasItemWithEnchants(player: ServerPlayer, category: String, requiredEnchants: List<String>): Boolean {
-        val stacks = (0 until player.inventory.containerSize).map { player.inventory.getItem(it) } +
-            EquipmentSlot.entries.map { player.getItemBySlot(it) }
-        for (stack in stacks) {
-            if (stack.isEmpty) continue
-            val matches = when (category) {
-                "bow" -> stack.`is`(Items.BOW) || stack.`is`(Items.CROSSBOW)
-                "sword" -> stack.`is`(ItemTags.SWORDS)
-                "pickaxe" -> stack.`is`(ItemTags.PICKAXES)
-                "armor" -> EquipmentSlot.entries.any { it.type == EquipmentSlot.Type.HUMANOID_ARMOR && player.getItemBySlot(it) === stack }
-                "axe" -> stack.`is`(ItemTags.AXES)
-                else -> true
-            }
-            if (!matches) continue
-            val active = EnchantmentHelper.getEnchantmentsForCrafting(stack).keySet()
-                .mapNotNull { it.unwrapKey().orElse(null)?.identifier()?.toString() }
-                .toSet()
-            if (requiredEnchants.all { it in active }) return true
-        }
-        return false
     }
 
     private fun itemTier(stack: ItemStack): Int {
@@ -245,42 +302,94 @@ object EnchantmentObjectivesConfig {
     }
 
     private fun defaultObjectives(): MutableMap<String, NodeObjectiveSpec> = linkedMapOf(
+        // Sblocco Tab da Generale (basati su possesso/craft dell'attrezzo)
+        "unlock_tab_weapons" to NodeObjectiveSpec("unlock_tab_weapons", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "sword_or_axe", 0, scaleWithDifficulty = false, label = "Possiedi o crafta una Spada o Ascia (Legno o superiore)")
+        )),
+        "unlock_tab_tools" to NodeObjectiveSpec("unlock_tab_tools", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "pickaxe", 0, scaleWithDifficulty = false, label = "Possiedi o crafta un Piccone (Legno o superiore)")
+        )),
+        "unlock_tab_armor" to NodeObjectiveSpec("unlock_tab_armor", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "armor", 0, scaleWithDifficulty = false, label = "Possiedi o crafta un pezzo d'Armatura o Scudo")
+        )),
+        "unlock_tab_bows" to NodeObjectiveSpec("unlock_tab_bows", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "bow", 0, scaleWithDifficulty = false, label = "Possiedi o crafta un Arco o una Balestra")
+        )),
+
         // Generici & Base
         "minecraft_unbreaking" to NodeObjectiveSpec("minecraft_unbreaking", listOf(
-            ConditionSpec(ConditionType.COUNTER, "tools_at_one_durability", 5, label = "Porta {target} strumenti/armi a 1 di durabilità")
+            ConditionSpec(ConditionType.COUNTER, "tools_at_one_durability", 5, label = "Porta {target} strumenti o armi a 1 di durabilità")
+        )),
+        "minecraft_feather_falling" to NodeObjectiveSpec("minecraft_feather_falling", listOf(
+            ConditionSpec(ConditionType.COUNTER, "fall_survived", 3, label = "Sopravvivi a {target} cadute")
         )),
         "minecraft_mending" to NodeObjectiveSpec("minecraft_mending", listOf(
-            ConditionSpec(ConditionType.MIN_XP_LEVEL, "xp_level", 50, label = "Raggiungi il livello XP {target}")
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "armor", 0, scaleWithDifficulty = false, label = "Possiedi un pezzo d'Armatura"),
+            ConditionSpec(ConditionType.MIN_XP_LEVEL, "xp_level", 30, label = "Raggiungi il livello XP {target}")
         )),
+
+        // Tools (progressione a tier: Legno -> Pietra -> Ferro/Oro -> Diamante/Netherite)
         "minecraft_efficiency" to NodeObjectiveSpec("minecraft_efficiency", listOf(
-            ConditionSpec(ConditionType.HAS_TOOL_TIER, "pickaxe", 1, scaleWithDifficulty = false, label = "Possiedi almeno un Piccone di Pietra"),
-            ConditionSpec(ConditionType.COUNTER, "blocks_mined", 512, label = "Rompi {target} blocchi con i tools")
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "pickaxe", 0, scaleWithDifficulty = false, label = "Devi avere almeno un Piccone di Legno"),
+            ConditionSpec(ConditionType.COUNTER, "blocks_mined", 64, label = "Rompi {target} blocchi")
+        )),
+        "mastery_tools" to NodeObjectiveSpec("mastery_tools", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "pickaxe", 1, scaleWithDifficulty = false, label = "Devi avere un Piccone di Pietra o superiore"),
+            ConditionSpec(ConditionType.COUNTER, "blocks_mined", 128, label = "Mina {target} blocchi totali")
+        )),
+        "gate_tools_2" to NodeObjectiveSpec("gate_tools_2", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "pickaxe", 2, scaleWithDifficulty = false, label = "Devi avere un Piccone di Ferro o d'Oro"),
+            ConditionSpec(ConditionType.COUNTER, "blocks_mined", 512, label = "Mina {target} blocchi totali")
         )),
         "minecraft_fortune" to NodeObjectiveSpec("minecraft_fortune", listOf(
-            ConditionSpec(ConditionType.CRAFT_ITEM, "pickaxe", 1, scaleWithDifficulty = false, label = "Crafta un Piccone"),
-            ConditionSpec(ConditionType.ORE_CATEGORIES, "ores", 64, secondaryCount = 4, label = "Mina {target} minerali di 4 categorie diverse")
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "pickaxe", 2, scaleWithDifficulty = false, label = "Devi avere un Piccone di Ferro o d'Oro"),
+            ConditionSpec(ConditionType.ORE_CATEGORIES, "ores", 32, secondaryCount = 4, label = "Mina {target} minerali di 4 categorie diverse")
         )),
         "minecraft_silk_touch" to NodeObjectiveSpec("minecraft_silk_touch", listOf(
-            ConditionSpec(ConditionType.HAS_TOOL_TIER, "pickaxe", 2, scaleWithDifficulty = false, label = "Possiedi un Piccone di Ferro+"),
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "pickaxe", 2, scaleWithDifficulty = false, label = "Devi avere un Piccone di Ferro o d'Oro"),
             ConditionSpec(ConditionType.COUNTER, "stone_mined", 256, label = "Mina {target} blocchi solidi")
         )),
-        "minecraft_looting" to NodeObjectiveSpec("minecraft_looting", listOf(
-            ConditionSpec(ConditionType.HAS_TOOL_TIER, "sword_or_axe", 0, scaleWithDifficulty = false, label = "Impugna Spada o Ascia"),
-            ConditionSpec(ConditionType.COUNTER, "total_mob_kills", 100, label = "Uccidi {target} mob")
+        "eldrich_surge_veinminer" to NodeObjectiveSpec("eldrich_surge_veinminer", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "pickaxe", 3, scaleWithDifficulty = false, label = "Devi avere un Piccone di Diamante o Netherite"),
+            ConditionSpec(ConditionType.COUNTER, "blocks_mined", 1024, label = "Mina {target} blocchi totali")
         )),
-        "minecraft_thorns" to NodeObjectiveSpec("minecraft_thorns", listOf(
-            ConditionSpec(ConditionType.FULL_ARMOR_TIER, "armor", 2, scaleWithDifficulty = false, label = "Set armatura completo in Ferro o superiore"),
-            ConditionSpec(ConditionType.COUNTER, "unarmed_kills", 10, label = "Uccidi {target} mob a mani nude")
+
+        // Weapons (progressione a tier)
+        "minecraft_sweeping_edge" to NodeObjectiveSpec("minecraft_sweeping_edge", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "sword_or_axe", 0, scaleWithDifficulty = false, label = "Devi avere una Spada o Ascia (Legno+)"),
+            ConditionSpec(ConditionType.COUNTER, "melee_hits", 25, label = "Colpisci {target} nemici in mischia")
+        )),
+        "mastery_sword" to NodeObjectiveSpec("mastery_sword", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "sword_or_axe", 1, scaleWithDifficulty = false, label = "Devi avere una Spada di Pietra o superiore"),
+            ConditionSpec(ConditionType.COUNTER, "sword_kills", 10, label = "Uccidi {target} mob con la Spada")
+        )),
+        "gate_sword_2" to NodeObjectiveSpec("gate_sword_2", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "sword_or_axe", 2, scaleWithDifficulty = false, label = "Devi avere una Spada di Ferro o d'Oro"),
+            ConditionSpec(ConditionType.COUNTER, "sword_kills", 100, label = "Uccidi {target} mob con la Spada")
+        )),
+        "mastery_axe" to NodeObjectiveSpec("mastery_axe", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "sword_or_axe", 1, scaleWithDifficulty = false, label = "Devi avere un'Ascia di Pietra o superiore"),
+            ConditionSpec(ConditionType.COUNTER, "axe_kills", 10, label = "Uccidi {target} mob con Ascia o Mazza")
+        )),
+        "gate_axe_2" to NodeObjectiveSpec("gate_axe_2", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "sword_or_axe", 2, scaleWithDifficulty = false, label = "Devi avere un'Ascia di Ferro o d'Oro"),
+            ConditionSpec(ConditionType.COUNTER, "axe_kills", 75, label = "Uccidi {target} mob con Ascia o Mazza")
+        )),
+        "mastery_spear" to NodeObjectiveSpec("mastery_spear", listOf(
+            ConditionSpec(ConditionType.COUNTER, "melee_hits", 15, label = "Colpisci {target} nemici con Lancia o Tridente")
+        )),
+        "gate_spear_2" to NodeObjectiveSpec("gate_spear_2", listOf(
+            ConditionSpec(ConditionType.COUNTER, "ranged_hits", 50, label = "Colpisci {target} nemici con Lancia o Tridente")
+        )),
+        "minecraft_looting" to NodeObjectiveSpec("minecraft_looting", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "sword_or_axe", 2, scaleWithDifficulty = false, label = "Devi avere una Spada o Ascia di Ferro o d'Oro"),
+            ConditionSpec(ConditionType.COUNTER, "total_mob_kills", 100, label = "Uccidi {target} mob")
         )),
         "eldrich_surge_katana" to NodeObjectiveSpec("eldrich_surge_katana", listOf(
             ConditionSpec(ConditionType.COUNTER, "total_mob_kills", 10000, label = "Uccidi {target} mob")
         )),
         "eldrich_surge_undead_slayer" to NodeObjectiveSpec("eldrich_surge_undead_slayer", listOf(
             ConditionSpec(ConditionType.COUNTER, "undead_kills", 7500, label = "Uccidi {target} non-morti")
-        )),
-        "minecraft_power" to NodeObjectiveSpec("minecraft_power", listOf(
-            ConditionSpec(ConditionType.CRAFT_ITEM, "bow", 1, scaleWithDifficulty = false, label = "Crafta un Arco"),
-            ConditionSpec(ConditionType.COUNTER, "bow_kill_at_lv30", 1, scaleWithDifficulty = false, label = "Uccidi un mob con l'Arco al Livello XP 30+")
         )),
         "eldrich_surge_critical_chance" to NodeObjectiveSpec("eldrich_surge_critical_chance", listOf(
             ConditionSpec(ConditionType.COUNTER, "crit_hits", 50, label = "Metti a segno {target} colpi critici")
@@ -289,29 +398,40 @@ object EnchantmentObjectivesConfig {
             ConditionSpec(ConditionType.COUNTER, "crit_damage", 1500, label = "Infliggi {target} danni critici totali")
         )),
 
-        // Nodi Gate Intermedi (simbolo tool senza enchant diretto)
-        "gate_sword_2" to NodeObjectiveSpec("gate_sword_2", listOf(
-            ConditionSpec(ConditionType.EQUIPPED_WITH_ENCHANTS, "sword", 1, enchants = listOf("eldrich-surge:katana", "minecraft:knockback"), scaleWithDifficulty = false, label = "Spada con Katana + Knockback"),
-            ConditionSpec(ConditionType.COUNTER, "sword_kills", 250, label = "Uccidi {target} mob con la Spada")
+        // Armor (progressione a tier)
+        "mastery_armor" to NodeObjectiveSpec("mastery_armor", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "armor", 2, scaleWithDifficulty = false, label = "Devi avere un pezzo d'Armatura in Ferro o d'Oro"),
+            ConditionSpec(ConditionType.COUNTER, "armor_damage_taken", 40, label = "Assorbi {target} danni con l'armatura")
         )),
-        "gate_bow_2" to NodeObjectiveSpec("gate_bow_2", listOf(
-            ConditionSpec(ConditionType.EQUIPPED_WITH_ENCHANTS, "bow", 1, enchants = listOf("minecraft:power", "minecraft:punch"), scaleWithDifficulty = false, label = "Arco con Power + Punch"),
-            ConditionSpec(ConditionType.COUNTER, "bow_kills", 100, label = "Uccidi {target} mob con l'Arco")
-        )),
-        "gate_tools_2" to NodeObjectiveSpec("gate_tools_2", listOf(
-            ConditionSpec(ConditionType.EQUIPPED_WITH_ENCHANTS, "pickaxe", 1, enchants = listOf("minecraft:efficiency", "minecraft:fortune"), scaleWithDifficulty = false, label = "Piccone con Efficiency + Fortune"),
-            ConditionSpec(ConditionType.COUNTER, "blocks_mined", 1024, label = "Mina {target} blocchi")
+        "minecraft_thorns" to NodeObjectiveSpec("minecraft_thorns", listOf(
+            ConditionSpec(ConditionType.FULL_ARMOR_TIER, "armor", 2, scaleWithDifficulty = false, label = "Indossa un set armatura completo in Ferro o superiore"),
+            ConditionSpec(ConditionType.COUNTER, "unarmed_kills", 10, label = "Uccidi {target} mob a mani nude")
         )),
         "gate_armor_2" to NodeObjectiveSpec("gate_armor_2", listOf(
-            ConditionSpec(ConditionType.EQUIPPED_WITH_ENCHANTS, "armor", 1, enchants = listOf("minecraft:protection", "minecraft:thorns"), scaleWithDifficulty = false, label = "Armatura con Protection + Thorns"),
+            ConditionSpec(ConditionType.FULL_ARMOR_TIER, "armor", 2, scaleWithDifficulty = false, label = "Indossa un set armatura completo in Ferro o superiore"),
+            ConditionSpec(ConditionType.COUNTER, "armor_damage_taken", 250, label = "Assorbi {target} danni")
+        )),
+        "eldrich_surge_god_protection" to NodeObjectiveSpec("eldrich_surge_god_protection", listOf(
+            ConditionSpec(ConditionType.FULL_ARMOR_TIER, "armor", 3, scaleWithDifficulty = false, label = "Indossa un set armatura completo in Diamante o Netherite"),
             ConditionSpec(ConditionType.COUNTER, "armor_damage_taken", 500, label = "Assorbi {target} danni")
         )),
-        "gate_axe_2" to NodeObjectiveSpec("gate_axe_2", listOf(
-            ConditionSpec(ConditionType.EQUIPPED_WITH_ENCHANTS, "axe", 1, enchants = listOf("minecraft:breach"), scaleWithDifficulty = false, label = "Ascia/Mazza con Breach"),
-            ConditionSpec(ConditionType.COUNTER, "axe_kills", 100, label = "Uccidi {target} mob con Ascia/Mazza")
+
+        // Bows
+        "minecraft_quick_charge" to NodeObjectiveSpec("minecraft_quick_charge", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "bow", 0, scaleWithDifficulty = false, label = "Devi avere un Arco o una Balestra"),
+            ConditionSpec(ConditionType.COUNTER, "bow_shots", 20, label = "Scocca {target} frecce o dardi")
         )),
-        "gate_spear_2" to NodeObjectiveSpec("gate_spear_2", listOf(
-            ConditionSpec(ConditionType.COUNTER, "ranged_hits", 50, label = "Colpisci {target} nemici con Lancia/Tridente")
+        "mastery_bow" to NodeObjectiveSpec("mastery_bow", listOf(
+            ConditionSpec(ConditionType.HAS_TOOL_TIER, "bow", 0, scaleWithDifficulty = false, label = "Devi avere un Arco o una Balestra"),
+            ConditionSpec(ConditionType.COUNTER, "ranged_hits", 15, label = "Colpisci {target} bersagli a distanza")
+        )),
+        "minecraft_power" to NodeObjectiveSpec("minecraft_power", listOf(
+            ConditionSpec(ConditionType.CRAFT_ITEM, "bow", 1, scaleWithDifficulty = false, label = "Crafta o possiedi un Arco"),
+            ConditionSpec(ConditionType.COUNTER, "bow_kill_at_lv30", 1, scaleWithDifficulty = false, label = "Uccidi {target} mob con l'Arco al Livello XP 30+")
+        )),
+        "gate_bow_2" to NodeObjectiveSpec("gate_bow_2", listOf(
+            ConditionSpec(ConditionType.EQUIPPED_WITH_ENCHANTS, "bow", 1, enchants = listOf("minecraft:power"), scaleWithDifficulty = false, label = "Possiedi un Arco con Power"),
+            ConditionSpec(ConditionType.COUNTER, "bow_kills", 50, label = "Uccidi {target} mob con l'Arco")
         ))
     )
 }

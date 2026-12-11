@@ -37,7 +37,8 @@ object PuffishSkillsCompat {
     private val TOOLS_CATEGORY_ID: Identifier = Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, "tools")
     private val FUSION_ALTAR_CATEGORY_ID: Identifier = Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, "fusion_altar")
 
-    private val CATEGORY_PATHS = setOf("general", "weapons", "armor", "bows", "tools", "fusion_altar")
+    private val CATEGORY_PATHS = listOf("general", "weapons", "armor", "bows", "tools", "fusion_altar")
+    private val CATEGORY_IDS = CATEGORY_PATHS.map { Identifier.fromNamespaceAndPath(Enchlib.MOD_ID, it) }
 
     private data class TabLink(
         val categoryId: Identifier,
@@ -82,7 +83,7 @@ object PuffishSkillsCompat {
                 InteractionResult.PASS
             }
             initialized = true
-            EnchLogger.info("Integrazione Pufferfish's Skills (Multi-Tab) registrata con successo.")
+            EnchLogger.info("Integrazione Pufferfish's Skills (Trial-Based, 0 Skill Points) registrata con successo.")
         }.onFailure {
             EnchLogger.warn("Impossibile registrare integrazione Pufferfish's Skills: ${it.message}")
         }
@@ -99,13 +100,20 @@ object PuffishSkillsCompat {
     }
 
     fun awardSkillPoints(player: ServerPlayer, points: Int) {
-        if (!initialized || !isAvailable() || points <= 0) return
-        runCatching { PuffishBridge.awardPoints(player, points) }
+        // Trial-based progression: skills cost 0 points and unlock automatically upon completing objectives.
     }
 
     fun onPlayerJoin(player: ServerPlayer) {
         if (!initialized || !isAvailable()) return
-        runCatching { PuffishBridge.syncPlayerCategoriesAndMilestones(player) }
+        runCatching {
+            PuffishBridge.syncPlayerCategoriesAndMilestones(player)
+            PuffishBridge.evaluateAndAutoUnlock(player)
+        }
+    }
+
+    fun tickPlayer(player: ServerPlayer) {
+        if (!initialized || !isAvailable()) return
+        runCatching { PuffishBridge.evaluateAndAutoUnlock(player) }
     }
 
     private object PuffishBridge {
@@ -129,6 +137,9 @@ object PuffishSkillsCompat {
             override fun dispose(context: RewardDisposeContext) {}
         }
 
+        private fun displayTitle(skillId: String): String =
+            SkillTreeLayoutConfig.findNode(skillId)?.title ?: skillId
+
         fun registerInternal() {
             SkillsAPI.registerReward(REWARD_ID, object : RewardFactory {
                 override fun create(context: RewardConfigContext): Result<out Reward, Problem> {
@@ -151,38 +162,17 @@ object PuffishSkillsCompat {
                 if (categoryId.namespace != Enchlib.MOD_ID || categoryId.path !in CATEGORY_PATHS) return@registerSkillUnlockEvent
                 if (skillId.startsWith("root_")) return@registerSkillUnlockEvent
 
-                // 1. Handle General tab special gates (unlocking tool tabs & milestone checks)
+                // 1. Handle Milestone Gates in General
                 if (categoryId == GENERAL_CATEGORY_ID) {
-                    val unlockLink = LINK_BY_UNLOCK_GATE[skillId]
-                    if (unlockLink != null) {
-                        SkillsAPI.getCategory(unlockLink.categoryId).ifPresent { targetCat ->
-                            if (!targetCat.isUnlocked(player)) {
-                                targetCat.unlock(player)
-                                player.sendSystemMessage(
-                                    Component.literal("✦ Tab '${unlockLink.displayName}' sbloccato!")
-                                )
-                            }
-                        }
-                        checkAndUnlockMilestone(player, unlockLink)
-                        return@registerSkillUnlockEvent
-                    }
-
                     val milestoneLink = LINK_BY_MILESTONE_GATE[skillId]
                     if (milestoneLink != null) {
                         val unlockedCount = countNonRootUnlocked(player, milestoneLink.categoryId)
                         val threshold = SkillTreeLayoutConfig.MILESTONE_SKILL_THRESHOLD
                         if (unlockedCount < threshold) {
-                            SkillsAPI.getCategory(GENERAL_CATEGORY_ID).ifPresent { generalCat ->
-                                revertingPlayers.add(player.uuid)
-                                try {
-                                    generalCat.getSkill(skillId).ifPresent { it.lock(player) }
-                                } finally {
-                                    revertingPlayers.remove(player.uuid)
-                                }
-                            }
+                            revertSkill(player, GENERAL_CATEGORY_ID, skillId)
                             player.sendSystemMessage(
                                 Component.literal(
-                                    "✖ ${milestoneLink.milestoneTitle} richiede $threshold skill sbloccate in '${milestoneLink.displayName}' (attuali: $unlockedCount/$threshold)."
+                                    "✖ ${milestoneLink.milestoneTitle} bloccata:\n• Prova: Sblocca skill in '${milestoneLink.displayName}' ($unlockedCount/$threshold)"
                                 )
                             )
                         }
@@ -190,41 +180,73 @@ object PuffishSkillsCompat {
                     }
                 }
 
-                // 2. Handle normal objective-gated skills (across all 5 tabs)
-                var unlockedSuccessfully = true
+                // 2. Check trial/objective completion (no skill points bypass)
                 if (!EnchantmentObjectivesConfig.isCompleted(player, skillId)) {
-                    val bypassCost = EnchLibOverhaulConfig.get().skillTree.bypassObjectiveCost.coerceAtLeast(1)
-                    val extraNeeded = (bypassCost - 1).coerceAtLeast(0)
-                    SkillsAPI.getCategory(categoryId).ifPresent { category ->
-                        if (extraNeeded == 0 || category.getPointsLeft(player) >= extraNeeded) {
-                            if (extraNeeded > 0) {
-                                category.addExtraPoints(player, -extraNeeded)
-                            }
-                            player.sendSystemMessage(
-                                Component.literal("⚡ Sblocco anticipato di $skillId (-$bypassCost Punti Skill totali).")
-                            )
-                        } else {
-                            unlockedSuccessfully = false
-                            revertingPlayers.add(player.uuid)
-                            try {
-                                category.getSkill(skillId).ifPresent { it.lock(player) }
-                                category.addExtraPoints(player, 1)
-                            } finally {
-                                revertingPlayers.remove(player.uuid)
-                            }
-                            val progress = EnchantmentObjectivesConfig.describeProgress(player, skillId)
-                            player.sendSystemMessage(
-                                Component.literal("✖ Obiettivo incompleto per $skillId: $progress (oppure servono $bypassCost Punti Skill per lo skip).")
-                            )
-                        }
+                    revertSkill(player, categoryId, skillId)
+                    val progress = EnchantmentObjectivesConfig.describeProgress(player, skillId)
+                    player.sendSystemMessage(
+                        Component.literal("✖ Prova incompleta per '${displayTitle(skillId)}':\n$progress")
+                    )
+                    return@registerSkillUnlockEvent
+                }
+
+                // 3. If a Tab Unlock Gate in General succeeded, unlock that tab
+                if (categoryId == GENERAL_CATEGORY_ID) {
+                    val unlockLink = LINK_BY_UNLOCK_GATE[skillId]
+                    if (unlockLink != null) {
+                        unlockCategory(player, unlockLink.categoryId, unlockLink.displayName)
+                        checkAndUnlockMilestone(player, unlockLink)
                     }
                 }
 
-                // 3. If a skill in Weapons / Tools / Armor / Bows was unlocked, check General milestone progression
-                if (unlockedSuccessfully) {
-                    val link = LINK_BY_CATEGORY[categoryId]
-                    if (link != null) {
-                        checkAndUnlockMilestone(player, link)
+                // 4. If a skill in Weapons / Tools / Armor / Bows was unlocked, check General milestone progression
+                val link = LINK_BY_CATEGORY[categoryId]
+                if (link != null) {
+                    checkAndUnlockMilestone(player, link)
+                }
+            }
+        }
+
+        private fun revertSkill(player: ServerPlayer, categoryId: Identifier, skillId: String) {
+            SkillsAPI.getCategory(categoryId).ifPresent { category ->
+                revertingPlayers.add(player.uuid)
+                try {
+                    category.getSkill(skillId).ifPresent { it.lock(player) }
+                } finally {
+                    revertingPlayers.remove(player.uuid)
+                }
+            }
+        }
+
+        fun evaluateAndAutoUnlock(player: ServerPlayer) {
+            val snapshot = EnchantmentObjectivesConfig.PlayerSnapshot.capture(player)
+            var unlockedAny = true
+            var passes = 0
+            while (unlockedAny && passes < 4) {
+                unlockedAny = false
+                passes++
+                for (catId in CATEGORY_IDS) {
+                    val category = SkillsAPI.getCategory(catId).orElse(null) ?: continue
+                    if (!category.isUnlocked(player)) continue
+
+                    val candidates = category.streamSkills()
+                        .filter { skill ->
+                            val id = skill.id
+                            !id.startsWith("root_") &&
+                                id !in LINK_BY_MILESTONE_GATE &&
+                                (skill.getState(player) == Skill.State.AVAILABLE || skill.getState(player) == Skill.State.AFFORDABLE) &&
+                                EnchantmentObjectivesConfig.isCompleted(player, id, snapshot)
+                        }
+                        .toList()
+
+                    for (skill in candidates) {
+                        skill.unlock(player)
+                        if (skill.getState(player) == Skill.State.UNLOCKED) {
+                            unlockedAny = true
+                            player.sendSystemMessage(
+                                Component.literal("✔ Prova superata! Skill sbloccata: ${displayTitle(skill.id)}")
+                            )
+                        }
                     }
                 }
             }
@@ -263,12 +285,6 @@ object PuffishSkillsCompat {
 
         fun awardXp(player: ServerPlayer, amount: Int) {
             SkillsAPI.updateExperienceSources(player, UsageExperienceSource::class.java) { amount }
-        }
-
-        fun awardPoints(player: ServerPlayer, points: Int) {
-            SkillsAPI.getCategory(GENERAL_CATEGORY_ID).ifPresent { category ->
-                category.addExtraPoints(player, points)
-            }
         }
 
         fun unlockCategory(player: ServerPlayer, categoryId: Identifier, displayName: String) {
