@@ -1,5 +1,7 @@
 package goldenrose01.enchlib.api
 
+import kotlin.math.ceil
+import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -30,7 +32,17 @@ object XpCostCalculator {
     fun calculateLevelCost(baseCost: Int, level: Int, rarityId: String = "common"): Int {
         val mult = rarityMultipliers[rarityId.lowercase()] ?: 1.0
         val raw = (baseCost * max(1, level) * mult).roundToInt()
-        return if (removeTooExpensiveCap) max(1, raw) else min(max(1, raw), anvilMaxCostCap)
+        val curved = max(1, logarithmicCost(raw))
+        return if (removeTooExpensiveCap) curved else min(curved, anvilMaxCostCap)
+    }
+
+    /**
+     * Logarithmic cost curve, the same one the BetterVanilla+ easy anvils use: every level costs more than the
+     * previous one, but the increase shrinks as the cost grows. Computes ceil(10 * ln(1 + raw / 10)).
+     */
+    fun logarithmicCost(raw: Int): Int {
+        if (raw <= 0) return raw
+        return ceil(10.0 * ln(1.0 + raw / 10.0)).toInt()
     }
 
     /**

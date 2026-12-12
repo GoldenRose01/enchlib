@@ -19,9 +19,20 @@ class EnchLibCoreTest {
     fun `xp cost calculator respects cap and rarity`() {
         XpCostCalculator.removeTooExpensiveCap = false
         XpCostCalculator.anvilMaxCostCap = 39
-        assertEquals(10, XpCostCalculator.calculateLevelCost(5, 2, "common"))
-        assertEquals(39, XpCostCalculator.calculateLevelCost(20, 3, "legendary"))
+        assertEquals(7, XpCostCalculator.calculateLevelCost(5, 2, "common"))
+        assertEquals(30, XpCostCalculator.calculateLevelCost(20, 3, "legendary"))
+        assertEquals(39, XpCostCalculator.calculateLevelCost(200, 3, "legendary"))
         assertTrue(XpCostCalculator.isTooExpensive(40))
+    }
+
+    @Test
+    fun `logarithmic cost grows every level but less each time`() {
+        val costs = (0..200).map { XpCostCalculator.logarithmicCost(it) }
+        assertTrue(costs.zipWithNext().all { (a, b) -> b >= a })
+        val firstHalfGrowth = costs[100] - costs[0]
+        val secondHalfGrowth = costs[200] - costs[100]
+        assertTrue(secondHalfGrowth < firstHalfGrowth)
+        assertTrue(costs[200] < 200)
     }
 
     @Test
