@@ -7,9 +7,9 @@ import com.mojang.brigadier.CommandDispatcher
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionProvider
-import com.mojang.brigadier.arguments.StringArgumentType
-import com.mojang.brigadier.arguments.BoolArgumentType
-import com.mojang.brigadier.arguments.IntegerArgumentType
+import net.minecraft.commands.arguments.StringArgument
+import net.minecraft.commands.arguments.BooleanArgument
+import net.minecraft.commands.arguments.IntegerArgument
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType
@@ -84,11 +84,10 @@ object DebugCommands {
         // toggle <enchantment> <enabled>
         @Suppress("UNCHECKED_CAST")
         val argEnchToggle: RequiredArgumentBuilder<CommandSourceStack, String> =
-            argument("enchantment", StringArgumentType.string()) as RequiredArgumentBuilder<CommandSourceStack, String>
-        argEnchToggle.suggests(SUGGEST_ENCHANTMENTS)
+            argument("enchantment", StringArgument.string()) as RequiredArgumentBuilder<CommandSourceStack, String>
 
         val argEnabled: RequiredArgumentBuilder<CommandSourceStack, Boolean> =
-            argument("enabled", BoolArgumentType.bool())
+            argument("enabled", BooleanArgument.bool())
                 .executes { setToggle(it) }
 
         val cmdToggle: LiteralArgumentBuilder<CommandSourceStack> =
@@ -97,33 +96,29 @@ object DebugCommands {
         // setmax <enchantment> <level>
         @Suppress("UNCHECKED_CAST")
         val argEnchMax: RequiredArgumentBuilder<CommandSourceStack, String> =
-            argument("enchantment", StringArgumentType.string()) as RequiredArgumentBuilder<CommandSourceStack, String>
-        argEnchMax.suggests(SUGGEST_ENCHANTMENTS)
+            argument("enchantment", StringArgument.string()) as RequiredArgumentBuilder<CommandSourceStack, String>
 
         val argLevel: RequiredArgumentBuilder<CommandSourceStack, Int> =
-            argument("level", IntegerArgumentType.integer(1))
+            argument("level", IntegerArgument.integer(1))
                 .executes { setMax(it) }
 
         val cmdSetMax: LiteralArgumentBuilder<CommandSourceStack> =
             literal("setmax").then(argEnchMax.then(argLevel))
 
         // config read <id>: legge i valori effettivi dai file JSON5 del mondo.
-        val configReadId = argument("enchantment", StringArgumentType.string())
-            .suggests(SUGGEST_ENCHANTMENTS)
+        val configReadId = argument("enchantment", StringArgument.string())
             .executes { readConfigEntry(it) }
         val configRead = literal("read").then(configReadId)
 
         // config write enabled <id> <true|false>
-        val configWriteEnabledId = argument("enchantment", StringArgumentType.string())
-            .suggests(SUGGEST_ENCHANTMENTS)
-        val configWriteEnabledValue = argument("enabled", BoolArgumentType.bool())
+        val configWriteEnabledId = argument("enchantment", StringArgument.string())
+        val configWriteEnabledValue = argument("enabled", BooleanArgument.bool())
             .executes { writeConfigEnabled(it) }
         val configWriteEnabled = literal("enabled").then(configWriteEnabledId.then(configWriteEnabledValue))
 
         // config write max-level <id> <level>
-        val configWriteMaxId = argument("enchantment", StringArgumentType.string())
-            .suggests(SUGGEST_ENCHANTMENTS)
-        val configWriteMaxValue = argument("level", IntegerArgumentType.integer(1))
+        val configWriteMaxId = argument("enchantment", StringArgument.string())
+        val configWriteMaxValue = argument("level", IntegerArgument.integer(1))
             .executes { writeConfigMaxLevel(it) }
         val configWriteMax = literal("max-level").then(configWriteMaxId.then(configWriteMaxValue))
 
@@ -132,10 +127,9 @@ object DebugCommands {
             .then(literal("write").then(configWriteEnabled).then(configWriteMax))
 
         val mobGet = literal("get")
-            .then(argument("entity", StringArgumentType.string())
-                .suggests(SUGGEST_ENTITY_IDS)
+            .then(argument("entity", StringArgument.string())
                 .executes { ctx ->
-                    val entityId = StringArgumentType.getString(ctx, "entity")
+                    val entityId = StringArgument.getString(ctx, "entity")
                     val categories = MobCategoryManager.getCategories(entityId)
                     val value = categories.joinToString(", ").ifEmpty { "nessuna" }
                     ctx.source.sendSuccess({ Component.literal("$entityId: $value") }, false)
@@ -143,12 +137,11 @@ object DebugCommands {
                 })
 
         val mobSet = literal("set")
-            .then(argument("entity", StringArgumentType.string())
-                .suggests(SUGGEST_ENTITY_IDS)
-                .then(argument("categories", StringArgumentType.greedyString())
+            .then(argument("entity", StringArgument.string())
+                .then(argument("categories", StringArgument.greedyString())
                     .executes { ctx ->
-                        val entityId = StringArgumentType.getString(ctx, "entity")
-                        val rawCategories = StringArgumentType.getString(ctx, "categories")
+                        val entityId = StringArgument.getString(ctx, "entity")
+                        val rawCategories = StringArgument.getString(ctx, "categories")
                         val categories = if (rawCategories.equals("none", ignoreCase = true)) {
                             emptyList()
                         } else {
@@ -170,7 +163,7 @@ object DebugCommands {
         // root
         val root: LiteralArgumentBuilder<CommandSourceStack> =
             literal("plusec-debug")
-                .requires { it.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER) }
+                .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
 
         // attach children
         root.then(cmdReload)
@@ -228,12 +221,12 @@ object DebugCommands {
 
     // toggle handler
     private fun setToggle(ctx: CommandContext<CommandSourceStack>): Int {
-        val idRaw = StringArgumentType.getString(ctx, "enchantment")
+        val idRaw = StringArgument.getString(ctx, "enchantment")
         val id = normalizeId(idRaw, ctx.source.server) ?: run {
             ctx.source.sendFailure(Component.literal("ID incantesimo non valido: '$idRaw'"))
             return 0
         }
-        val enabled = BoolArgumentType.getBool(ctx, "enabled")
+        val enabled = BooleanArgument.getBool(ctx, "enabled")
         EnchantLibAPI.setEnabled(id, enabled)
         ctx.source.sendSuccess({ Component.literal("Impostato $id -> enabled=$enabled (config del mondo)") }, true)
         return Command.SINGLE_SUCCESS
@@ -241,19 +234,19 @@ object DebugCommands {
 
     // setmax handler
     private fun setMax(ctx: CommandContext<CommandSourceStack>): Int {
-        val idRaw = StringArgumentType.getString(ctx, "enchantment")
+        val idRaw = StringArgument.getString(ctx, "enchantment")
         val id = normalizeId(idRaw, ctx.source.server) ?: run {
             ctx.source.sendFailure(Component.literal("ID incantesimo non valido: '$idRaw'"))
             return 0
         }
-        val lvl = IntegerArgumentType.getInteger(ctx, "level")
+        val lvl = IntegerArgument.getInteger(ctx, "level")
         EnchantLibAPI.setMaxLevel(id, lvl)
         ctx.source.sendSuccess({ Component.literal("Impostato $id -> max_level=$lvl (config del mondo)") }, true)
         return Command.SINGLE_SUCCESS
     }
 
     private fun readConfigEntry(ctx: CommandContext<CommandSourceStack>): Int {
-        val raw = StringArgumentType.getString(ctx, "enchantment")
+        val raw = StringArgument.getString(ctx, "enchantment")
         val id = normalizeId(raw, ctx.source.server) ?: return commandError(ctx, "ID incantesimo non valido: '$raw'")
         val enabled = EnchantLibAPI.isEnabled(id)
         val maxLevel = EnchantLibAPI.getMaxLevel(id)
@@ -267,9 +260,9 @@ object DebugCommands {
     }
 
     private fun writeConfigEnabled(ctx: CommandContext<CommandSourceStack>): Int {
-        val raw = StringArgumentType.getString(ctx, "enchantment")
+        val raw = StringArgument.getString(ctx, "enchantment")
         val id = normalizeId(raw, ctx.source.server) ?: return commandError(ctx, "ID incantesimo non valido: '$raw'")
-        val enabled = BoolArgumentType.getBool(ctx, "enabled")
+        val enabled = BooleanArgument.getBool(ctx, "enabled")
         return runCatching {
             EnchantLibAPI.setEnabled(id, enabled)
             ctx.source.sendSuccess({ Component.literal("Salvato $id: enabled=$enabled") }, true)
@@ -278,9 +271,9 @@ object DebugCommands {
     }
 
     private fun writeConfigMaxLevel(ctx: CommandContext<CommandSourceStack>): Int {
-        val raw = StringArgumentType.getString(ctx, "enchantment")
+        val raw = StringArgument.getString(ctx, "enchantment")
         val id = normalizeId(raw, ctx.source.server) ?: return commandError(ctx, "ID incantesimo non valido: '$raw'")
-        val level = IntegerArgumentType.getInteger(ctx, "level")
+        val level = IntegerArgument.getInteger(ctx, "level")
         return runCatching {
             EnchantLibAPI.setMaxLevel(id, level)
             ctx.source.sendSuccess({ Component.literal("Salvato $id: max_level=$level") }, true)

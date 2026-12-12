@@ -60,8 +60,7 @@ dependencies {
     compileOnly fileTree(dir: "External_mod", include: [
         "modmenu-*.jar",
         "cloth-config-*.jar",
-        "yet_another_config_lib_v3-*.jar",
-        "puffish_skills-*.jar"
+        "yet_another_config_lib_v3-*.jar"
     ])
 
     // Load the optional UI mods in runClient for in-game verification; they remain separate at release time.
@@ -121,7 +120,7 @@ java {
     // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
     // if it is present.
     // If you remove this line, sources will not be generated.
-    withSourcesJar()
+    // Sources jars are not produced: release folders contain only the mod jar.
 
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25

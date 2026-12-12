@@ -4,9 +4,7 @@
   "compatibilityLevel": "JAVA_22",
   "minVersion": "0.8",
   "mixins": [],
-  "client": [
-    "PuffishSkillsScreenMixin"
-  ],
+  "client": [],
   "server": [],
   "injectors": { "defaultRequire": 1 }
 }

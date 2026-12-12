@@ -50,7 +50,6 @@ object EnchLibOverhaulConfig {
     @Serializable
     data class SkillTreeSettings(
         val enabled: Boolean = true,
-        val puffishIntegrationEnabled: Boolean = true,
         val advancementTabEnabled: Boolean = true,
         val autoGenerateTreeFromConfig: Boolean = true,
         val syncEquippedItemLevelsToPlayerSkill: Boolean = true,

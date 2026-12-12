@@ -1,6 +1,5 @@
 package goldenrose01.enchlib.skills
 
-import goldenrose01.enchlib.compat.PuffishSkillsCompat
 import goldenrose01.enchlib.config.EnchLibOverhaulConfig
 import goldenrose01.enchlib.progression.PlayerEnchantmentProgression
 import kotlinx.serialization.encodeToString
@@ -111,8 +110,6 @@ object EnchantmentAdvancementGenerator {
                 if (progress.isDone) {
                     granted.add(advId)
                     PlayerEnchantmentProgression.addSkillPoints(player, cfg.skillPointsPerAdvancement)
-                    PuffishSkillsCompat.awardSkillPoints(player, cfg.skillPointsPerAdvancement)
-                    PuffishSkillsCompat.awardUsageExperience(player, cfg.xpPerAdvancement)
                 }
             }
         }

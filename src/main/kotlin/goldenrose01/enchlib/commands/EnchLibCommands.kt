@@ -1,8 +1,8 @@
 package goldenrose01.enchlib.commands
 
 import com.mojang.brigadier.CommandDispatcher
-import com.mojang.brigadier.arguments.IntegerArgumentType
-import com.mojang.brigadier.arguments.StringArgumentType
+import net.minecraft.commands.arguments.IntegerArgument
+import net.minecraft.commands.arguments.StringArgument
 import com.mojang.brigadier.suggestion.SuggestionProvider
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
@@ -28,26 +28,24 @@ object EnchLibCommands {
     fun register(dispatcher: CommandDispatcher<CommandSourceStack>) {
         dispatcher.register(
             literal("plusec")
-                .requires { src -> hasLevel(src, PERM) }
+                .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
 
                 // /plusec add <id> <level>
                 .then(
                     literal("add")
                         .then(
-                            argument("id", StringArgumentType.string())
-                                .suggests(ENCH_SUGGEST)
+                            argument("id", StringArgument.string())
                                 .executes { ctx ->
-                                    val idRaw = StringArgumentType.getString(ctx, "id")
+                                    val idRaw = StringArgument.getString(ctx, "id")
                                     addEnchantment(ctx.source, idRaw, 1)
                                 }
                                 .then(
-                                    argument("lvl", IntegerArgumentType.integer(1))
-                                        .suggests(LEVEL_SUGGEST)
+                                    argument("lvl", IntegerArgument.integer(1))
                                         .executes { ctx ->
                                             addEnchantment(
                                                 ctx.source,
-                                                StringArgumentType.getString(ctx, "id"),
-                                                IntegerArgumentType.getInteger(ctx, "lvl")
+                                                StringArgument.getString(ctx, "id"),
+                                                IntegerArgument.getInteger(ctx, "lvl")
                                             )
                                         }
                                 )
@@ -58,11 +56,10 @@ object EnchLibCommands {
                 .then(
                     literal("remove")
                         .then(
-                            argument("id", StringArgumentType.string())
-                                .suggests(ENCH_SUGGEST)
+                            argument("id", StringArgument.string())
                                 .executes { ctx ->
                                     val source = ctx.source
-                                    val idRaw = StringArgumentType.getString(ctx, "id")
+                                    val idRaw = StringArgument.getString(ctx, "id")
 
                                     val player = currentPlayer(source)
                                         ?: return@executes err(source, "Devi essere un giocatore per usare questo comando.")
@@ -164,7 +161,7 @@ object EnchLibCommands {
                 .then(
                     literal("setdurability")
                         .then(
-                            argument("value", IntegerArgumentType.integer())
+                            argument("value", IntegerArgument.integer())
                                 .executes { ctx ->
                                     val source = ctx.source
                                     val player = currentPlayer(source)
@@ -175,7 +172,7 @@ object EnchLibCommands {
                                         return@executes err(source, "L'oggetto non ha durabilità.")
                                     }
 
-                                    val percent = IntegerArgumentType.getInteger(ctx, "value")
+                                    val percent = IntegerArgument.getInteger(ctx, "value")
                                     if (percent !in 0..100) {
                                         return@executes err(source, "La percentuale deve essere compresa tra 0 e 100.")
                                     }
@@ -194,7 +191,7 @@ object EnchLibCommands {
                 .then(
                     literal("damage")
                         .then(
-                            argument("delta", StringArgumentType.word())
+                            argument("delta", StringArgument.word())
                                 .executes { ctx ->
                                     val source = ctx.source
                                     val player = currentPlayer(source)
@@ -205,7 +202,7 @@ object EnchLibCommands {
                                         return@executes err(source, "L'oggetto non ha durabilità.")
                                     }
 
-                                    val rawDelta = StringArgumentType.getString(ctx, "delta")
+                                    val rawDelta = StringArgument.getString(ctx, "delta")
                                     if (!rawDelta.matches(Regex("^[+-]\\d+$"))) {
                                         return@executes err(source, "Indica un valore con segno, per esempio -20 o +20.")
                                     }
@@ -232,11 +229,10 @@ object EnchLibCommands {
                 .then(
                     literal("info")
                         .then(
-                            argument("id", StringArgumentType.string())
-                                .suggests(ENCH_SUGGEST)
+                            argument("id", StringArgument.string())
                                 .executes { ctx ->
                                     val source = ctx.source
-                                    val rawId = StringArgumentType.getString(ctx, "id")
+                                    val rawId = StringArgument.getString(ctx, "id")
                                     val id = MCCompat.resolveEnchantmentId(rawId, source.server)
                                         ?: return@executes err(source, "ID incantesimo non valido: $rawId")
                                     val runtimeEnchantment = MCCompat.getEnchantment(source.server, id)
@@ -283,7 +279,7 @@ object EnchLibCommands {
 
     private val LEVEL_SUGGEST: SuggestionProvider<CommandSourceStack> =
         SuggestionProvider { ctx, builder: SuggestionsBuilder ->
-            val idRaw = try { StringArgumentType.getString(ctx, "id") } catch (_: IllegalArgumentException) { "" }
+            val idRaw = try { StringArgument.getString(ctx, "id") } catch (_: IllegalArgumentException) { "" }
             val id = MCCompat.resolveEnchantmentId(idRaw, ctx.source.server)
             val maxLevel = id?.let { configuredMaxLevel(it.toString(), ctx.source.server) } ?: 1
             val range = "Parametro: <lvl ${formatLevelRange(maxLevel)}> — puoi inserire anche valori superiori"

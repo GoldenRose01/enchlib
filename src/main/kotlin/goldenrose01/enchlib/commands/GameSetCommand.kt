@@ -1,8 +1,8 @@
 package goldenrose01.enchlib.commands
 
 import com.mojang.brigadier.CommandDispatcher
-import com.mojang.brigadier.arguments.BoolArgumentType
-import com.mojang.brigadier.arguments.StringArgumentType
+import net.minecraft.commands.arguments.BooleanArgument
+import net.minecraft.commands.arguments.StringArgument
 import com.mojang.brigadier.suggestion.SuggestionProvider
 import goldenrose01.enchlib.config.EnchLibOverhaulConfig
 import goldenrose01.enchlib.skills.EnchantmentObjectivesConfig
@@ -37,11 +37,10 @@ object GameSetCommand {
                         1
                     }
                     .then(
-                        argument("mode", StringArgumentType.word())
-                            .requires { src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER) }
-                            .suggests(SUGGEST_MODES)
+                        argument("mode", StringArgument.word())
+                            .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                             .executes { ctx ->
-                                val modeRaw = StringArgumentType.getString(ctx, "mode")
+                                val modeRaw = StringArgument.getString(ctx, "mode")
                                 val mode = TreeCutMode.fromString(modeRaw)
                                 TreeCutConfig.setMode(mode)
                                 ctx.source.sendSuccess(
@@ -66,10 +65,10 @@ object GameSetCommand {
                         1
                     }
                     .then(
-                        argument("enabled", BoolArgumentType.bool())
-                            .requires { src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER) }
+                        argument("enabled", BooleanArgument.bool())
+                            .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                             .executes { ctx ->
-                                val value = BoolArgumentType.getBool(ctx, "enabled")
+                                val value = BooleanArgument.getBool(ctx, "enabled")
                                 AxesAreWeaponsConfig.setEnabled(value)
                                 ctx.source.sendSuccess(
                                     { Component.literal("✔ Axes as weapons impostato su: $value") },
@@ -91,18 +90,10 @@ object GameSetCommand {
                     1
                 }
                 .then(
-                    argument("value", StringArgumentType.word())
-                        .requires { src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER) }
-                        .suggests { _, builder ->
-                            builder.suggest("auto")
-                            builder.suggest("0.5")
-                            builder.suggest("1.0")
-                            builder.suggest("1.5")
-                            builder.suggest("2.0")
-                            builder.buildFuture()
-                        }
+                    argument("value", StringArgument.word())
+                        .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                         .executes { ctx ->
-                            val raw = StringArgumentType.getString(ctx, "value")
+                            val raw = StringArgument.getString(ctx, "value")
                             if (raw.equals("auto", ignoreCase = true)) {
                                 EnchLibOverhaulConfig.get().skillTree.skillDifficultyOverride = null
                                 EnchLibOverhaulConfig.save()

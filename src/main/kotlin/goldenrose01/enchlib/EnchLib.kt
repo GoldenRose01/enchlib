@@ -11,12 +11,12 @@ import goldenrose01.enchlib.commands.DebugCommands
 import goldenrose01.enchlib.commands.EnchLibCommands
 import goldenrose01.enchlib.commands.GameSetCommand
 import goldenrose01.enchlib.commands.InspectCommand
+import goldenrose01.enchlib.commands.TreeCommand
 import goldenrose01.enchlib.config.MobCategoryManager
 import goldenrose01.enchlib.config.GlobalConfigIO
 import goldenrose01.enchlib.network.ConfigSyncNetworking
 import goldenrose01.enchlib.api.EnchantLibAPI
 import goldenrose01.enchlib.api.EnchantmentCooldownManager
-import goldenrose01.enchlib.compat.PuffishSkillsCompat
 import goldenrose01.enchlib.config.ConfigValidator
 import goldenrose01.enchlib.config.EnchLibOverhaulConfig
 import goldenrose01.enchlib.crit.CriticalStrikeModule
@@ -27,6 +27,7 @@ import goldenrose01.enchlib.progression.PlayerEnchantmentProgression
 import goldenrose01.enchlib.progression.ProgressiveUsageEvents
 import goldenrose01.enchlib.skills.EnchantmentAdvancementGenerator
 import goldenrose01.enchlib.skills.EnchantmentObjectivesConfig
+import goldenrose01.enchlib.skills.NativeSkillTree
 import goldenrose01.enchlib.skills.SkillTreeLayoutConfig
 import goldenrose01.enchlib.tree.TreeCutConfig
 import goldenrose01.enchlib.tree.TreeCutHandler
@@ -47,7 +48,7 @@ object Enchlib : ModInitializer {
 
         ConfigSyncNetworking.register()
         CriticalStrikeModule.register()
-        PuffishSkillsCompat.register()
+        NativeSkillTree.register()
         ProgressiveUsageEvents.register()
         ProgressiveEnchantmentMenu.MENU_TYPE
         TreeCutConfig.load()
@@ -59,7 +60,6 @@ object Enchlib : ModInitializer {
             EnchantmentObjectivesConfig.load()
             SkillTreeLayoutConfig.load()
             if (EnchLibOverhaulConfig.get().skillTree.autoGenerateTreeFromConfig) {
-                SkillTreeLayoutConfig.exportPuffishDatapack(server)
                 EnchantmentAdvancementGenerator.exportAdvancements(server)
             }
             TreeCutConfig.load()
@@ -76,13 +76,13 @@ object Enchlib : ModInitializer {
             if (server.tickCount % 20 == 0) {
                 EnchantmentAdvancementGenerator.checkAndGrantRewards(server)
                 for (player in server.playerList.players) {
-                    PuffishSkillsCompat.tickPlayer(player)
+                    NativeSkillTree.tickPlayer(player)
                 }
             }
         }
         ServerPlayConnectionEvents.JOIN.register { handler, _, _ ->
             PlayerEnchantmentProgression.onPlayerJoin(handler.player)
-            PuffishSkillsCompat.onPlayerJoin(handler.player)
+            NativeSkillTree.onPlayerJoin(handler.player)
         }
         ServerPlayConnectionEvents.DISCONNECT.register { handler, _ ->
             val playerId = handler.player.uuid
@@ -104,6 +104,7 @@ object Enchlib : ModInitializer {
             DebugCommands.register(dispatcher)
             GameSetCommand.register(dispatcher)
             InspectCommand.register(dispatcher)
+            TreeCommand.register(dispatcher)
         }
     }
 

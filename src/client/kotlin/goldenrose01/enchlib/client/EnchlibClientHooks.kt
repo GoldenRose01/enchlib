@@ -7,7 +7,12 @@ import goldenrose01.enchlib.network.OverhaulConfigSyncPayload
 import goldenrose01.enchlib.network.PlayerProgressionSyncPayload
 import goldenrose01.enchlib.progression.PlayerEnchantmentProgression
 import goldenrose01.enchlib.progression.ProgressiveTooltipHandler
+import goldenrose01.enchlib.network.OpenTreePayload
+import goldenrose01.enchlib.network.TreeSyncPayload
 import goldenrose01.enchlib.screen.ProgressiveEnchantmentScreen
+import goldenrose01.enchlib.screen.SkillTreeScreen
+import goldenrose01.enchlib.skills.NativeSkillTree
+import net.minecraft.client.Minecraft
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.client.core.registries.BuiltInClientRegistries
@@ -36,9 +41,20 @@ object EnchlibClientHooks {
                 PlayerEnchantmentProgression.applyClientSync(payload)
             }
         }
+        ClientPlayNetworking.registerGlobalReceiver(TreeSyncPayload.TYPE) { payload, context ->
+            context.client().execute {
+                NativeSkillTree.applyClientSync(payload)
+            }
+        }
+        ClientPlayNetworking.registerGlobalReceiver(OpenTreePayload.TYPE) { _, context ->
+            context.client().execute {
+                Minecraft.getInstance().setScreenAndShow(SkillTreeScreen())
+            }
+        }
         ClientPlayConnectionEvents.DISCONNECT.register { _, _ ->
             EnchLibOverhaulConfig.clearClientSnapshot()
             PlayerEnchantmentProgression.clearClientSync()
+            NativeSkillTree.clearClientSync()
         }
     }
 }

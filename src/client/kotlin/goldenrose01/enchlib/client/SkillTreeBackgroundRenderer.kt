@@ -3,10 +3,13 @@ package goldenrose01.enchlib.client
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.resources.Identifier
-import net.puffish.skillsmod.client.data.ClientCategoryData
-import net.puffish.skillsmod.util.Bounds2i
 import kotlin.math.hypot
 
+/**
+ * Draws the tiled background of [goldenrose01.enchlib.screen.SkillTreeScreen].
+ * Textures are chosen from the tree's world position (layout coordinates), so the
+ * biomes stay in place while the player pans and zooms.
+ */
 object SkillTreeBackgroundRenderer {
     private const val TILE = 16
 
@@ -21,64 +24,35 @@ object SkillTreeBackgroundRenderer {
     private val TEX_PRISMARINE_BRICKS = Identifier.withDefaultNamespace("textures/block/prismarine_bricks.png")
     private val TEX_CRYING_OBSIDIAN = Identifier.withDefaultNamespace("textures/block/crying_obsidian.png")
 
+    /**
+     * @param offX, offY screen position of the tree origin (layout 0,0)
+     * @param scale screen pixels per layout unit
+     */
     fun render(
         gui: GuiGraphicsExtractor,
         categoryPath: String,
-        bounds: Bounds2i,
-        data: ClientCategoryData?,
         screenWidth: Int,
-        screenHeight: Int
+        screenHeight: Int,
+        offX: Float,
+        offY: Float,
+        scale: Float
     ) {
-        val bMinX = bounds.min().x()
-        val bMinY = bounds.min().y()
-        val bMaxX = bMinX + bounds.width()
-        val bMaxY = bMinY + bounds.height()
-
-        val (visMinX, visMinY, visMaxX, visMaxY) = if (data != null) {
-            val invScale = 1f / data.scale.coerceAtLeast(0.05f)
-            val cx = data.x.toFloat() + screenWidth / 2f
-            val cy = data.y.toFloat() + screenHeight / 2f
-            intArrayOf(
-                maxOf(bMinX, ((-cx) * invScale).toInt() - TILE * 2),
-                maxOf(bMinY, ((-cy) * invScale).toInt() - TILE * 2),
-                minOf(bMaxX, ((screenWidth - cx) * invScale).toInt() + TILE * 2),
-                minOf(bMaxY, ((screenHeight - cy) * invScale).toInt() + TILE * 2)
-            )
-        } else {
-            intArrayOf(bMinX, bMinY, bMaxX, bMaxY)
-        }
-
-        if (visMinX >= visMaxX || visMinY >= visMaxY) return
-
-        val startX = Math.floorDiv(visMinX, TILE) * TILE
-        val startY = Math.floorDiv(visMinY, TILE) * TILE
-        val endX = (Math.floorDiv(visMaxX, TILE) + 1) * TILE
-        val endY = (Math.floorDiv(visMaxY, TILE) + 1) * TILE
-
-        var y = startY
-        while (y < endY) {
-            var x = startX
-            while (x < endX) {
-                val tex = pickTexture(categoryPath, x, y)
-                gui.blit(
-                    GuiPipeline.TEXTURED,
-                    tex,
-                    x,
-                    y,
-                    0f,
-                    0f,
-                    TILE,
-                    TILE,
-                    TILE,
-                    TILE
-                )
-                x += TILE
+        val step = TILE
+        var sy = 0
+        while (sy < screenHeight) {
+            var sx = 0
+            while (sx < screenWidth) {
+                // Tile centre in layout coordinates, so the texture pattern follows the tree.
+                val wx = ((sx + step / 2f) - offX) / scale
+                val wy = ((sy + step / 2f) - offY) / scale
+                val tex = pickTexture(categoryPath, wx.toDouble(), wy.toDouble(), sx, sy)
+                gui.blit(GuiPipeline.TEXTURED, tex, sx, sy, 0f, 0f, step, step, TILE, TILE)
+                sx += step
             }
-            y += TILE
+            sy += step
         }
-
-        // Darken slightly so skill icons and connections remain crisp and readable
-        gui.fill(startX, startY, endX, endY, 0x6A000000)
+        // Darken slightly so skill nodes and connections remain readable
+        gui.fill(0, 0, screenWidth, screenHeight, 0x6A000000)
     }
 
     private fun hash01(tx: Int, ty: Int): Double {
@@ -88,45 +62,35 @@ object SkillTreeBackgroundRenderer {
         return ((h and 0xFFFF) / 65535.0)
     }
 
-    private fun pickTexture(categoryPath: String, wx: Int, wy: Int): Identifier {
-        val tx = Math.floorDiv(wx, TILE)
-        val ty = Math.floorDiv(wy, TILE)
-        val jitter = (hash01(tx, ty) - 0.5) * 40.0
-        val cx = wx + TILE * 0.5
-        val cy = wy + TILE * 0.5
+    private fun pickTexture(categoryPath: String, cx: Double, cy: Double, sx: Int, sy: Int): Identifier {
+        // Per-tile jitter keeps the biome borders irregular, as in the original tree.
+        val jitter = (hash01(Math.floorDiv(sx, TILE), Math.floorDiv(sy, TILE)) - 0.5) * 40.0
         val dist = hypot(cx, cy) + jitter
 
-        // 1. Center around root (0, 0): Crying Obsidian for Fusion Altar, Dirt for others
+        // 1. Centre around the root: Crying Obsidian for the fusion altar, Dirt for the others
         if (dist < 155.0) {
             return if (categoryPath == "fusion_altar") TEX_CRYING_OBSIDIAN else TEX_DIRT
         }
-
         // 2. Top / North: End Stone -> End Stone Bricks
         if (cy + jitter < -215.0 && cx > -360.0 && cx < 360.0) {
             return if (cy + jitter < -380.0) TEX_END_STONE_BRICKS else TEX_END_STONE
         }
-
         // 3. Right / East: Netherrack -> Nether Bricks
         if (cx + jitter > 235.0 && cy > -240.0 && cy < 240.0) {
             return if (cx + jitter > 420.0) TEX_NETHER_BRICKS else TEX_NETHERRACK
         }
-
-        // 4. Bottom-Left / South-West: Prismarine -> Prismarine Bricks
+        // 4. Bottom-left / South-west: Prismarine -> Prismarine Bricks
         if (cx + jitter < -195.0 && cy + jitter > 175.0) {
             return if (cx + jitter < -420.0 || cy + jitter > 360.0) TEX_PRISMARINE_BRICKS else TEX_PRISMARINE
         }
-
         // 5. Bottom / South: Deepslate
         if (cy + jitter > 210.0 && cx >= -210.0) {
             return TEX_DEEPSLATE
         }
-
-        // 6. Far Left (deep branches in weapons/armor/bows/tools): Stone -> Deepslate transition
+        // 6. Far left (deep branches of weapons/armor/bows/tools): Deepslate
         if (categoryPath != "general" && cx + jitter < -650.0) {
             return TEX_DEEPSLATE
         }
-
-        // Default mid-zone: Stone
         return TEX_STONE
     }
 }

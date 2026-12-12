@@ -30,6 +30,7 @@ object PlayerEnchantmentProgression {
         val oreCategoriesMined: MutableMap<String, Int> = mutableMapOf(),
         val craftedItems: MutableSet<String> = mutableSetOf(),
         val toolsSeenAtOne: MutableSet<String> = mutableSetOf(),
+        val unlockedNodes: MutableSet<String> = mutableSetOf(),
         var skillPoints: Int = 0
     )
 
@@ -157,6 +158,16 @@ object PlayerEnchantmentProgression {
     }
 
     @JvmStatic
+    /** Skill tree nodes unlocked by the player (server side). */
+    fun unlockedNodes(player: ServerPlayer): Set<String> = getPlayerData(player).unlockedNodes.toSet()
+
+    fun unlockNode(player: ServerPlayer, nodeId: String): Boolean {
+        val data = getPlayerData(player)
+        if (!data.unlockedNodes.add(nodeId)) return false
+        saveToDisk(player.uuid, data)
+        return true
+    }
+
     fun addSkillPoints(player: ServerPlayer, amount: Int) {
         if (amount == 0) return
         val data = getPlayerData(player)

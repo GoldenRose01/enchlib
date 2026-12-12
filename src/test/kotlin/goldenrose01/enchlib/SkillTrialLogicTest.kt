@@ -1,7 +1,7 @@
 package goldenrose01.enchlib
 
-import goldenrose01.enchlib.compat.SkillUnlockRules
-import goldenrose01.enchlib.compat.SkillUnlockRules.Decision
+import goldenrose01.enchlib.skills.SkillUnlockRules
+import goldenrose01.enchlib.skills.SkillUnlockRules.Decision
 import goldenrose01.enchlib.skills.EnchantmentObjectivesConfig
 import goldenrose01.enchlib.skills.SkillTreeLayoutConfig
 import net.minecraft.SharedConstants

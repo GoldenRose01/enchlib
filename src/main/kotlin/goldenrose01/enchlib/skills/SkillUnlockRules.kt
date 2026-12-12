@@ -1,13 +1,13 @@
-package goldenrose01.enchlib.compat
+package goldenrose01.enchlib.skills
 
 /**
- * Pure rules for the trial-based skill tree (Pufferfish's Skills integration).
+ * Pure rules for the trial-based skill tree (EnchLib's own tree, see [NativeSkillTree]).
  *
- * This file must not reference Minecraft or Puffish types: the decisions are
+ * This file must not reference Minecraft types: the decisions are
  * computed from plain data so they can be unit-tested without a running server.
- * [PuffishSkillsCompat] feeds the live player state into [decide] and applies the result.
+ * [NativeSkillTree] feeds the live player state into [decide] and applies the result.
  */
-internal object SkillUnlockRules {
+object SkillUnlockRules {
     const val GENERAL_PATH = "general"
     const val ROOT_PREFIX = "root_"
 

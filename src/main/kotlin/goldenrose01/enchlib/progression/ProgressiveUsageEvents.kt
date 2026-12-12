@@ -1,6 +1,5 @@
 package goldenrose01.enchlib.progression
 
-import goldenrose01.enchlib.compat.PuffishSkillsCompat
 import goldenrose01.enchlib.config.EnchLibOverhaulConfig
 import goldenrose01.enchlib.skills.EnchantmentAdvancementGenerator
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents
@@ -149,7 +148,6 @@ object ProgressiveUsageEvents {
 
     private fun onThresholdReached(player: ServerPlayer, xpAmount: Int) {
         PlayerEnchantmentProgression.incrementObjective(player, "usage_xp_total", xpAmount.coerceAtLeast(10))
-        PuffishSkillsCompat.awardUsageExperience(player, 15)
         EnchantmentAdvancementGenerator.checkObjectiveThresholds(player)
     }
 }
