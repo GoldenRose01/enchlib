@@ -51,7 +51,6 @@
 	},
 	"suggests": {
 		"eldrich-surge": "*",
-		"eldritch-surge": "*",
 		"modmenu": "*",
 		"cloth-config": "*",
 		"yet_another_config_lib_v3": "*"
