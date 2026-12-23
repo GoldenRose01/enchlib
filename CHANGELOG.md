@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3
+
+Release per Minecraft 26.4 (`26.4` e patch `26.4.x`), compatibile con Eldrich Surge 2.3.
+
+- **Port Minecraft 26.4**: Loom 1.20.1, Fabric API 0.169.3+26.4, Kotlin 2.5.0, Gradle 9.9.4.
+- **Progressione incantamenti**: progressione multi-tab degli incantamenti e overhaul del progressive enchanting e del combattimento.
+- **Albero delle abilità nativo**: sostituisce Puffish Skills; sblocchi basati su prove (trial).
+- **Costo XP**: curva logaritmica del costo in livelli nel `XpCostCalculator`.
+- **Pulizia**: rimossi i JAR di rilascio dal repository (ora in `jar/`), rimossa una mod id errata da `suggests`.
+
 ## 2.0.0
 
 - **Eldrich Surge 2.0.0 Compatibility**: Verified and aligned with Eldrich Surge 2.0.0's `EnchLibIntegration` and `EnchLibMobCategories` API calls.

@@ -2,29 +2,29 @@
 
 📚 **[Wiki completa](https://github.com/GoldenRose01/enchlib/wiki)** — incantamenti e preset, configurazione, comandi, categorie mob e API.
 
-![Minecraft Version](https://img.shields.io/badge/Minecraft-26.3-brightgreen)
-![EnchLib Version](https://img.shields.io/badge/EnchLib-2.0.0-blue)
+![Minecraft Version](https://img.shields.io/badge/Minecraft-26.4-brightgreen)
+![EnchLib Version](https://img.shields.io/badge/EnchLib-2.3-blue)
 ![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-0.19.5+-blue)
 ![Java Version](https://img.shields.io/badge/Java-25-orange)
 ![License](https://img.shields.io/badge/License-CC0--1.0-lightgrey)
 
-**EnchLib 2.0.0** è la libreria Fabric per il controllo completo, per-mondo e runtime degli incantesimi (vanilla e modded), dei tavoli da incantamento, dei commerci dei villager, delle categorie mob e delle meccaniche di gameplay.
+**EnchLib 2.3** è la libreria Fabric per il controllo completo, per-mondo e runtime degli incantesimi (vanilla e modded), dei tavoli da incantamento, dei commerci dei villager, delle categorie mob e delle meccaniche di gameplay.
 
 ## 🌟 Caratteristiche Principali
 
 - **Configurazione per mondo** – Tutte le impostazioni vengono create in `<cartella-mondo>/config/enchlib/`; ogni mondo mantiene le proprie regole indipendenti.
 - **Client/server sincronizzati** – Il server è autorevole e sincronizza la configurazione ai client connessi; solo gli operatori di livello 2+ possono salvare modifiche in multiplayer.
 - **Interfaccia grafica organizzata (Cloth Config / YACL)** – Tab dedicate e divise per funzione (`Available`, `Max Levels`, `Rarity`, `Tables`, `Villagers`, `Items`, `Incompatibilities`, `Mobs`, `Gameplay`) con raggruppamento automatico per namespace/mod.
-- **Integrazione nativa con Eldrich Surge 2.0.0** – Supporta la registrazione automatica dell'Advanced Enchanting Table, rarità, incompatibilità, categorie mob e la modalità Tree Cutting con *Lumberjack*.
+- **Integrazione nativa con Eldrich Surge 2.3** – Supporta la registrazione automatica dell'Advanced Enchanting Table, rarità, incompatibilità, categorie mob e la modalità Tree Cutting con *Lumberjack*.
 - **Gameplay integrato** – **Tree Cutting** (abbattimento alberi `off` / `fell` / `chop` accovacciandosi con un'ascia) e **Axes as Weapons** (asce con 1 solo punto di usura in combattimento e compatibili con incantesimi da spada).
 - **Cache in memoria ad alte prestazioni** – Letture istantanee senza accessi ripetuti al disco durante il gameplay.
 - **Comandi `/plusec` e `/plusec-debug`** – Gestione rapida da chat e diagnostica.
 
 ## 📋 Requisiti
 
-- **Minecraft**: 26.3
-- **Fabric Loader**: 0.19.5 o superiore
-- **Fabric API**: compatibile con 26.3
+- **Minecraft**: 26.4 (e 26.4.x)
+- **Fabric Loader**: 0.20.1 o superiore
+- **Fabric API**: compatibile con 26.4 (`0.169.3+26.4`)
 - **Java**: 25 o superiore
 - **Fabric Kotlin**: richiesto
 
@@ -32,12 +32,13 @@
 
 | Componente | Versione |
 | --- | --- |
-| Minecraft | `26.3` |
-| Fabric Loader | `0.19.5` |
-| Fabric API | `0.161.0+26.3` |
-| Fabric Loom | `1.17.21` (`net.fabricmc.fabric-loom`) |
-| Fabric Language Kotlin | `1.13.11+kotlin.2.3.21` |
-| Kotlin Gradle Plugin | `2.3.21` |
+| Minecraft | `26.4` |
+| Fabric Loader | `0.20.1` |
+| Fabric API | `0.169.3+26.4` |
+| Fabric Loom | `1.20.1` (`net.fabricmc.fabric-loom`) |
+| Fabric Language Kotlin | `1.14.4+kotlin.2.5.0` |
+| Kotlin Gradle Plugin | `2.5.0` |
+| Gradle | `9.9.4` |
 | kotlinx.serialization | `1.10.0` |
 | kotlinx.coroutines | `1.10.2` |
 | Gradle Wrapper | `9.6.0` |
